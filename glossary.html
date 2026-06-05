@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossary | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .glossary-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 20px 0 32px;
+    }
+    .glossary-nav a {
+      display: inline-block;
+      padding: 5px 10px;
+      background: var(--warm-gray);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--jade);
+      text-decoration: none;
+    }
+    .glossary-nav a:hover {
+      background: var(--jade);
+      color: white;
+      border-color: var(--jade);
+    }
+    .glossary-section {
+      margin: 36px 0;
+    }
+    .glossary-section h2 {
+      font-size: 28px;
+      color: var(--jade-dark);
+      border-bottom: 2px solid var(--jade);
+      padding-bottom: 6px;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .term-entry {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .term-entry:last-child { border-bottom: none; }
+    .term-entry .term {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--jade-dark);
+    }
+    .term-entry .pinyin {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--jade);
+      margin-left: 8px;
+    }
+    .term-entry .pronounce {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      color: var(--text-light);
+      margin-left: 6px;
+      font-style: italic;
+    }
+    .term-entry .char {
+      float: right;
+      font-size: 26px;
+      color: var(--jade);
+      opacity: 0.2;
+      margin-left: 12px;
+      line-height: 1;
+    }
+    .term-entry .definition {
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: var(--text-med);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    .term-entry .module-ref {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 11px;
+      color: var(--text-light);
+      background: var(--warm-gray);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Figtree', sans-serif;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      background: white;
+    }
+    .search-bar:focus {
+      outline: none;
+      border-color: var(--jade);
+    }
+    .search-hint {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
+    <div>
+      <div class="course-title">Reference</div>
+      <div class="page-title">Glossary of TCM Terms</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html" class="active"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Glossary</div>
+
+    <h1>Glossary of TCM Terms</h1>
+    <p class="module-subtitle">Every key term from all 8 modules, with pronunciation and definition</p>
+    <div class="toc"></div>
+
+    <input type="text" class="search-bar" placeholder="Search terms… (e.g. 'Qi', 'Liver', 'pulse', 'Yin')" id="glossarySearch" onkeyup="filterGlossary()">
+    <p class="search-hint">Type to filter. Terms are alphabetical by English name or Pinyin.</p>
+
+    <div class="glossary-nav" id="glossaryNav">
+      <a href="#A">A</a><a href="#B">B</a><a href="#C">C</a><a href="#D">D</a>
+      <a href="#E">E</a><a href="#F">F</a><a href="#G">G</a><a href="#H">H</a>
+      <a href="#J">J</a><a href="#K">K</a><a href="#L">L</a><a href="#M">M</a>
+      <a href="#N">N</a><a href="#P">P</a><a href="#Q">Q</a><a href="#R">R</a>
+      <a href="#S">S</a><a href="#T">T</a><a href="#W">W</a><a href="#X">X</a>
+      <a href="#Y">Y</a><a href="#Z">Z</a>
+    </div>
+
+    <div id="glossaryContent">
+
+    <!-- A -->
+    <div class="glossary-section" id="A">
+      <h2>A</h2>
+
+      <div class="term-entry">
+        <div class="term">Acupoint <span class="pinyin">Xué 穴</span><span class="pronounce">"Shweh"</span></div>
+        <div class="definition">A specific location on a meridian where Qi concentrates close to the surface and can be accessed via needle, pressure, or moxa. There are 365 classical acupoints plus many extra points. Each point has specific therapeutic functions.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Acupuncture <span class="pinyin">Zhēnjiǔ 针灸</span><span class="pronounce">"Jhen-jyow"</span></div>
+        <div class="definition">The practice of inserting fine needles into acupoints along the meridians to regulate the flow of Qi and Blood. One of the five main treatment modalities of TCM. Treats conditions ranging from pain to internal medicine to mental-emotional disorders.</div>
+        <span class="module-ref">Modules 01, 06</span>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="glossary-section" id="B">
+      <h2>B</h2>
+
+      <div class="term-entry">
+        <div class="term">Ba Duan Jin <span class="pinyin">八段錦</span><span class="pronounce">"Bah Dwahn Jin"</span></div>
+        <div class="definition">The "Eight Pieces of Brocade" — one of the oldest and most widely practiced Qi Gong forms. Eight gentle exercises targeting each of the major organ systems. Takes 10–15 minutes; suitable for all ages.</div>
+        <span class="module-ref">Module 08</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Ba Gang <span class="pinyin">八綱</span><span class="pronounce">"Bah Gahng"</span></div>
+        <div class="definition">The Eight Principles — the primary diagnostic framework in TCM. Four pairs of opposites: Yin/Yang, Interior/Exterior, Cold/Hot, Deficiency/Excess. Every TCM pattern is described using combinations of these eight categories.</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Bá Guàn <span class="pinyin">拔罐</span><span class="pronounce">"Bah Gwahn"</span></div>
+        <div class="definition">Cupping — the TCM bodywork technique of placing suction cups on the skin to draw up superficial tissue, move Qi and Blood, release muscle tension, and draw pathogens to the surface. Leaves temporary circular marks whose color indicates degree of Blood Stasis.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Biǎo <span class="pinyin">表</span><span class="pronounce">"Byow"</span></div>
+        <div class="definition">Exterior — one of the Eight Principles. A condition is Exterior when the pathogen is at the surface of the body (skin, muscles, Wei Qi layer) and has not yet entered the interior organs. Signs: aversion to wind/cold, floating pulse, surface symptoms. Contrasted with Lǐ (Interior).</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Blood <span class="pinyin">Xuè 血</span><span class="pronounce">"Shweh"</span></div>
+        <div class="definition">In TCM, Blood is a dense, nourishing substance produced primarily by the Spleen from food-Qi, enriched by the Lung and Kidney. It nourishes all organs and tissues, anchors the Shen (mind), and moistens the body. Stored in the Liver; circulated by the Heart. TCM Blood ≠ Western blood (though there is overlap).</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Blood Deficiency <span class="pinyin">Xuè Xū 血虚</span></div>
+        <div class="definition">A pattern of insufficient Blood to nourish the body. Signs: pale face, lips, nails; dizziness; poor memory; insomnia; dry skin and hair; blurry vision; scanty periods. Tongue: pale, thin. Pulse: thin or choppy. Common in women and chronically overworked people.</div>
+        <span class="module-ref">Module 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Blood Stasis <span class="pinyin">Xuè Yū 血瘀</span></div>
+        <div class="definition">A pattern of stagnant, non-circulating Blood. Key signs: fixed, stabbing pain worse at night and with pressure; dark clotted menstrual blood; purple tongue or lips; choppy pulse. Caused by trauma, prolonged Qi stagnation, Cold, or Qi deficiency.</div>
+        <span class="module-ref">Modules 04, 07</span>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="glossary-section" id="C">
+      <h2>C</h2>
+
+      <div class="term-entry">
+        <div class="term">Channels <span class="pinyin">see Jīng Luò</span></div>
+        <div class="definition">See Meridians / Jīng Luò.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Cold <span class="pinyin">Hán 寒</span><span class="pronounce">"Hahn"</span></div>
+        <div class="definition">One of the Six External Pathogenic Factors. Also an Eight Principles category. Cold is Yin in nature: it contracts, slows, congeals, and causes pain. Cold-pattern signs: aversion to cold, pain relieved by warmth, clear/watery discharges, pale tongue, slow pulse. Can arise externally (weather) or internally (Yang deficiency).</div>
+        <span class="module-ref">Modules 04, 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Controlling Cycle <span class="pinyin">Kè Xún 克循</span><span class="pronounce">"Kuh Shwen"</span></div>
+        <div class="definition">In the Five Elements system: the cycle by which each element restrains another to prevent excess. Wood controls Earth; Earth controls Water; Water controls Fire; Fire controls Metal; Metal controls Wood. Clinically important when one element over-controls another (e.g., Liver Qi stagnation attacking the Spleen).</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Cupping <span class="pinyin">see Bá Guàn</span></div>
+        <div class="definition">See Bá Guàn.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+    </div>
+
+    <!-- D -->
+    <div class="glossary-section" id="D">
+      <h2>D</h2>
+
+      <div class="term-entry">
+        <div class="term">Dampness <span class="pinyin">Shī 湿</span><span class="pronounce">"Shir"</span></div>
+        <div class="definition">One of the Six External Pathogenic Factors; also a common internal pathogen. Yin in nature: heavy, turbid, sticky, and lingering. Signs: heavy limbs and head, brain fog, bloating, loose/sticky stools, greasy tongue coating, slippery pulse. Arises from poor diet (cold/raw food, sugar, dairy, alcohol) or Spleen dysfunction. Phlegm is a denser form of Dampness.</div>
+        <span class="module-ref">Modules 04, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">De Qi <span class="pinyin">得氣</span><span class="pronounce">"Duh Chee"</span></div>
+        <div class="definition">"Obtaining Qi" — the sensation experienced when an acupuncture needle has correctly connected with the Qi of the meridian. Described as a dull ache, heaviness, warmth, tingling, or radiating sensation. Considered necessary for effective treatment.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Deficiency <span class="pinyin">Xū 虚</span><span class="pronounce">"Shoo"</span></div>
+        <div class="definition">One of the Eight Principles. A deficiency pattern means the body's vital substances (Qi, Blood, Yin, Yang, Jing) are insufficient. Signs: weak pulse, soft voice, chronic gradual onset, worse with exertion, better with rest. Contrasted with Excess (Shí).</div>
+        <span class="module-ref">Modules 05, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Du Mai <span class="pinyin">督脉</span><span class="pronounce">"Doo My"</span></div>
+        <div class="definition">"Governing Vessel" — one of the Eight Extraordinary Vessels and the most important Yang channel. Runs up the midline of the back, over the top of the head, to the upper lip. Governs all Yang meridians; important for spine, brain, and neurological health.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+    </div>
+
+    <!-- E -->
+    <div class="glossary-section" id="E">
+      <h2>E</h2>
+
+      <div class="term-entry">
+        <div class="term">Eight Extraordinary Vessels <span class="pinyin">Qí Jīng Bā Mài 奇经八脉</span></div>
+        <div class="definition">Eight deeper channels that function like reservoirs for the 12 primary meridians. They store Qi and regulate the primary channels. The two most important are Du Mai (Governing Vessel — back midline) and Ren Mai (Conception Vessel — front midline).</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Eight Principles <span class="pinyin">see Ba Gang</span></div>
+        <div class="definition">See Ba Gang.</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Empty Heat <span class="pinyin">Xū Rè 虚热</span></div>
+        <div class="definition">Heat arising from Yin deficiency — not from an excess of Yang/Heat, but from insufficient Yin to cool the body. Signs: afternoon low-grade fever, night sweats, hot palms and soles (Five Center Heat), malar flush, dry mouth at night. Distinguished from Excess Heat by the deficiency context and thin/rapid pulse (not forceful).</div>
+        <span class="module-ref">Modules 02, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Excess <span class="pinyin">Shí 实</span><span class="pronounce">"Shir"</span></div>
+        <div class="definition">One of the Eight Principles. An Excess pattern means a pathogenic factor is present in excess. Signs: forceful pulse, loud voice, acute onset, pain worse with pressure, strong constitution. Contrasted with Deficiency (Xū).</div>
+        <span class="module-ref">Modules 05, 07</span>
+      </div>
+    </div>
+
+    <!-- F -->
+    <div class="glossary-section" id="F">
+      <h2>F</h2>
+
+      <div class="term-entry">
+        <div class="term">Fire <span class="pinyin">Huǒ 火</span><span class="pronounce">"Hwaw"</span></div>
+        <div class="definition">A more intense form of Heat; both an External Pathogenic Factor and an internal pattern. Yang in nature: rises, accelerates, consumes Yin fluids, disturbs the Shen. Signs: high fever, agitation, mania, red tongue, rapid pulse, dark urine, bleeding. Can arise from any extreme Heat or from prolonged Yin deficiency.</div>
+        <span class="module-ref">Modules 04, 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Five Elements <span class="pinyin">Wǔ Xíng 五行</span><span class="pronounce">"Woo Shing"</span></div>
+        <div class="definition">The foundational framework for understanding relationships in TCM. Five categories — Wood, Fire, Earth, Metal, Water — each corresponding to seasons, organs, emotions, flavors, colors, and more. They interact via the Generating Cycle (each nourishes the next) and the Controlling Cycle (each restrains another). Not "elements" in a chemical sense — better translated as "Five Phases" or "Five Movements."</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Four Examinations <span class="pinyin">Sì Zhěn 四診</span><span class="pronounce">"Suh Juhn"</span></div>
+        <div class="definition">The four methods of clinical observation in TCM: 1) Looking (Wàng) — tongue, complexion, Shen; 2) Listening and Smelling (Wén) — voice, breath, odors; 3) Asking (Wèn) — the Ten Questions; 4) Palpation (Qiē) — pulse diagnosis and abdominal palpation.</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Four Gates <span class="pinyin">Sì Guān 四关</span></div>
+        <div class="definition">The acupuncture combination of LI4 (both hands) + LV3 (both feet). One of the most powerful combinations for moving Qi throughout the entire body, relieving stagnation everywhere. Used for stress, pain, and generalized Qi stagnation.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Fu Organs <span class="pinyin">腑 Fǔ</span><span class="pronounce">"Foo"</span></div>
+        <div class="definition">The six hollow, Yang organs that transform and transport: Small Intestine, Gallbladder, Stomach, Large Intestine, Bladder, San Jiao. Contrasted with the Zang (solid, Yin) organs. Fu organs receive, process, and excrete — they do not store vital substances.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+    </div>
+
+    <!-- G -->
+    <div class="glossary-section" id="G">
+      <h2>G</h2>
+
+      <div class="term-entry">
+        <div class="term">Gallbladder <span class="pinyin">Dǎn 胆</span><span class="pronounce">"Dahn"</span></div>
+        <div class="definition">In TCM, the Gallbladder is the Fu organ paired with the Liver (Wood element). Beyond bile storage, it governs decision-making and courage in TCM (a person who can't make decisions has a "timid Gallbladder"). Its meridian runs along the side of the body and head — lateral headaches and migraines are often treated via the Gallbladder channel.</div>
+        <span class="module-ref">Modules 03, 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Generating Cycle <span class="pinyin">Shēng Xún 生循</span><span class="pronounce">"Shung Shwen"</span></div>
+        <div class="definition">In the Five Elements: the cycle by which each element nourishes and produces the next. Wood → Fire → Earth → Metal → Water → Wood. Each element is "mother" to the next and "child" of the previous. Clinically used to treat the "mother" to help the "child."</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Gu Qi <span class="pinyin">谷气</span><span class="pronounce">"Goo Chee"</span></div>
+        <div class="definition">"Grain Qi" — the Qi extracted from food by the Spleen and Stomach. One of the sources of Post-natal Qi. Combined with Kong Qi (Air Qi) in the chest to form Zong Qi.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+    </div>
+
+    <!-- H -->
+    <div class="glossary-section" id="H">
+      <h2>H</h2>
+
+      <div class="term-entry">
+        <div class="term">Heart <span class="pinyin">Xīn 心</span><span class="pronounce">"Shin"</span></div>
+        <div class="definition">In TCM, the Heart is "the Emperor" — the supreme organ. Functions: governs Blood and blood vessels (circulates Blood); houses the Shen (mind, consciousness, emotions, memory, sleep); controls sweating; opens to the tongue; manifests in the complexion. The Heart-Shen relationship means all mental-emotional disorders have a Heart component. Element: Fire.</div>
+        <span class="module-ref">Modules 03, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Heat <span class="pinyin">Rè 热</span><span class="pronounce">"Ruh"</span></div>
+        <div class="definition">One of the Six External Pathogenic Factors and a core Eight Principles category. Yang in nature: rises, moves upward, accelerates, consumes Yin fluids. Signs: fever, red face, thirst for cold, dark urine, constipation, rapid pulse, red tongue, yellow coating.</div>
+        <span class="module-ref">Modules 04, 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Huangdi Neijing <span class="pinyin">黄帝内经</span><span class="pronounce">"Hwang-dee Nay-jing"</span></div>
+        <div class="definition">"Yellow Emperor's Classic of Internal Medicine" — the foundational text of TCM, compiled around 200 BCE. Written as a dialogue between the Yellow Emperor (Huangdi) and his physician Qibo. Established Yin-Yang theory, Five Elements, organ theory, meridians, pulse diagnosis, and the core principles of TCM. Everything in TCM traces back to this text.</div>
+        <span class="module-ref">Module 01</span>
+      </div>
+    </div>
+
+    <!-- J -->
+    <div class="glossary-section" id="J">
+      <h2>J</h2>
+
+      <div class="term-entry">
+        <div class="term">Jing <span class="pinyin">精</span><span class="pronounce">"Jing" (rhymes with "sing")</span></div>
+        <div class="definition">Essence — the most dense, refined, fundamental substance of the body. One of the Three Treasures. Two forms: Pre-natal Jing (inherited from parents, finite, stored in Kidneys — governs constitution, growth, reproduction, aging) and Post-natal Jing (renewed from food and air via the Spleen/Stomach). Depleted by overwork, chronic stress, excessive sexual activity, insufficient sleep. Conserved by rest, meditation, and Qi Gong.</div>
+        <span class="module-ref">Modules 02, 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Jīng Luò <span class="pinyin">經絡</span><span class="pronounce">"Jing Lwaw"</span></div>
+        <div class="definition">The meridian/channel system — the network of pathways through which Qi and Blood flow throughout the body. "Jing" = the main channels (highways); "Luo" = the connecting vessels (secondary roads). Includes 12 primary meridians, 8 extraordinary vessels, and a web of smaller connecting channels.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+    </div>
+
+    <!-- K -->
+    <div class="glossary-section" id="K">
+      <h2>K</h2>
+
+      <div class="term-entry">
+        <div class="term">Kidney <span class="pinyin">Shèn 肾</span><span class="pronounce">"Shun"</span></div>
+        <div class="definition">In TCM, the Kidney is "the Root of Life" — the storehouse of Jing and the foundation of all Yin and Yang in the body. Functions: stores Jing; governs birth/growth/reproduction/aging; produces marrow, fills the brain, rules bones and teeth; controls water metabolism; "grasps" Qi from the Lung; opens to the ears; manifests in the head hair. Element: Water. The Kidney also houses the Ming Men (Gate of Life) — the source of all Yang.</div>
+        <span class="module-ref">Modules 03, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Kong Qi <span class="pinyin">空气</span><span class="pronounce">"Koong Chee"</span></div>
+        <div class="definition">"Air Qi" — the Qi extracted from air by the Lungs with each breath. Combined with Gu Qi (Grain Qi) to form Zong Qi (Gathering Qi).</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+    </div>
+
+    <!-- L -->
+    <div class="glossary-section" id="L">
+      <h2>L</h2>
+
+      <div class="term-entry">
+        <div class="term">Lǐ <span class="pinyin">里</span><span class="pronounce">"Lee"</span></div>
+        <div class="definition">Interior — one of the Eight Principles. A condition is Interior when the pathogen has penetrated to the internal organs. Signs: organ-specific symptoms, deep pulse, no aversion to external cold. Contrasted with Biǎo (Exterior).</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Liver <span class="pinyin">Gān 肝</span><span class="pronounce">"Gahn"</span></div>
+        <div class="definition">In TCM, the Liver is "the General" — responsible for strategy, smooth flow, and free movement. Functions: stores Blood (regulates blood volume); ensures smooth flow of Qi throughout the body (most important function); controls sinews/tendons; opens to the eyes; manifests in the nails. Emotion: anger. Element: Wood. The most commonly pathological organ in modern clinical practice — Liver Qi stagnation is the dominant modern pattern.</div>
+        <span class="module-ref">Modules 03, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Liver Qi Stagnation <span class="pinyin">Gān Qì Yù Jié 肝气郁结</span></div>
+        <div class="definition">The most commonly diagnosed TCM pattern in modern practice. Occurs when the Liver fails to maintain smooth flow of Qi — from stress, emotional suppression, or sedentary lifestyle. Signs: irritability, mood swings, depression, rib-side distension/pain, sighing, throat lump sensation, bloating, PMS, wiry pulse. Treatment: move Liver Qi with exercise, LV3+LI4 (Four Gates), and emotional expression.</div>
+        <span class="module-ref">Module 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Lung <span class="pinyin">Fèi 肺</span><span class="pronounce">"Fay"</span></div>
+        <div class="definition">In TCM, the Lung is "the Prime Minister" — second to the Heart, governing breath and outer protection. Functions: governs Qi and respiration; controls skin and body hair; governs Wei Qi (defensive Qi); controls dispersing and descending of Qi and fluids; opens to the nose. Emotion: grief. Element: Metal. Vulnerable to Dryness and Wind-Cold invasions.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+    </div>
+
+    <!-- M -->
+    <div class="glossary-section" id="M">
+      <h2>M</h2>
+
+      <div class="term-entry">
+        <div class="term">Meridians <span class="pinyin">see Jīng Luò</span></div>
+        <div class="definition">See Jīng Luò.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Ming Men <span class="pinyin">命门</span><span class="pronounce">"Ming Mun"</span></div>
+        <div class="definition">"Gate of Life" — the source of all Yang Qi in the body, housed in the Kidney. The DU4 acupoint on the spine is the external point of access. Ming Men fire drives all physiological warmth and activity. Depleted by overwork, excessive cold, aging, and constitutional weakness.</div>
+        <span class="module-ref">Modules 03, 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Moxibustion <span class="pinyin">Àijiǔ 艾灸</span><span class="pronounce">"Eye-jyow"</span></div>
+        <div class="definition">The therapeutic burning of dried Mugwort (Artemisia argyi — moxa) near or on acupuncture points. Provides warmth that penetrates deeply. Used for Cold, Yang deficiency, and deficiency patterns; contraindicated in Heat patterns. Forms: moxa stick, moxa on needle, direct moxa cone, moxa box.</div>
+        <span class="module-ref">Module 06</span>
+      </div>
+    </div>
+
+    <!-- N -->
+    <div class="glossary-section" id="N">
+      <h2>N</h2>
+
+      <div class="term-entry">
+        <div class="term">Neijing <span class="pinyin">see Huangdi Neijing</span></div>
+        <div class="definition">See Huangdi Neijing.</div>
+        <span class="module-ref">Module 01</span>
+      </div>
+    </div>
+
+    <!-- P -->
+    <div class="glossary-section" id="P">
+      <h2>P</h2>
+
+      <div class="term-entry">
+        <div class="term">Pattern <span class="pinyin">Zhèng 證</span><span class="pronounce">"Juhng"</span></div>
+        <div class="definition">The fundamental unit of TCM diagnosis. A pattern is the complete clinical picture: which organ is affected, what type of imbalance (deficiency/excess), what pathogen is involved, and the Eight Principles analysis. TCM treats the pattern, not a disease name. Two people with the same symptom may have different patterns requiring different treatments.</div>
+        <span class="module-ref">Modules 01, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Pericardium <span class="pinyin">Xīnbāo 心包</span><span class="pronounce">"Shin-bow"</span></div>
+        <div class="definition">The sixth Zang organ — "Heart Protector." In TCM, the Pericardium shields the Heart from direct attack by pathogens and emotional disturbance. Its meridian runs from the chest to the middle finger and passes through PC6 (Neiguan) — one of the most important points for nausea, anxiety, and heart palpitations. Paired with San Jiao.</div>
+        <span class="module-ref">Modules 03, 06</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Phlegm <span class="pinyin">Tán 痰</span><span class="pronounce">"Tahn"</span></div>
+        <div class="definition">A dense, congealed form of Dampness. TCM Phlegm is not just respiratory mucus — it can accumulate in any part of the body: in the chest (respiratory conditions), joints (rheumatoid arthritis), under the skin (lipomas, nodules), or in the mind ("Phlegm misting the Heart" — confusion, mental fogginess, psychiatric conditions). Arises from Spleen dysfunction and Dampness accumulation.</div>
+        <span class="module-ref">Modules 04, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Pulse Diagnosis <span class="pinyin">Mài Zhěn 脉诊</span><span class="pronounce">"My Juhn"</span></div>
+        <div class="definition">One of the most sophisticated diagnostic skills in TCM. The practitioner feels three positions on each wrist (Cun, Guan, Chi) corresponding to different organs, at different depths. Assesses: rate (slow/rapid), depth (floating/deep), strength (empty/full/forceful), quality (wiry, slippery, thin, choppy, etc.). 28 classical pulse qualities are described. Takes years of practice to master.</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+    </div>
+
+    <!-- Q -->
+    <div class="glossary-section" id="Q">
+      <h2>Q</h2>
+
+      <div class="term-entry">
+        <div class="term">Qi <span class="pinyin">气</span><span class="pronounce">"Chee" — rhymes with "see"</span></div>
+        <div class="definition">Vital energy — the most fundamental concept in TCM. The life force that animates all living things and flows through the meridian system. Five functions: transform, transport, hold, raise, protect. Types include: Yuan Qi (original/source), Wei Qi (defensive), Ying Qi (nutritive), Zong Qi (gathering), Zheng Qi (righteous), Gu Qi (grain), Kong Qi (air). Disease occurs when Qi is deficient, stagnant, rebellious (going the wrong direction), or sinking.</div>
+        <span class="module-ref">Modules 02, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Qi Deficiency <span class="pinyin">Qì Xū 气虚</span></div>
+        <div class="definition">A pattern of insufficient Qi. Signs: constant fatigue (especially after exertion), shortness of breath, weak voice, spontaneous sweating, frequent colds (weak Wei Qi), pale or normal tongue with weak pulse. Treatment: tonify Qi of the affected organ (ST36, CV6; herbs like Huang Qi, Ren Shen).</div>
+        <span class="module-ref">Module 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Qi Gong <span class="pinyin">气功</span><span class="pronounce">"Chee Goong"</span></div>
+        <div class="definition">Moving meditation and breathing practices that cultivate, regulate, and circulate Qi. "Qi" = vital energy; "Gong" = skill/work. Combines gentle movement, breath work, and mental focus. The therapeutic branch of what includes Tai Chi. The 8 Brocades (Ba Duan Jin) is the most accessible beginner Qi Gong form.</div>
+        <span class="module-ref">Modules 01, 08</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Qi Qing <span class="pinyin">七情</span><span class="pronounce">"Chee Ching"</span></div>
+        <div class="definition">The Seven Emotions — the internal emotional causes of disease in TCM. They are: Joy (Heart), Anger (Liver), Worry (Lung/Spleen), Pensiveness (Spleen), Sadness (Lung), Fear (Kidney), Fright/Shock (Heart/Kidney). Emotions become pathogenic when extreme, prolonged, or suppressed — not when experienced normally.</div>
+        <span class="module-ref">Module 04</span>
+      </div>
+    </div>
+
+    <!-- R -->
+    <div class="glossary-section" id="R">
+      <h2>R</h2>
+
+      <div class="term-entry">
+        <div class="term">Ren Mai <span class="pinyin">任脉</span><span class="pronounce">"Run My"</span></div>
+        <div class="definition">"Conception Vessel" — one of the Eight Extraordinary Vessels and the most important Yin channel. Runs along the midline of the front of the body from the perineum to the mouth. Governs all Yin meridians; particularly important for reproductive health, Yin, and Blood. With Du Mai, forms the primary energetic axis of the body.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+    </div>
+
+    <!-- S -->
+    <div class="glossary-section" id="S">
+      <h2>S</h2>
+
+      <div class="term-entry">
+        <div class="term">San Jiao <span class="pinyin">三焦</span><span class="pronounce">"Sahn Jyow"</span></div>
+        <div class="definition">"Triple Burner" or "Triple Warmer" — a unique Fu organ with no direct Western anatomical equivalent. Represents three functional zones of the torso: Upper Burner (chest — Heart and Lung), Middle Burner (epigastrium — Spleen and Stomach), Lower Burner (lower abdomen — Kidney, Bladder, Liver). Governs overall fluid metabolism and the transformation of Qi throughout the body. Paired with the Pericardium.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Seven Emotions <span class="pinyin">see Qi Qing</span></div>
+        <div class="definition">See Qi Qing.</div>
+        <span class="module-ref">Module 04</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Shen <span class="pinyin">神</span><span class="pronounce">"Shun" — rhymes with "fun"</span></div>
+        <div class="definition">Spirit, Mind, Consciousness — the most refined of the Three Treasures. Encompasses consciousness, thought, emotion, memory, sleep, and spirit. Housed in the Heart. When Shen is healthy: bright eyes, clear mind, emotional stability, restful sleep. When disturbed: anxiety, insomnia, confusion, mental illness. Shen is what makes a person "present."</div>
+        <span class="module-ref">Modules 02, 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Six External Pathogenic Factors <span class="pinyin">Liù Yín 六淫</span><span class="pronounce">"Lyoh Yin"</span></div>
+        <div class="definition">The six environmental forces that can invade the body and cause disease: Wind (Fēng), Cold (Hán), Heat (Rè), Dampness (Shī), Dryness (Zào), Summer-Heat (Shǔ). Wind is the most important — it is called the "spearhead of disease" and often combines with other factors (Wind-Cold, Wind-Heat, Wind-Damp).</div>
+        <span class="module-ref">Module 04</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Spleen <span class="pinyin">Pí 脾</span><span class="pronounce">"Pee"</span></div>
+        <div class="definition">In TCM, the Spleen is "the Minister of Transport" — the digestive center and source of all Post-natal Qi. Includes functions of the Western pancreas. Functions: transforms food into Qi and Blood (most important); transports nutrients; holds Blood in vessels; governs muscles and four limbs; maintains ascending Qi; opens to the mouth. Emotion: pensiveness/worry. Element: Earth. Most vulnerable to cold/raw food, sugar, and overthinking.</div>
+        <span class="module-ref">Modules 03, 07</span>
+      </div>
+    </div>
+
+    <!-- T -->
+    <div class="glossary-section" id="T">
+      <h2>T</h2>
+
+      <div class="term-entry">
+        <div class="term">TCM <span class="pinyin">中医 Zhōngyī</span><span class="pronounce">"Joong-ee"</span></div>
+        <div class="definition">Traditional Chinese Medicine — a complete, 2,500+ year old medical system originating in China. Based on the foundational theories of Qi, Yin-Yang, and the Five Elements. Five main treatment modalities: acupuncture, herbal medicine, dietary therapy, Tuina massage, and Qi Gong/Tai Chi. Uses pattern-based (holistic) diagnosis rather than disease-label diagnosis.</div>
+        <span class="module-ref">Module 01</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Three Treasures <span class="pinyin">Sān Bǎo 三宝</span><span class="pronounce">"Sahn Bow"</span></div>
+        <div class="definition">The three fundamental substances composing a human being: Jing (Essence — stored in Kidneys), Qi (vital energy — flows throughout), Shen (Spirit/Mind — housed in Heart). They exist on a spectrum from most dense/material (Jing) to most refined/immaterial (Shen). Each nourishes the next and vice versa.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Tongue Diagnosis <span class="pinyin">Shé Zhěn 舌诊</span></div>
+        <div class="definition">One of the most important TCM diagnostic tools. The practitioner examines: tongue body color (pale/normal/red/purple), tongue body shape (swollen/thin/cracked/scalloped), tongue coating (absent/thin/thick, white/yellow/greasy), and moisture. Different zones map to organs: tip = Heart/Lung, sides = Liver/Gallbladder, center = Spleen/Stomach, root = Kidney.</div>
+        <span class="module-ref">Module 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Tuina <span class="pinyin">推拿</span><span class="pronounce">"Twee-Nah"</span></div>
+        <div class="definition">Chinese therapeutic massage directed at the meridian system and acupoints. "Tui" = push, "Na" = grasp. More specific and vigorous than Western massage — uses techniques including pushing, grasping, rolling, pressing, and kneading on meridians and points. Effective for musculoskeletal conditions, pediatric disorders, and digestive problems.</div>
+        <span class="module-ref">Modules 01, 06</span>
+      </div>
+    </div>
+
+    <!-- W -->
+    <div class="glossary-section" id="W">
+      <h2>W</h2>
+
+      <div class="term-entry">
+        <div class="term">Wei Qi <span class="pinyin">卫气</span><span class="pronounce">"Way Chee"</span></div>
+        <div class="definition">Defensive Qi — the form of Qi that circulates on the body's surface (between skin and muscles) and protects against external pathogens. Governed by the Lung. Wei Qi is Yang in nature: fast-moving, protective, warming. Weak Wei Qi = frequent colds and infections. Strengthened by Lung tonics, outdoor exercise, and adequate sleep.</div>
+        <span class="module-ref">Modules 02, 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Wind <span class="pinyin">Fēng 风</span><span class="pronounce">"Fung"</span></div>
+        <div class="definition">The most important of the Six External Pathogenic Factors. Yang in nature: rapid onset, changing/migrating symptoms, affects the upper body. Called the "spearhead of disease" because it opens the body's surface and allows other pathogens to enter. Internal Wind arises from extreme Liver Yang or extreme Heat — manifests as tremors, sudden neurological symptoms, or stroke.</div>
+        <span class="module-ref">Module 04</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Wu Xing <span class="pinyin">五行</span><span class="pronounce">"Woo Shing"</span></div>
+        <div class="definition">See Five Elements.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+    </div>
+
+    <!-- X -->
+    <div class="glossary-section" id="X">
+      <h2>X</h2>
+
+      <div class="term-entry">
+        <div class="term">Xié Qì <span class="pinyin">邪气</span><span class="pronounce">"Shyeh Chee"</span></div>
+        <div class="definition">"Perverse/Evil Qi" — the general term for all pathogenic factors that cause disease. Contrasted with Zheng Qi (righteous/defensive Qi). Disease results from a battle between Xié Qì (the pathogen) and Zheng Qi (the body's resistance).</div>
+        <span class="module-ref">Module 04</span>
+      </div>
+    </div>
+
+    <!-- Y -->
+    <div class="glossary-section" id="Y">
+      <h2>Y</h2>
+
+      <div class="term-entry">
+        <div class="term">Yang <span class="pinyin">陽</span><span class="pronounce">"Yahng"</span></div>
+        <div class="definition">One half of the fundamental Yin-Yang duality. Yang aspects: warm, bright, active, ascending, exterior, functional, rapid. In the body: the back, the surface, the Fu (hollow) organs, Qi, and all warm/activating functions. Yang deficiency = cold, fatigue, slowing. Excess Yang = Heat, fever, agitation. Yang requires Yin as its root and anchor.</div>
+        <span class="module-ref">Modules 02, 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Yang Deficiency <span class="pinyin">Yáng Xū 阳虚</span></div>
+        <div class="definition">A pattern of insufficient Yang (warming/activating function). Signs: feeling persistently cold (especially lower back and knees), cold limbs, low motivation, low libido, frequent pale urination, loose stools (often at dawn), puffy body, slow metabolism. Tongue: pale and wet. Pulse: deep, slow, weak. Root is usually Kidney Yang deficiency. Treatment: warm and tonify Yang with moxa, warming herbs and foods.</div>
+        <span class="module-ref">Module 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Yin <span class="pinyin">陰</span><span class="pronounce">"Yin" — rhymes with "in"</span></div>
+        <div class="definition">One half of the fundamental Yin-Yang duality. Yin aspects: cool, dark, still, descending, interior, substantial, slow. In the body: the front, the interior, the Zang (solid) organs, Blood and Body Fluids. Yin deficiency = dryness, Empty Heat. Excess Yin = Cold, sluggishness. Yin requires Yang as its dynamic force.</div>
+        <span class="module-ref">Modules 02, 05</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Yin Deficiency <span class="pinyin">Yīn Xū 阴虚</span></div>
+        <div class="definition">A pattern of insufficient Yin (cooling, moistening substance). Produces Empty Heat because insufficient Yin fails to anchor Yang. Signs: night sweats, afternoon low-grade fever, hot palms and soles, dry mouth at night, malar flush, restless sleep, dry stools. Tongue: red with little or no coating, may have cracks. Pulse: thin and rapid. Most commonly affects Kidney, Liver, Heart, Lung, Stomach.</div>
+        <span class="module-ref">Modules 02, 07</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Ying Qi <span class="pinyin">营气</span><span class="pronounce">"Ying Chee"</span></div>
+        <div class="definition">Nutritive Qi — the form of Qi that flows within the meridians and nourishes all the organs and tissues. More interior and denser than Wei Qi. Closely related to Blood (they flow together in the meridians). Deficiency of Ying Qi → Blood deficiency signs.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Yuan Qi <span class="pinyin">元气</span><span class="pronounce">"Ywen Chee"</span></div>
+        <div class="definition">Original/Source Qi — the most fundamental Qi, inherited from parents and stored in the Kidneys. The basis of all other types of Qi in the body. Yuan Qi is finite and difficult to replenish — it is the constitutional foundation of vitality. Depleted by overwork, chronic stress, excessive sexual activity. Conserved by meditation, adequate sleep, and Qi Gong.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+    </div>
+
+    <!-- Z -->
+    <div class="glossary-section" id="Z">
+      <h2>Z</h2>
+
+      <div class="term-entry">
+        <div class="term">Zang Organs <span class="pinyin">臟 Zàng</span><span class="pronounce">"Dzahng"</span></div>
+        <div class="definition">The five (or six) solid, Yin organs that store vital substances: Heart, Liver, Spleen, Lung, Kidney, and Pericardium. The Zang organs are the primary organs of TCM clinical practice — they store Jing, Qi, Blood, Shen, and Body Fluids. Contrasted with the Fu (hollow, Yang) organs.</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Zang-Fu <span class="pinyin">臟腑</span><span class="pronounce">"Dzahng-Foo"</span></div>
+        <div class="definition">The complete TCM organ system — 6 Zang (solid, Yin) + 6 Fu (hollow, Yang) organs. Each Zang is paired with a Fu in a Yin-Yang interior-exterior relationship sharing a meridian pathway. The pairings by element: Wood (Liver-Gallbladder), Fire (Heart-Small Intestine), Earth (Spleen-Stomach), Metal (Lung-Large Intestine), Water (Kidney-Bladder), Fire (Pericardium-San Jiao).</div>
+        <span class="module-ref">Module 03</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Zheng Qi <span class="pinyin">正气</span><span class="pronounce">"Juhng Chee"</span></div>
+        <div class="definition">"Righteous Qi" or "Upright Qi" — the body's overall ability to resist disease, maintain health, and recover from illness. The TCM equivalent of immune function + constitutional vitality. Disease occurs when Xié Qì (pathogenic Qi) is stronger than Zheng Qi. Treatment that strengthens Zheng Qi is called tonification.</div>
+        <span class="module-ref">Modules 02, 04</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Zhèng <span class="pinyin">證</span><span class="pronounce">"Juhng"</span></div>
+        <div class="definition">See Pattern.</div>
+        <span class="module-ref">Module 01</span>
+      </div>
+
+      <div class="term-entry">
+        <div class="term">Zong Qi <span class="pinyin">宗气</span><span class="pronounce">"Dzoong Chee"</span></div>
+        <div class="definition">"Gathering Qi" or "Pectoral Qi" — Qi formed in the chest from the combination of Gu Qi (Grain Qi from food) and Kong Qi (Air Qi from breath). Gathers in the chest and drives respiration and the Heart beat. The foundation for Ying Qi and Wei Qi.</div>
+        <span class="module-ref">Module 02</span>
+      </div>
+
+    </div>
+    </div><!-- end glossaryContent -->
+
+    <div class="mod-nav">
+      <a href="module-08-lifestyle.html" class="prev"><span class="label">Back to</span>Module 08 — Lifestyle</a>
+      <a href="index.html" class="next"><span class="label">Return to</span>Course Home</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Glossary · 200+ Terms
+  </footer>
+</div>
+
+<script>
+function filterGlossary() {
+  const input = document.getElementById('glossarySearch').value.toLowerCase();
+  const entries = document.querySelectorAll('.term-entry');
+  const sections = document.querySelectorAll('.glossary-section');
+  const nav = document.getElementById('glossaryNav');
+
+  if (!input) {
+    entries.forEach(e => e.style.display = '');
+    sections.forEach(s => s.style.display = '');
+    nav.style.display = 'flex';
+    return;
+  }
+
+  nav.style.display = 'none';
+
+  sections.forEach(section => {
+    let hasVisible = false;
+    section.querySelectorAll('.term-entry').forEach(entry => {
+      const text = entry.textContent.toLowerCase();
+      if (text.includes(input)) {
+        entry.style.display = '';
+        hasVisible = true;
+      } else {
+        entry.style.display = 'none';
+      }
+    });
+    section.style.display = hasVisible ? '' : 'none';
+  });
+}
+</script>
+  <script src="course.js"></script>
+</body>
+</html>

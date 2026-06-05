@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 07 — Patterns of Disharmony | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pattern-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .pattern-card .pattern-header {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pattern-card .pattern-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+    }
+    .pattern-card .pattern-tag {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 10px;
+      border-radius: 10px;
+      color: white;
+    }
+    .pattern-card .pattern-body {
+      padding: 20px;
+      background: white;
+    }
+    .pattern-card .symptoms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .pattern-card .symptom-group h5 {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    .pattern-card .symptom-group ul {
+      margin: 0;
+      padding-left: 16px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: var(--text-med);
+    }
+    .deficiency-header { background: linear-gradient(135deg, #3A6B8A, #2D5070); }
+    .excess-header { background: linear-gradient(135deg, #B85C38, #8A3A20); }
+    .liver-header { background: linear-gradient(135deg, #4A7A3A, #2D5020); }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">analytics</span></span>
+    <div>
+      <div class="course-title">Module 07</div>
+      <div class="page-title">Patterns of Disharmony</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html" class="active"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 87%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;" class="progress-label">Module 7 of 8</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 07</div>
+
+    <h1>Patterns of Disharmony</h1>
+    <p class="module-subtitle">The most common TCM patterns — how to recognize them in yourself and others — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 minutes</p>
+    <div class="toc"></div>
+
+    <p>This module brings everything together. Having learned the organs (Module 03), the pathogenic factors (Module 04), and diagnosis (Module 05), we can now look at the most clinically common <strong>patterns of disharmony</strong> — the named configurations of imbalance that a TCM practitioner identifies and treats.</p>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> What Is a Pattern?</span>
+      A TCM pattern is the complete clinical picture: which organ is affected + what type of imbalance (deficiency/excess) + what pathogen is involved (Cold, Heat, Dampness, etc.) + what the Eight Principles analysis shows. For example: <em>"Liver Qi Stagnation with Spleen Deficiency"</em> tells you everything about what's happening and points directly to the treatment.
+    </div>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Learning Note</span>
+      There are hundreds of named TCM patterns. This module focuses on the <strong>most clinically common patterns in modern practice</strong> — the ones you'll see in yourself, friends, family, and patients most frequently. Master these and you'll have working clinical literacy.
+    </div>
+
+    <!-- ==================== DEFICIENCY PATTERNS ==================== -->
+    <h2>7.1 Deficiency Patterns</h2>
+    <p>Deficiency patterns occur when the body lacks sufficient Qi, Blood, Yin, or Yang to function properly. They tend to be chronic, develop gradually, and respond to gentle tonification. They are <em>Interior, Deficient</em> patterns.</p>
+
+    <!-- QI DEFICIENCY -->
+    <div class="pattern-card">
+      <div class="pattern-header deficiency-header">
+        <div class="pattern-name">Qi Deficiency (气虚 Qì Xū)</div>
+        <div class="pattern-tag">Deficiency · Interior</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> The body doesn't have enough functional energy. Think of it as the "engine running on low fuel" — everything works, but poorly and with great effort.</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li>Constant fatigue, especially after exertion</li>
+              <li>Shortness of breath on exertion</li>
+              <li>Weak, soft voice; dislikes talking</li>
+              <li>Spontaneous daytime sweating</li>
+              <li>Easily catches colds (weak Wei Qi)</li>
+              <li>Worse with overwork, better with rest</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: pale or normal, may have teeth marks</li>
+              <li>Pulse: weak, soft, empty</li>
+            </ul>
+            <h5>Most Commonly Affects</h5>
+            <ul>
+              <li>Spleen (digestion, muscle weakness)</li>
+              <li>Lung (breathlessness, immunity)</li>
+              <li>Heart (palpitations, poor memory)</li>
+              <li>Kidney (lower back weakness)</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Common causes:</strong> Overwork, chronic illness, poor diet, excessive worry.</p>
+        <p><strong>Treatment principle:</strong> Tonify Qi of the affected organ. Key acupoints: ST36, SP6, CV6 (Qi Sea — on the midline below the navel). Key herbs: Huang Qi (Astragalus), Ren Shen (Ginseng), Dang Shen (Codonopsis).</p>
+      </div>
+    </div>
+
+    <!-- BLOOD DEFICIENCY -->
+    <div class="pattern-card">
+      <div class="pattern-header deficiency-header">
+        <div class="pattern-name">Blood Deficiency (血虚 Xuè Xū)</div>
+        <div class="pattern-tag">Deficiency · Interior</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> Insufficient Blood to nourish all the tissues, organs, and especially the Shen (mind). Very common in women and in people who are chronically depleted.</p>
+        <p><em>Note: TCM Blood deficiency does not always equal anemia by blood test. A person can have "normal" hemoglobin but still show a clear TCM Blood deficiency pattern.</em></p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li>Pale complexion, pale lips, pale nails</li>
+              <li>Dizziness and lightheadedness</li>
+              <li>Blurry vision, dry eyes, floaters</li>
+              <li>Insomnia (hard to fall asleep) or vivid dreams</li>
+              <li>Poor memory, difficulty concentrating</li>
+              <li>Dry skin, brittle hair and nails</li>
+              <li>Palpitations (Heart Blood deficiency)</li>
+              <li>Scanty or absent periods, light-colored menstrual blood</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: pale body, thin</li>
+              <li>Pulse: thin/thready, choppy, or weak</li>
+            </ul>
+            <h5>Most Commonly Affects</h5>
+            <ul>
+              <li>Heart (insomnia, palpitations)</li>
+              <li>Liver (vision, tendon, menstruation)</li>
+              <li>Spleen (source of Blood production)</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Common causes:</strong> Poor diet (especially insufficient protein and iron-rich foods), chronic blood loss, overwork, insufficient sleep, excessive mental activity.</p>
+        <p><strong>Treatment principle:</strong> Nourish and build Blood. Key acupoints: SP6, ST36, BL17 (Diaphragm Shu — the "Sea of Blood"). Key herbs: Dang Gui (Angelica root — the premier blood tonic), Shu Di Huang, Bai Shao (White Peony).</p>
+      </div>
+    </div>
+
+    <!-- YIN DEFICIENCY -->
+    <div class="pattern-card">
+      <div class="pattern-header deficiency-header">
+        <div class="pattern-name">Yin Deficiency (阴虚 Yīn Xū)</div>
+        <div class="pattern-tag">Deficiency · Interior · Empty Heat</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> The body's cooling, moistening, and nourishing substance is insufficient. Since Yin normally anchors and cools Yang, Yin deficiency allows Yang to "float upward" — creating signs of Empty Heat (heat from deficiency, not excess).</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li><strong>Night sweats</strong> (sweat while sleeping, stop when awake)</li>
+              <li>Afternoon low-grade fever or feeling of heat</li>
+              <li>Hot palms and soles (the "five center heat")</li>
+              <li>Dry mouth and throat, especially at night</li>
+              <li>Dry stools, infrequent urination</li>
+              <li>Malar flush (red cheekbones)</li>
+              <li>Restless sleep, difficulty staying asleep</li>
+              <li>Tinnitus (ringing in ears)</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: red or dark red, with little or no coating, may have cracks</li>
+              <li>Pulse: thin, rapid, and floating at the surface</li>
+            </ul>
+            <h5>Most Commonly Affects</h5>
+            <ul>
+              <li>Kidney (root of all Yin)</li>
+              <li>Liver (Liver-Kidney Yin deficiency)</li>
+              <li>Heart (Heart Yin deficiency)</li>
+              <li>Lung (chronic dry cough)</li>
+              <li>Stomach (chronic gastritis)</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Common causes:</strong> Chronic overwork ("burning the candle at both ends"), insufficient sleep, chronic stress, prolonged Heat illness consuming fluids, excessive sexual activity, aging.</p>
+        <p><strong>Treatment principle:</strong> Nourish Yin, clear Empty Heat, calm the Shen. Key acupoints: KI3, SP6, KI6, HT6. Key herbs: Shu Di Huang, Zhi Mu, Huang Bai (to clear empty heat), Mai Dong (Ophiopogon).</p>
+        <p><strong>Lifestyle note:</strong> Rest is medicine for Yin deficiency. Burning energy faster than it can be recovered depletes Yin. The antidote is sleep, meditation, gentle movement, and cooling foods.</p>
+      </div>
+    </div>
+
+    <!-- YANG DEFICIENCY -->
+    <div class="pattern-card">
+      <div class="pattern-header deficiency-header">
+        <div class="pattern-name">Yang Deficiency (阳虚 Yáng Xū)</div>
+        <div class="pattern-tag">Deficiency · Interior · Cold</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> Yang is the warm, active, transforming force. Yang deficiency = insufficient warmth → the body becomes cold. The most important Yang to tonify is Kidney Yang (the "root" of all Yang).</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li><strong>Feeling cold</strong>, especially in the back, knees, and lower limbs</li>
+              <li>Cold limbs and poor circulation</li>
+              <li>Fatigue, low motivation, lack of drive</li>
+              <li>Low libido</li>
+              <li>Frequent, pale urination; nocturia (waking to urinate at night)</li>
+              <li>Loose stools, often early morning diarrhea</li>
+              <li>Puffy face and body (Yang too weak to transform fluids)</li>
+              <li>Slow metabolism, difficulty losing weight</li>
+              <li>Aversion to cold, improves significantly in warm weather</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: pale, wet/moist, often swollen; white coating</li>
+              <li>Pulse: deep, slow, weak</li>
+            </ul>
+            <h5>Most Commonly Affects</h5>
+            <ul>
+              <li>Kidney (root Yang; low back, knees)</li>
+              <li>Spleen (digestive Yang — cold digestion)</li>
+              <li>Heart (heart Yang deficiency — cold extremities, heart failure)</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Common causes:</strong> Constitutional weakness, aging (Yang naturally declines with age), chronic illness, overwork, excessive cold exposure, excessive consumption of cold/raw foods, overuse of cold-natured medications.</p>
+        <p><strong>Treatment principle:</strong> Warm and tonify Yang. Key acupoints: CV4 (Guan Yuan — the gate of original Qi), DU4 (Ming Men — Gate of Life), KI3, moxa strongly. Key herbs: Fu Zi (Aconite — powerful Yang tonic, used carefully), Rou Gui (Cinnamon bark), Ba Ji Tian.</p>
+      </div>
+    </div>
+
+    <!-- ==================== EXCESS PATTERNS ==================== -->
+    <h2>7.2 Common Excess Patterns</h2>
+    <p>Excess patterns occur when a pathogenic factor is present in excess — too much Heat, Dampness, Phlegm, stagnant Qi or Blood. Treatment focuses on dispersing, clearing, or draining the excess.</p>
+
+    <!-- LIVER QI STAGNATION -->
+    <div class="pattern-card">
+      <div class="pattern-header liver-header">
+        <div class="pattern-name">Liver Qi Stagnation (肝气郁结 Gān Qì Yù Jié)</div>
+        <div class="pattern-tag">Stagnation · Interior</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> The Liver's primary job is ensuring the smooth, free flow of Qi throughout the body. When this fails — from stress, suppressed emotions, or a sedentary lifestyle — Qi stagnates. This is <strong>the most commonly diagnosed pattern in modern clinical TCM practice</strong>, especially in urban populations.</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li>Emotional: irritability, frustration, mood swings, depression (especially without clear cause)</li>
+              <li>Rib-side (hypochondriac) distension or pain</li>
+              <li>Sighing frequently</li>
+              <li>Sensation of a lump in the throat (Plum Pit Qi)</li>
+              <li>Bloating, gas, alternating constipation and diarrhea</li>
+              <li>PMS: breast distension, irritability, cramps before period</li>
+              <li>Symptoms worse with stress, better with exercise or emotional expression</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: may be normal or slightly purple/dusky; slight redness on sides</li>
+              <li>Pulse: wiry (taut like a guitar string)</li>
+            </ul>
+            <h5>Common Progressions</h5>
+            <ul>
+              <li>→ Liver Fire (prolonged stagnation generates Heat)</li>
+              <li>→ Liver attacking Spleen (digestive disorders)</li>
+              <li>→ Blood Stasis (prolonged Qi stagnation)</li>
+              <li>→ Phlegm accumulation</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Common causes:</strong> Chronic stress, emotional suppression, frustration, irregular lifestyle, excessive sitting, irregular meals.</p>
+        <p><strong>Treatment principle:</strong> Move Liver Qi, smooth the Liver, resolve stagnation. Key acupoints: LV3, LV14, GB34, PC6, CV17. The "Four Gates" (LI4 + LV3) is a go-to combination. Exercise is medicine for this pattern.</p>
+      </div>
+    </div>
+
+    <!-- DAMPNESS ACCUMULATION -->
+    <div class="pattern-card">
+      <div class="pattern-header excess-header">
+        <div class="pattern-name">Dampness Accumulation (湿邪 Shī Xié)</div>
+        <div class="pattern-tag">Excess · Interior or Exterior</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> Dampness is a thick, heavy, lingering pathogen that accumulates when the Spleen fails to transform and transport fluids properly. Very common in people who eat a lot of cold/raw food, dairy, sugar, or alcohol, and who live sedentary lives.</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li>Heavy, tired feeling in the body and head</li>
+              <li>Brain fog, mental cloudiness</li>
+              <li>Abdominal bloating and distension</li>
+              <li>Loose or sticky stools</li>
+              <li>Reduced appetite</li>
+              <li>Puffy face, swollen limbs, edema</li>
+              <li>Feeling of mucus or phlegm</li>
+              <li>Worse in damp, cloudy weather</li>
+              <li>Fatigue that is not relieved by sleep</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: swollen/enlarged, teeth marks, thick white or greasy coating</li>
+              <li>Pulse: slippery, slow, or soggy</li>
+            </ul>
+            <h5>Damp-Heat Variation</h5>
+            <ul>
+              <li>Yellow greasy tongue coating</li>
+              <li>Foul-smelling stools</li>
+              <li>Burning sensations with Dampness symptoms</li>
+              <li>Common in IBS-type conditions</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Treatment principle:</strong> Strengthen Spleen Qi, transform and drain Dampness. Key acupoints: SP9 (Yinlingquan — drains Dampness), ST36, SP6, CV12 (Middle of the abdomen — strengthens Spleen/Stomach). Key herbs: Yi Yi Ren (Job's tears), Fu Ling (Poria), Cang Zhu.</p>
+        <p><strong>Dietary advice:</strong> Warm, cooked foods; reduce cold/raw foods, dairy, sugar, alcohol. Ginger tea and congee are therapeutic.</p>
+      </div>
+    </div>
+
+    <!-- BLOOD STASIS -->
+    <div class="pattern-card">
+      <div class="pattern-header excess-header">
+        <div class="pattern-name">Blood Stasis (血瘀 Xuè Yū)</div>
+        <div class="pattern-tag">Stagnation · Interior</div>
+      </div>
+      <div class="pattern-body">
+        <p><strong>The core picture:</strong> Blood is not circulating freely — it has become "stuck." This causes characteristic fixed, sharp, stabbing pain, and visible signs of poor circulation. Blood Stasis is the TCM explanation for many chronic pain conditions, scar tissue, varicose veins, fibroids, and clotting disorders.</p>
+        <div class="symptoms-grid">
+          <div class="symptom-group">
+            <h5>Key Symptoms</h5>
+            <ul>
+              <li><strong>Fixed, stabbing pain</strong> (unlike Wind-type pain that moves)</li>
+              <li>Pain worse at night, worse with pressure</li>
+              <li>Dark, clotted menstrual blood; painful periods</li>
+              <li>Purple or dark lips, face, or fingertips</li>
+              <li>Visible varicose veins or spider veins</li>
+              <li>Masses, lumps, fibroids</li>
+              <li>Old injuries that never fully healed</li>
+              <li>Dark or purple discoloration under the eyes</li>
+            </ul>
+          </div>
+          <div class="symptom-group">
+            <h5>Tongue &amp; Pulse</h5>
+            <ul>
+              <li>Tongue: purple, dark red, or with purple spots; often has sublingual (under tongue) purple veins</li>
+              <li>Pulse: choppy (rough, hesitant) or wiry</li>
+            </ul>
+            <h5>Common Causes</h5>
+            <ul>
+              <li>Trauma and injury (most acute cause)</li>
+              <li>Prolonged Qi stagnation → Blood stasis</li>
+              <li>Cold causing Blood to congeal</li>
+              <li>Qi deficiency (Qi can't move Blood)</li>
+              <li>Heat "drying" the Blood</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>Treatment principle:</strong> Invigorate Blood, break stasis, relieve pain. Key acupoints: SP10 (Sea of Blood), BL17, ST36, LV3. Cupping is very effective for Blood Stasis. Key herbs: Dan Shen (Salvia), Tao Ren (Peach kernel), Hong Hua (Safflower).</p>
+      </div>
+    </div>
+
+    <!-- ==================== HOW PATTERNS COMBINE ==================== -->
+    <h2>7.3 How Patterns Combine</h2>
+
+    <p>In real clinical practice, patients rarely have just one clean pattern. Most people — especially those with chronic conditions — have <strong>two, three, or even four patterns simultaneously</strong>. Understanding how patterns arise from each other is essential to understanding TCM diagnosis.</p>
+
+    <h3>Common Compound Patterns</h3>
+    <table>
+      <tr><th>Compound Pattern</th><th>How It Arises</th><th>Clinical Picture</th></tr>
+      <tr>
+        <td><strong>Liver Qi Stagnation with Spleen Deficiency</strong></td>
+        <td>Liver Qi stagnation "invades" or "over-controls" the Spleen (Wood controls Earth in the Five Elements)</td>
+        <td>Stress → irritability + bloating, alternating bowel, PMS — the classic IBS picture in TCM</td>
+      </tr>
+      <tr>
+        <td><strong>Heart and Spleen Deficiency</strong></td>
+        <td>Overwork + overthinking depletes both Heart Blood and Spleen Qi simultaneously</td>
+        <td>Insomnia, poor memory, palpitations + fatigue, poor digestion, pale tongue — common in students and desk workers</td>
+      </tr>
+      <tr>
+        <td><strong>Kidney Yin Deficiency with Liver Yang Rising</strong></td>
+        <td>Kidney Yin (Water) fails to nourish and anchor Liver Yang → Liver Yang floats upward</td>
+        <td>Night sweats, tinnitus, lower back weakness + migraines, dizziness, hypertension, anger — very common in midlife</td>
+      </tr>
+      <tr>
+        <td><strong>Spleen Qi Deficiency with Dampness</strong></td>
+        <td>Weak Spleen fails to transform fluids → Dampness accumulates</td>
+        <td>Fatigue, bloating, loose stools, brain fog, heaviness — the most common chronic pattern in modern urban life</td>
+      </tr>
+      <tr>
+        <td><strong>Lung and Kidney Qi Deficiency</strong></td>
+        <td>Kidney Qi fails to "grasp" Qi from the Lung; or chronic Lung condition depletes Kidney</td>
+        <td>Breathlessness on exertion, lower back weakness, frequent urination, low energy — common in chronic respiratory conditions and aging</td>
+      </tr>
+    </table>
+
+    <h3>Self-Assessment: Reading Your Own Patterns</h3>
+    <p>Use the patterns above to reflect on your own constitution. Most people have a dominant deficiency pattern (their constitution) plus situational excess patterns (from lifestyle, stress, etc.).</p>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> Self-Reflection Exercise</span>
+      Read through the patterns above and note which symptoms resonate with your experience. Then ask:
+      <ol style="margin-top: 10px;">
+        <li>Do my symptoms suggest primarily <em>deficiency</em> (fatigue, pale, weak, chronic) or <em>excess</em> (pain, stagnation, congestion, acute)?</li>
+        <li>Do I tend toward <em>Heat</em> (hot, red, fast, thirsty, constipated) or <em>Cold</em> (cold, pale, slow, no thirst, loose)?</li>
+        <li>Which organ's symptoms cluster together for me? (Liver: stress, irritability, PMS, rib-side tension; Spleen: fatigue, bloating, overthinking; Kidney: low back, aging, fear, ears)</li>
+        <li>What lifestyle factors in Module 04 might be generating or worsening these patterns?</li>
+      </ol>
+      <strong>Note:</strong> Self-diagnosis is educational, not medical. For treatment, see a licensed practitioner.
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 07 Summary</h3>
+      <ul>
+        <li><strong>Deficiency patterns:</strong> Qi deficiency (fatigue, weak, spontaneous sweat), Blood deficiency (pale, dry, poor memory, scanty periods), Yin deficiency (night sweats, Empty Heat, dry), Yang deficiency (cold, slow, puffy)</li>
+        <li><strong>Excess patterns:</strong> Liver Qi stagnation (stress, irritability, bloating, wiry pulse — most common modern pattern), Dampness (heavy, foggy, greasy coating), Blood Stasis (stabbing fixed pain, purple tongue)</li>
+        <li>Patterns arise from each other: Qi stagnation → Blood Stasis; Qi deficiency → Dampness; Yin deficiency → Empty Heat</li>
+        <li>Most real patients have compound patterns — multiple imbalances simultaneously</li>
+        <li>Know the tongue and pulse for each pattern — they're the objective evidence that confirms the diagnosis</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 07 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. A 42-year-old woman has migraines that worsen with stress, night sweats, tinnitus, ringing in her ears, a red tongue with little coating, and a thin, wiry, rapid pulse. What is the most likely pattern?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          <strong>Kidney Yin Deficiency with Liver Yang Rising.</strong> Kidney Yin (Water) is insufficient to nourish and anchor Liver Yang → Liver Yang rises upward. Migraines + stress-worsening = Liver Yang rising; night sweats + red tongue without coating + thin rapid pulse = Yin deficiency (Empty Heat); tinnitus = Kidney involvement. This is one of the most common midlife patterns.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. What distinguishes Yin deficiency from Yang deficiency in terms of the "Hot/Cold" axis?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          <strong>Yin deficiency → Empty Heat</strong> (feeling hot, night sweats, hot palms/soles, red tongue, rapid pulse — because Yin is insufficient to cool and anchor Yang).<br>
+          <strong>Yang deficiency → Cold from deficiency</strong> (feeling cold, cold extremities, pale tongue, slow pulse — because Yang's warming function is insufficient).<br>
+          Both are deficiency patterns, but they produce opposite temperature presentations.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Why is Liver Qi Stagnation so dominant in modern urban populations?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          The Liver is responsible for smooth flow of Qi and is the organ most sensitive to stress, frustration, and suppressed emotions. Modern life offers: chronic work stress with limited ability to express frustration, sedentary desk jobs (Qi can't flow in a body that doesn't move), irregular meals under stress (affects Liver-Spleen relationship), insufficient outdoor time, and social environments where emotional expression is constrained. All of these cause Liver Qi to stagnate.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. A patient has pain that is stabbing, fixed in location, worse at night, and worse with pressure. Their periods are painful with dark clotted blood. What pattern does this indicate?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          <strong>Blood Stasis (Xuè Yū).</strong> The distinguishing features are: stabbing pain (not dull or aching), fixed location (unlike Wind which migrates), worse at night (Blood is more Yin and stagnates at night), worse with pressure (Excess pattern), and dark clotted menstrual blood (classic Blood Stasis in the uterus). The tongue would likely be purple or have purple spots; pulse would be choppy.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. A person has fatigue, bloating after meals, loose stools, heavy limbs, brain fog, a swollen pale tongue with teeth marks and a thick greasy white coating, and a slippery soft pulse. Name the pattern.</p>
+        <div id="q5-reveal" class="quiz-reveal">
+          <strong>Spleen Qi Deficiency with Dampness Accumulation.</strong> Every sign points here: fatigue/loose stools = Spleen Qi deficiency; bloating/heavy limbs/brain fog = Dampness; swollen tongue with teeth marks = Spleen Qi deficiency (tongue waterlogged, presses against teeth); thick greasy coating = Dampness; slippery pulse = Dampness. This is the single most common chronic pattern in modern TCM practice.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q5-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-06-acupuncture.html" class="prev"><span class="label">Previous Module</span>06 — Acupuncture &amp; Bodywork</a>
+      <a href="module-08-lifestyle.html" class="next"><span class="label">Next Module</span>08 — Lifestyle &amp; Self-Care</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 7 of 8
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

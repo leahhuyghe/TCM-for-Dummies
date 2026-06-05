@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 09 — Classical Herbal Formulas | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .formula-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin: 20px 0;
+    }
+    .formula-card h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--jade-dark);
+      letter-spacing: 0;
+      text-transform: none;
+      padding-left: 0;
+      border-left: none;
+      margin-bottom: 4px;
+    }
+    .formula-card .formula-chinese {
+      font-size: 15px;
+      color: var(--jade);
+      font-family: 'Figtree', sans-serif;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+    .formula-card .formula-indication {
+      background: var(--warm-gray);
+      border-left: 3px solid var(--jade);
+      padding: 8px 14px;
+      border-radius: 0 4px 4px 0;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: var(--text-med);
+    }
+    .herb-roles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .herb-role-item {
+      border-radius: 5px;
+      padding: 10px 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .role-chief   { background: #FFF8EC; border: 1px solid #E8D5A3; }
+    .role-deputy  { background: #F0F7F7; border: 1px solid #B5D5D5; }
+    .role-asst    { background: #F5F0F8; border: 1px solid #C8B8D8; }
+    .role-envoy   { background: #F0F4F8; border: 1px solid #B8CDD8; }
+    .herb-role-item .role-label {
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .role-chief .role-label   { color: #6D4F2D; }
+    .role-deputy .role-label  { color: var(--jade-dark); }
+    .role-asst .role-label    { color: var(--purple); }
+    .role-envoy .role-label   { color: var(--blue); }
+    .role-analogy {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--warm-gray);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 8px 0;
+    }
+    .role-analogy .ra-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .role-analogy .ra-text {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-med);
+      line-height: 1.5;
+    }
+    .role-analogy .ra-title {
+      font-weight: 700;
+      color: var(--text-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .deficiency-table th { background: var(--warm-gray); }
+    .formula-section { margin-top: 8px; }
+    .caution-tag {
+      display: inline-block;
+      background: #FDF0EC;
+      color: var(--red);
+      border: 1px solid #E8B8A0;
+      border-radius: 4px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      padding: 2px 10px;
+      margin-top: 8px;
+    }
+    .three-drains {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .three-col-item {
+      border-radius: 5px;
+      padding: 12px 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .col-tonic  { background: #F0F7F7; border: 1px solid #B5D5D5; }
+    .col-drain  { background: #FDF0EC; border: 1px solid #E8B8A0; }
+    .col-tonic .col-label  { color: var(--jade-dark); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 3px; }
+    .col-drain .col-label  { color: var(--red); font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; display: block; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">local_pharmacy</span></span>
+    <div>
+      <div class="course-title">Module 09</div>
+      <div class="page-title">Classical Herbal Formulas</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html" class="active"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;">Module 9 of 11</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 09</div>
+
+    <h1>Classical Herbal Formulas</h1>
+    <p class="module-subtitle">The art of combining herbs into formulas — and the key prescriptions behind TCM's most common patterns — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 min</p>
+
+    <p>Western herbalism often uses single herbs: take echinacea for immunity, take valerian for sleep. TCM does almost the exact opposite. In over two thousand years of development, Chinese practitioners learned that the real therapeutic power lies not in individual plants but in the artful combination of many — a formula where each herb plays a specific, intentional role, the herbs amplify each other's strengths, and unwanted side effects are counterbalanced. This module introduces the logic behind that system and walks through the ten to fifteen most important classical formulas a TCM student should know by heart.</p>
+
+    <div class="toc">
+      <div class="toc-title">In This Module</div>
+      <ol>
+        <li><a href="#s1">9.1 Why Formulas, Not Single Herbs</a></li>
+        <li><a href="#s2">9.2 Formulas for Deficiency Patterns</a></li>
+        <li><a href="#s3">9.3 Formulas for Excess Patterns</a></li>
+        <li><a href="#s4">9.4 How to Read a Prescription</a></li>
+        <li><a href="#s5">9.5 Safety &amp; Cautions</a></li>
+      </ol>
+    </div>
+
+    <!-- ==================== 9.1 WHY FORMULAS ==================== -->
+    <h2 id="s1">9.1 Why Formulas, Not Single Herbs</h2>
+
+    <p>When you visit a TCM practitioner and receive an herbal prescription, you will rarely be given a single herb. You will receive a <em>formula</em> — a carefully assembled combination of anywhere from four to twenty individual medicinal substances, each selected for a specific purpose. This is one of the most fundamental differences between Chinese and Western herbal traditions.</p>
+
+    <p>Why the complexity? TCM patterns are almost always multi-layered. A person with Liver Qi stagnation typically also has some Spleen deficiency. Someone with Kidney Yin deficiency usually also has some Rising Fire. Using a single herb might address one layer but leave others untreated — or even create a new imbalance. A formula approaches the whole pattern simultaneously, from multiple angles, the way an orchestra creates something richer than any single instrument.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">方剂</span>
+      <div class="cn-pinyin">Fāng Jì</div>
+      <div class="cn-pronounce">"Fahng Jee"</div>
+      <div class="cn-meaning">Formula or prescription. The complete assembled combination of herbs prescribed to address a patient's specific pattern of disharmony. A fāng jì has an internal logic: each herb occupies a defined role, doses are calibrated to ratios, and the formula targets a coherent presentation rather than an isolated symptom.</div>
+    </div>
+
+    <h3>The Four Roles in a Formula</h3>
+
+    <p>Classical Chinese medicine formalised a way of describing every herb's function within a formula using four roles, borrowed from the language of the imperial court. Understanding these roles lets you reverse-engineer any formula you encounter and understand why each ingredient is present.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">君</span>
+      <div class="cn-pinyin">Jūn</div>
+      <div class="cn-pronounce">"Jwen" (like "June" without the -e)</div>
+      <div class="cn-meaning"><strong>Chief herb — the Emperor.</strong> The Jūn herb directly addresses the primary pattern or chief complaint. It is usually the largest dose in the formula and carries the main therapeutic action. Every formula has at least one Jūn herb; some have two if the pattern has two equally prominent aspects.</div>
+    </div>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">臣</span>
+      <div class="cn-pinyin">Chén</div>
+      <div class="cn-pronounce">"Chun" (rhymes with "bun")</div>
+      <div class="cn-meaning"><strong>Deputy herb — the Minister.</strong> The Chén herb assists the Chief in its primary action and/or addresses a secondary pattern that accompanies the main complaint. The deputy amplifies the chief's work — like a right-hand minister who carries out the emperor's strategy on multiple fronts simultaneously.</div>
+    </div>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">佐</span>
+      <div class="cn-pinyin">Zuǒ</div>
+      <div class="cn-pronounce">"Dzwoh" (rhymes with "so")</div>
+      <div class="cn-meaning"><strong>Assistant herb — the Aide.</strong> The Zuǒ herb has one or more of three possible functions: (1) it reinforces the Chief and Deputy; (2) it addresses minor symptoms not covered by the main pair; or (3) it counteracts or moderates any harsh, toxic, or one-sided qualities in the Chief herb — preventing side effects. This counterbalancing function is one of TCM's most sophisticated contributions to herbal medicine.</div>
+    </div>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">使</span>
+      <div class="cn-pinyin">Shǐ</div>
+      <div class="cn-pronounce">"Shur" (like "sure")</div>
+      <div class="cn-meaning"><strong>Envoy herb — the Messenger.</strong> The Shǐ herb has two possible functions: (1) it directs the formula to a specific organ, meridian, or body region; or (2) it harmonizes and integrates the actions of all the herbs, smoothing any friction between them. The most common envoy in Chinese medicine is <em>Zhì Gān Cǎo</em> (honey-fried licorice root), which appears in hundreds of classical formulas precisely because it harmonises, moderates intensity, and makes other herbs easier on the Stomach.</div>
+    </div>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The Imperial Court Analogy</span>
+      <p>Think of a well-designed formula as an imperial court. The <strong>Emperor (Jūn)</strong> sets the strategy and holds the most power. The <strong>Minister (Chén)</strong> executes and amplifies that strategy. The <strong>Aide (Zuǒ)</strong> handles secondary concerns and prevents problems. The <strong>Messenger (Shǐ)</strong> carries the orders to exactly where they need to go and makes sure everyone cooperates. Each role is essential — remove any one and the court (and the patient's recovery) becomes less effective.</p>
+      <p>This framework also explains why formula sizes vary. A simple, acute condition might need only four herbs (a compact court). A complex, chronic multi-pattern condition might require twelve to eighteen herbs, with multiple deputies and assistants addressing layers of illness that have built up over years.</p>
+    </div>
+
+    <div class="box west-compare">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span> Western Herbalism vs. Chinese Formulas</span>
+      <p>Western herbalism — both European and American traditions — tends to work with single herbs or small combinations (two to four herbs) chosen primarily for their biochemically active constituents. A herbalist might prescribe milk thistle for the liver because silymarin protects hepatocytes, or valerian for sleep because valerenic acid modulates GABA receptors.</p>
+      <p>Chinese herbal medicine takes a different premise: the whole is greater than the parts, and a condition can rarely be reduced to a single mechanism. Rather than identifying one active compound, TCM's two-thousand-year empirical tradition built formulas whose effects were observed clinically over centuries. Many classical formulas have now been studied pharmacologically, and researchers often find that the combination produces synergistic effects — and reduced side effects — that no single herb in the formula achieves alone. The Jun-Chen-Zuo-Shi framework was effectively an intuitive pharmacokinetic system developed before modern biochemistry.</p>
+    </div>
+
+    <!-- ==================== 9.2 DEFICIENCY FORMULAS ==================== -->
+    <h2 id="s2">9.2 Formulas for Deficiency Patterns</h2>
+
+    <p>Deficiency formulas <em>tonify</em> — they supplement what is lacking: Qi, Blood, Yin, or Yang. They tend to be rich, nourishing preparations, often taken for weeks or months as the body rebuilds its resources. They are generally contraindicated when there is a strong external pathogen (a Wind-Cold attack, for example) because you do not want to "close the gate" while the pathogen is still inside. Always treat the external condition first, then tonify.</p>
+
+    <h3>The Four Foundational Tonifying Formulas</h3>
+
+    <p>The following table gives an overview before the detailed discussion of each:</p>
+
+    <table class="deficiency-table">
+      <tr>
+        <th>Formula (English)</th>
+        <th>Chinese Name</th>
+        <th>Tonifies</th>
+        <th>Key Symptoms</th>
+        <th>Landmark Herb</th>
+      </tr>
+      <tr>
+        <td><strong>Four Gentlemen</strong></td>
+        <td>Sì Jūn Zǐ Tāng</td>
+        <td>Qi (Spleen &amp; Stomach)</td>
+        <td>Fatigue, poor appetite, loose stools, pale face</td>
+        <td>Rén Shēn (ginseng)</td>
+      </tr>
+      <tr>
+        <td><strong>Four Substances</strong></td>
+        <td>Sì Wù Tāng</td>
+        <td>Blood (Liver)</td>
+        <td>Pallor, dizziness, dry hair/skin, irregular periods, palpitations</td>
+        <td>Dāng Guī</td>
+      </tr>
+      <tr>
+        <td><strong>Six Ingredient Pill</strong></td>
+        <td>Liù Wèi Dì Huáng Wán</td>
+        <td>Kidney Yin</td>
+        <td>Night sweats, afternoon fever, tinnitus, low-back ache, dry mouth</td>
+        <td>Shú Dì Huáng</td>
+      </tr>
+      <tr>
+        <td><strong>Eight Ingredient Pill</strong></td>
+        <td>Jīn Guì Shèn Qì Wán</td>
+        <td>Kidney Yang</td>
+        <td>Cold extremities, impotence, frequent urination, oedema, deep fatigue</td>
+        <td>Fù Zǐ + Ròu Guì</td>
+      </tr>
+    </table>
+
+    <h3>Four Gentlemen Decoction (Sì Jūn Zǐ Tāng)</h3>
+
+    <div class="formula-card">
+      <h4>Four Gentlemen Decoction</h4>
+      <div class="formula-chinese">四君子汤 — Sì Jūn Zǐ Tāng — "See Jwen Dzuh Tahng"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Spleen and Stomach Qi deficiency — the fundamental formula for digestive weakness and fatigue
+      </div>
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Chief (Jūn)</span>
+          <strong>Rén Shēn</strong> — Ginseng. Powerfully tonifies Yuan Qi (Original Qi), Spleen Qi, and Lung Qi. Strengthens the body's fundamental vitality. The most tonifying single herb in TCM.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Deputy (Chén)</span>
+          <strong>Bái Zhú</strong> — Atractylodes. Tonifies the Spleen, dries Dampness, and strengthens digestive function. Supports the chief's Spleen-tonifying action.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Fú Líng</strong> — Poria mushroom. Drains Dampness, calms the Shen (Spirit), and assists the Spleen. Counteracts the heavy, cloying nature of the chief herb.
+        </div>
+        <div class="herb-role-item role-envoy">
+          <span class="role-label">Envoy (Shǐ)</span>
+          <strong>Zhì Gān Cǎo</strong> — Honey-fried licorice. Tonifies Spleen Qi, harmonizes all the other herbs, moderates their intensity, and protects the Stomach.
+        </div>
+      </div>
+      <div class="formula-section">
+        <p>The "Four Gentlemen" (sì jūn zǐ) refers to these four herbs behaving like four refined, virtuous scholars — each contributing without dominating, working together in elegant balance. The formula is the cornerstone of all Qi tonification in TCM; hundreds of later formulas were built by adding to this base.</p>
+        <p><strong>Key symptoms:</strong> Low energy and fatigue that worsens with exertion, poor appetite, bland taste in the mouth, loose stools or easy diarrhea, pale face, soft voice, slight shortness of breath. Pulse is weak (especially in the Spleen position). Tongue is pale with a thin white coat.</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Do not use during active external pathogen (cold, flu). Use with care in Yin deficiency with Heat signs.</span>
+      </div>
+    </div>
+
+    <h3>Four Substances Decoction (Sì Wù Tāng)</h3>
+
+    <div class="formula-card">
+      <h4>Four Substances Decoction</h4>
+      <div class="formula-chinese">四物汤 — Sì Wù Tāng — "See Woo Tahng"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Liver Blood deficiency — the foundational blood-nourishing formula, particularly important for women's health
+      </div>
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Chief (Jūn)</span>
+          <strong>Shú Dì Huáng</strong> — Prepared rehmannia. Deeply nourishes Blood and Yin, tonifies the Kidney Essence. The most nourishing Blood tonic in TCM; thick, dark, and rich.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Deputy (Chén)</span>
+          <strong>Bái Sháo</strong> — White peony root. Nourishes Blood, calms the Liver, and gently restrains Yin. Pairs perfectly with the chief herb and adds an astringent quality to hold Blood in.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Dāng Guī</strong> — Chinese angelica root. Tonifies and moves Blood simultaneously — the classic "Blood tonic that doesn't stagnate." Particularly important for menstrual health.
+        </div>
+        <div class="herb-role-item role-envoy">
+          <span class="role-label">Envoy (Shǐ)</span>
+          <strong>Chuān Xiōng</strong> — Sichuan lovage. Moves Qi and Blood vigorously, ensuring the thick, nourishing properties of the first three herbs don't create stagnation. Guides the formula upward to the head.
+        </div>
+      </div>
+      <div class="formula-section">
+        <p>Sì Wù Tāng is one of TCM's most important and widely used formulas — particularly in gynecology, where Blood deficiency underlies an enormous range of conditions. The elegance of the formula is in its balance: Shú Dì Huáng and Bái Sháo are nourishing and astringent (they build and hold Blood), while Dāng Guī and Chuān Xiōng are moving and dispersing (they keep the newly nourished Blood circulating freely). Without the movers, the tonics would cause stagnation; without the tonics, the movers would have nothing to move.</p>
+        <p><strong>Key symptoms:</strong> Pale or sallow complexion, dizziness (especially on standing), blurred vision, dry hair and nails, heart palpitations, poor memory, insomnia (trouble staying asleep), numbness or tingling of limbs. In women: scanty or late periods, amenorrhea, or very pale menstrual blood. Pulse is thin (especially in the Heart and Liver positions). Tongue is pale.</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Use with modification during pregnancy (Chuān Xiōng strongly moves Blood). Chuān Xiōng is warming and dispersing — reduce or remove if the patient has significant Heat signs.</span>
+      </div>
+    </div>
+
+    <h3>Six Ingredient Pill with Rehmannia (Liù Wèi Dì Huáng Wán)</h3>
+
+    <div class="formula-card">
+      <h4>Six Ingredient Pill with Rehmannia</h4>
+      <div class="formula-chinese">六味地黄丸 — Liù Wèi Dì Huáng Wán — "Lyoh Way Dee Hwahng Wahn"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Kidney and Liver Yin deficiency — one of the most celebrated formulas in classical Chinese medicine
+      </div>
+
+      <p style="margin: 12px 0 4px; font-family: 'Figtree', sans-serif; font-size: 14px; color: var(--text-med);">This formula's internal logic is called <strong>"three tonics, three drains"</strong> — three herbs that build up, and three herbs that drain excesses created by the build-up. This elegant structure prevents the formula from becoming one-sided:</p>
+
+      <div class="three-drains" style="margin-bottom: 12px;">
+        <div class="three-col-item col-tonic">
+          <span class="col-label">Tonic 1</span>
+          <strong>Shú Dì Huáng</strong><br>Tonifies Kidney Yin and Essence — the chief herb
+        </div>
+        <div class="three-col-item col-tonic">
+          <span class="col-label">Tonic 2</span>
+          <strong>Shān Zhū Yú</strong><br>Tonifies Liver and Kidney Yin; astringes Jing (prevents leakage)
+        </div>
+        <div class="three-col-item col-tonic">
+          <span class="col-label">Tonic 3</span>
+          <strong>Shān Yào</strong><br>Tonifies Spleen Qi and Yin; astringes and stabilises
+        </div>
+        <div class="three-col-item col-drain">
+          <span class="col-label">Drain 1</span>
+          <strong>Zé Xiè</strong><br>Drains Kidney Fire and Dampness that would otherwise stagnate as the Kidney is tonified
+        </div>
+        <div class="three-col-item col-drain">
+          <span class="col-label">Drain 2</span>
+          <strong>Mǔ Dān Pí</strong><br>Clears Liver Heat and moves Blood — prevents the Liver from overheating as it is tonified
+        </div>
+        <div class="three-col-item col-drain">
+          <span class="col-label">Drain 3</span>
+          <strong>Fú Líng</strong><br>Drains Dampness from the Spleen — prevents Shān Yào's tonifying from creating Spleen Dampness
+        </div>
+      </div>
+
+      <div class="formula-section">
+        <p>The "three tonics, three drains" structure is a masterpiece of balance. Every time a tonic herb builds something up, a corresponding drain ensures that the side effect of that tonification is cleared away. This is why Liù Wèi Dì Huáng Wán can be taken long-term — it tonifies without creating accumulation or imbalance on the other side.</p>
+        <p><strong>Key symptoms:</strong> Soreness and weakness of the lower back and knees (classic Kidney deficiency signs), afternoon or evening fever (or feeling of heat that is worse in the evening), night sweats and hot palms/soles/chest (the "Five-Palm Heat"), tinnitus (ringing in the ears), dizziness, dry mouth and throat (especially at night), spontaneous seminal emission. Pulse is thin and rapid. Tongue is red with little or no coat (indicating deficient Heat).</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Not appropriate for Yang deficiency (cold signs). The tonics in this formula can cause digestive heaviness — if the patient has significant Spleen deficiency, add digestive herbs or use with caution.</span>
+      </div>
+    </div>
+
+    <h3>Eight Ingredient Pill (Jīn Guì Shèn Qì Wán)</h3>
+
+    <div class="formula-card">
+      <h4>Eight Ingredient Pill</h4>
+      <div class="formula-chinese">金匮肾气丸 — Jīn Guì Shèn Qì Wán — "Jeen Gway Shun Chee Wahn"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Kidney Yang deficiency — built from Six Ingredient Pill with the addition of two strongly warming herbs
+      </div>
+
+      <p style="margin: 12px 0 6px; font-family: 'Figtree', sans-serif; font-size: 14px; color: var(--text-med);">This formula is constructed as Six Ingredient Pill (Liù Wèi Dì Huáng Wán) plus two additions:</p>
+
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Added Herb 1</span>
+          <strong>Fù Zǐ</strong> — Prepared aconite root. One of TCM's most powerful warming herbs. Strongly tonifies Kidney Yang, warms the entire body, and disperses Cold. The chief addition that transforms a Yin tonic into a Yang tonic.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Added Herb 2</span>
+          <strong>Ròu Guì</strong> — Cinnamon bark (not cassia — inner bark of <em>Cinnamomum zeylanicum</em>). Warms the Kidneys, restores Yang Qi, and — crucially — guides Fire back to its source (the Gate of Life). Works synergistically with Fù Zǐ.
+        </div>
+      </div>
+
+      <div class="formula-section">
+        <p>The classical teaching is that "a small flame warms a big pot." Fù Zǐ and Ròu Guì do not overwhelm the formula with Yang energy — they provide a spark of warming Yang within a large, nourishing Yin foundation (the Six Ingredient base). The idea is to "kindle Yang from within Yin" rather than simply blasting the body with heat, which would consume Yin in the process. This is sophisticated medicine.</p>
+        <p><strong>Key symptoms:</strong> Persistent cold sensation in the lower back and knees that is better with warmth, cold extremities (cold from the knees down), low libido and impotence in men, lack of sexual desire and infertility in women, frequent urination (especially at night) or difficult scanty urination, oedema in the lower body, chronic loose stools (especially before dawn — the "cock-crow" diarrhea). Deep, profound fatigue. Pulse is deep and slow. Tongue is pale, swollen, with a wet white coat.</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Fù Zǐ (aconite) is toxic if improperly processed or overdosed. Only use prepared (zhì) Fù Zǐ, which has undergone heat processing to reduce toxicity. Should be prescribed only by a licensed practitioner. Contraindicated in Heat patterns.</span>
+      </div>
+    </div>
+
+    <!-- ==================== 9.3 EXCESS FORMULAS ==================== -->
+    <h2 id="s3">9.3 Formulas for Excess Patterns</h2>
+
+    <p>Excess formulas move, clear, drain, or resolve what has accumulated: stagnant Qi, Blood stasis, Dampness, Phlegm, or Heat. Unlike deficiency formulas (which are taken long-term), many excess formulas are used for shorter durations — until the excess is resolved — because continuing to clear something that is already gone wastes vital Qi.</p>
+
+    <h3>Free and Easy Wanderer (Xiāo Yáo Sǎn)</h3>
+
+    <div class="formula-card">
+      <h4>Free and Easy Wanderer</h4>
+      <div class="formula-chinese">逍遥散 — Xiāo Yáo Sǎn — "Syow Yow Sahn"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Liver Qi stagnation with Spleen Qi deficiency and Blood deficiency — arguably the most prescribed formula in the world today
+      </div>
+
+      <p style="margin: 12px 0 6px; font-family: 'Figtree', sans-serif; font-size: 14px; color: var(--text-med);">Eight herbs work together to simultaneously move the Liver and strengthen the Spleen:</p>
+
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Chief (Jūn)</span>
+          <strong>Chái Hú</strong> — Bupleurum root. Disperses Liver Qi stagnation, releases constrained emotions, raises clear Yang. The definitive Liver Qi-moving herb in TCM.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Deputy (Chén)</span>
+          <strong>Bái Sháo</strong> — White peony. Nourishes Liver Blood and Yin, softens the Liver, and gently restrains the harsh dispersing action of Chái Hú. Without Bái Sháo, Chái Hú would be too drying.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Deputy (Chén)</span>
+          <strong>Dāng Guī</strong> — Chinese angelica. Nourishes Blood and gently moves it. Addresses the Blood deficiency that almost always accompanies Liver Qi stagnation (a stagnant Liver fails to store Blood adequately).
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Bái Zhú</strong> — Atractylodes. Tonifies Spleen Qi and dries Dampness. This is the formula's Spleen-supporting arm.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Fú Líng</strong> — Poria mushroom. Drains Dampness, calms the Shen, and assists the Spleen. Works with Bái Zhú to strengthen digestion.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Shēng Jiāng</strong> — Fresh ginger. Warms the Stomach, prevents nausea, and helps the other herbs be easily received by the digestive system.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Bò Hé</strong> — Peppermint. Small amount added to assist Chái Hú in dispersing Liver stagnation and releasing constrained Heat. It also lightens and lifts the formula.
+        </div>
+        <div class="herb-role-item role-envoy">
+          <span class="role-label">Envoy (Shǐ)</span>
+          <strong>Zhì Gān Cǎo</strong> — Honey-fried licorice. Harmonizes all herbs, tonifies Spleen Qi mildly, and protects the Stomach.
+        </div>
+      </div>
+
+      <div class="formula-section">
+        <p>The name "Free and Easy Wanderer" refers to the classical ideal of Taoist freedom — moving freely through life without constraint or obstruction. This formula embodies that idea: it removes the Liver's Qi stagnation (the constraint) while simultaneously building the Spleen's capacity to sustain the energy needed for free movement (so the freedom can be maintained). This dual action — moving the Liver and strengthening the Spleen at the same time — is why this formula is so widely applicable and so brilliantly designed.</p>
+        <p><strong>Why the Liver and Spleen together?</strong> In the Five Element / Control Cycle, the Liver (Wood) can "over-control" or "invade" the Spleen (Earth) when the Liver becomes stressed. In practice, people under chronic stress develop both Liver Qi stagnation <em>and</em> digestive complaints (bloating, loose stools, poor appetite) simultaneously. Xiāo Yáo Sǎn addresses both simultaneously, which is far more clinically effective than treating them separately.</p>
+        <p><strong>Key symptoms:</strong> Stress and emotional tension leading to irritability, frustration, or depression; hypochondriac pain or distension (ribs and sides of the chest); bloating and irregular bowel habits; low appetite; fatigue; in women, premenstrual tension, breast distension, and irregular periods. Pulse is wiry (Liver stagnation sign). Tongue is pale or slightly dusky at the edges.</p>
+        <p>A modified version, <strong>Jiā Wèi Xiāo Yáo Sǎn</strong> (Free and Easy Wanderer Plus), adds Mǔ Dān Pí and Zhī Zǐ (gardenia fruit) to clear the Heat that stagnated Liver Qi eventually generates. This is arguably even more common than the original in modern practice.</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Chái Hú is somewhat rising and dispersing — use with caution in patients with significant Yin deficiency or ascending Liver Yang. Reduce or remove in cases with prominent Heat without stagnation.</span>
+      </div>
+    </div>
+
+    <h3>Two-Cured Decoction (Èr Chén Tāng)</h3>
+
+    <div class="formula-card">
+      <h4>Two-Cured Decoction</h4>
+      <div class="formula-chinese">二陈汤 — Èr Chén Tāng — "Ar Chun Tahng"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Dampness and Phlegm obstruction, especially in the Lung and Stomach — the foundational Phlegm-resolving formula
+      </div>
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Chief (Jūn)</span>
+          <strong>Bàn Xià</strong> — Pinellia rhizome. Dries Dampness, transforms Phlegm, and descends Rebellious Qi (nausea, vomiting). The most important Phlegm-drying herb in TCM.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Deputy (Chén)</span>
+          <strong>Chén Pí</strong> — Aged tangerine peel. Dries Dampness, moves Qi in the middle burner, and enhances Spleen function. The name "Èr Chén" (two-cured) refers specifically to Bàn Xià and Chén Pí — both herbs were traditionally used in their aged form, as ageing makes them milder and more effective.
+        </div>
+        <div class="herb-role-item role-asst">
+          <span class="role-label">Assistant (Zuǒ)</span>
+          <strong>Fú Líng</strong> — Poria mushroom. Drains Dampness through the urine and strengthens the Spleen — addressing the root cause (a Spleen too weak to transform fluids properly is always the source of Phlegm/Dampness in TCM).
+        </div>
+        <div class="herb-role-item role-envoy">
+          <span class="role-label">Envoy (Shǐ)</span>
+          <strong>Zhì Gān Cǎo</strong> — Honey-fried licorice. Harmonizes all herbs; mildly moistens to prevent over-drying.
+        </div>
+      </div>
+      <div class="formula-section">
+        <p><strong>Key symptoms:</strong> Copious white or clear mucus (in the lungs, throat, or sinuses), nausea, epigastric or chest fullness and heaviness, fatigue after eating, loss of appetite, possible dizziness (Phlegm misting the head), slippery pulse. Tongue has a thick, white, moist coat.</p>
+        <p>Èr Chén Tāng is the base formula from which most Phlegm-treating formulas are derived — by adding herbs targeting specific organs or additional pathologies (e.g., adding herbs that clear Heat for Phlegm-Heat, or adding herbs that address Wind for Wind-Phlegm causing dizziness).</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Bàn Xià is warming and drying — avoid in Yin deficiency or Phlegm-Heat without modification. Raw Bàn Xià is toxic; only prepared forms are used medicinally.</span>
+      </div>
+    </div>
+
+    <h3>Peach Kernel Four Substances Decoction (Táo Hóng Sì Wù Tāng)</h3>
+
+    <div class="formula-card">
+      <h4>Peach Kernel Four Substances Decoction</h4>
+      <div class="formula-chinese">桃红四物汤 — Táo Hóng Sì Wù Tāng — "Tow Hong See Woo Tahng"</div>
+      <div class="formula-indication">
+        <span class="material-symbols-outlined" aria-hidden="true">target</span>&nbsp; <strong>Indication:</strong> Blood Stasis with underlying Blood deficiency — when Blood has become stuck and also needs to be replenished
+      </div>
+
+      <p style="margin: 12px 0 6px; font-family: 'Figtree', sans-serif; font-size: 14px; color: var(--text-med);">This formula is Sì Wù Tāng (Four Substances) with two powerful Blood-moving additions:</p>
+
+      <div class="herb-roles">
+        <div class="herb-role-item role-chief">
+          <span class="role-label">Addition 1</span>
+          <strong>Táo Rén</strong> — Peach kernel (seed). Strongly invigorates Blood, breaks Blood Stasis, and moistens the intestines. One of the most important Blood-moving herbs in TCM.
+        </div>
+        <div class="herb-role-item role-deputy">
+          <span class="role-label">Addition 2</span>
+          <strong>Hóng Huā</strong> — Safflower (Carthamus tinctorius). Activates Blood circulation, breaks Blood Stasis, and relieves pain. Works synergistically with Táo Rén.
+        </div>
+      </div>
+
+      <div class="formula-section">
+        <p>The clever logic here: Four Substances Decoction (Sì Wù Tāng) nourishes Blood, but Blood deficiency and Blood stasis often coexist — particularly in women with painful, clotted periods. If you only nourish the deficient Blood, the stasis remains and continues to obstruct. If you only break the stasis without nourishing, you deplete what little Blood remains. By combining both actions, Táo Hóng Sì Wù Tāng addresses the whole picture simultaneously.</p>
+        <p><strong>Key symptoms:</strong> Dysmenorrhea (painful periods) with dark, clotted blood; irregular periods; amenorrhea with pallor and dizziness; fixed, stabbing pains anywhere in the body (the hallmark of Blood stasis); bruising that persists; dark or purple complexion or lips. Pulse is choppy (the classic Blood stasis pulse). Tongue may be dark or have purple spots or a blue-purple tinge.</p>
+        <span class="caution-tag"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Caution: Contraindicated in pregnancy — the Blood-moving herbs strongly move Blood and could cause miscarriage. Do not use if there is active bleeding (e.g., heavy uterine bleeding).</span>
+      </div>
+    </div>
+
+    <!-- ==================== 9.4 READING A PRESCRIPTION ==================== -->
+    <h2 id="s4">9.4 How to Read a Prescription</h2>
+
+    <p>When a TCM practitioner writes an herbal prescription for you, the document will typically contain several elements that may initially seem cryptic. Understanding what you are looking at demystifies the process.</p>
+
+    <h3>Dose Ratios and Gram Amounts</h3>
+
+    <p>Each herb in a classical formula has a traditional dose range, typically expressed in grams (for a single day's decoction) or as a ratio relative to the other herbs. The Chief herb carries the largest dose; the Envoy usually the smallest. Typical single-herb doses in a decoction range from 3 grams (Shēng Jiāng, ginger — small amounts suffice) to 30 grams or more (Shú Dì Huáng, prepared rehmannia — requires high doses to nourish deeply).</p>
+
+    <p>A practitioner modifies classical doses based on the patient's constitution, the severity of the condition, the patient's age (children receive reduced doses), and whether they want a stronger or gentler action. The dose relationship between herbs is often as important as which herbs are present — changing a ratio can meaningfully shift the formula's action without changing any ingredient.</p>
+
+    <h3>Forms of Preparation</h3>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">science</span> Three Main Forms You Will Encounter</span>
+      <p><strong>Decoction (煎药 Jiān Yào — "Jyen Yow"):</strong> Raw herbs boiled in water to create a concentrated liquid tea. This is the oldest, most flexible form. The practitioner can add, subtract, and modify individual herbs for each patient and each visit. Decoctions tend to be the most potent form but require the patient to cook them at home (typically simmering for 45–60 minutes). The resulting liquid tastes deeply medicinal — earthy, bitter, sometimes sweet — and many patients find it an acquired taste.</p>
+      <p><strong>Patent Pills (成药 Chéng Yào — "Chung Yow"):</strong> Pre-made pills or tablets that contain a fixed classical formula, mass-produced by herbal medicine companies. Vastly more convenient than decoctions but less customizable. They are ideal for maintenance therapy with a stable, well-defined pattern. The formulas discussed in this module are all available as patent pills (e.g., Liù Wèi Dì Huáng Wán is sold in virtually every Chinese pharmacy). However, quality varies enormously — source from reputable suppliers or through a licensed practitioner.</p>
+      <p><strong>Granules (颗粒 Kēlì — "Kuh Lee"):</strong> A modern middle ground: individual herb extracts are dried into water-soluble powders, and the practitioner assembles a custom formula by combining individual granules. The patient dissolves the mixture in hot water and drinks it. Granules offer most of the customizability of raw decoctions without the cooking requirement. They are now widely used in clinical practice in Asia, Europe, and North America.</p>
+    </div>
+
+    <h3>Where to Find Quality Herbs</h3>
+
+    <p>The quality of Chinese medicinal herbs varies dramatically. Herbs can be adulterated, mislabelled, harvested unsustainably, contaminated with pesticides, or improperly processed. For therapeutic use, the safest approach is to:</p>
+
+    <ul>
+      <li><strong>Source through a licensed TCM practitioner</strong> — they have vetted suppliers and can ensure correct identification and processing</li>
+      <li><strong>Choose companies that provide third-party testing</strong> for heavy metals, pesticides, and microbial contamination</li>
+      <li><strong>Look for GMP (Good Manufacturing Practice) certification</strong> in patent pill manufacturers</li>
+      <li><strong>Be cautious with online marketplaces</strong> — the herb listed and the herb sold are not always the same plant</li>
+    </ul>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The 3,000-Year Tradition of Materia Medica</span>
+      The foundational text of Chinese herbal medicine is the <em>Shén Nóng Běn Cǎo Jīng</em> (神农本草经 — "Classic of the Divine Husbandman's Materia Medica"), attributed to the legendary emperor Shén Nóng, who was said to have personally tasted and tested hundreds of plants and minerals to record their properties. The classical formulary this module draws from is primarily the <em>Shāng Hán Lùn</em> (Treatise on Cold Damage, c. 220 CE) and <em>Jīn Guì Yào Lüè</em> (Essentials of the Golden Cabinet), both compiled by physician Zhāng Zhōngjǐng, and the <em>Tài Píng Huì Mín Hé Jì Jú Fāng</em> (c. 1151 CE), a massive Song Dynasty formulary. These texts remain required reading in every accredited TCM programme in the world.
+    </div>
+
+    <!-- ==================== 9.5 SAFETY ==================== -->
+    <h2 id="s5">9.5 Safety &amp; Cautions</h2>
+
+    <p>Chinese herbal medicine has a remarkable safety record when used correctly — meaning when prescribed by a trained practitioner for the correct pattern, in the correct dose, using properly prepared herbs. Problems arise primarily from self-prescribing, contaminated products, herb-drug interactions, or the use of improperly processed toxic herbs. Every beginner should understand the following before handling Chinese herbs.</p>
+
+    <h3>Herb–Drug Interactions</h3>
+
+    <p>Several Chinese herbs have documented interactions with common medications:</p>
+
+    <table>
+      <tr>
+        <th>Herb / Formula</th>
+        <th>Drug Interaction</th>
+        <th>Mechanism</th>
+      </tr>
+      <tr>
+        <td><strong>Dāng Guī</strong> (Chinese angelica)</td>
+        <td>Warfarin (blood thinner)</td>
+        <td>Dāng Guī has mild anticoagulant activity — combined with warfarin, it can dramatically increase bleeding risk. Do not combine without medical supervision.</td>
+      </tr>
+      <tr>
+        <td><strong>Gān Cǎo</strong> (licorice)</td>
+        <td>Corticosteroids, diuretics, antihypertensives</td>
+        <td>Licorice can cause sodium retention and potassium loss — this potentiates corticosteroids and opposes diuretics. It also can raise blood pressure when used in large amounts long-term.</td>
+      </tr>
+      <tr>
+        <td><strong>Rén Shēn</strong> (ginseng)</td>
+        <td>Warfarin, diabetes medications, MAOIs</td>
+        <td>Ginseng may increase anticoagulant effect, lower blood sugar (caution with diabetic medications), and theoretically interact with monoamine oxidase inhibitors.</td>
+      </tr>
+      <tr>
+        <td><strong>Huáng Lián</strong> (coptis)</td>
+        <td>Cyclosporine, tacrolimus (immunosuppressants)</td>
+        <td>Berberine in Huáng Lián inhibits CYP3A4, a liver enzyme responsible for metabolizing these drugs — blood levels of the drugs may rise unpredictably.</td>
+      </tr>
+      <tr>
+        <td><strong>Chái Hú</strong> (bupleurum)</td>
+        <td>Interferon (hepatitis treatment)</td>
+        <td>There are case reports of potentially serious lung injury (interstitial pneumonitis) when Sho-saiko-to (a Chái Hú formula) was combined with interferon in Japan. Avoid combination.</td>
+      </tr>
+    </table>
+
+    <div class="box important">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Always Disclose Herbal Use to Your Doctor</span>
+      Many patients do not tell their physicians that they are taking Chinese herbs because they assume "natural" means "safe" or because they anticipate a dismissive response. This is genuinely dangerous. Your prescribing doctor needs to know every substance you are taking — herbal and pharmaceutical — to manage interactions. Equally, your TCM practitioner needs to know every pharmaceutical you take before prescribing herbs. Both types of practitioner should be aware of the whole picture.
+    </div>
+
+    <h3>Pregnancy Cautions</h3>
+
+    <p>A significant number of Chinese medicinal herbs are contraindicated or should be used only with extreme caution during pregnancy. The general categories to avoid (in pregnancy, without very strong clinical justification and specialist supervision) include:</p>
+
+    <ul>
+      <li><strong>Strongly Blood-moving herbs:</strong> Táo Rén (peach kernel), Hóng Huā (safflower), Chuān Xiōng (lovage), Sān Léng (sparganium), Yán Hú Suǒ (corydalis). These can cause miscarriage.</li>
+      <li><strong>Powerfully descending herbs:</strong> Dà Huáng (rhubarb root), Máng Xiāo (mirabilite/Epsom salts). These strongly move downward.</li>
+      <li><strong>Toxic herbs even in processed form:</strong> Fù Zǐ (aconite), Bàn Xià (pinellia) without specific processing, Tiān Nán Xīng (jack-in-the-pulpit).</li>
+      <li><strong>Strongly Cold-purging herbs</strong> in general, especially in the first trimester when the fetus is most vulnerable.</li>
+    </ul>
+
+    <p>Always inform your TCM practitioner immediately if you are pregnant, attempting to conceive, or breastfeeding. Many formulas commonly used in general practice are inappropriate during pregnancy and will need to be modified or replaced entirely.</p>
+
+    <h3>Why Self-Prescribing is Risky</h3>
+
+    <p>The formulas in this module may sound simple — four, six, eight herbs — but correctly applying them requires the full TCM diagnostic process covered in modules 5 and 7. Specifically:</p>
+
+    <ol>
+      <li><strong>Correct pattern identification is essential.</strong> Liù Wèi Dì Huáng Wán (Six Ingredient Pill) is one of the most commonly self-prescribed Chinese patent formulas. But it is specifically for Kidney Yin deficiency. If your fatigue and back pain are actually from Kidney Yang deficiency — the opposite pattern — taking this formula will make you worse, increasing Cold symptoms and digestive weakness over time.</li>
+      <li><strong>Formulas need modification.</strong> Classical formulas are starting points. A practitioner almost always modifies them for the individual — adding or subtracting herbs to fit the precise constellation of symptoms, constitution, and concurrent conditions.</li>
+      <li><strong>Wrong dose duration matters.</strong> Excess formulas (Xiāo Yáo Sǎn, Èr Chén Tāng) used for too long after the excess is resolved begin to deplete. Tonic formulas taken when an external pathogen is present can trap the pathogen inside.</li>
+      <li><strong>Herb quality is not verifiable by the layperson.</strong> Without professional training or laboratory testing, you cannot verify that what you purchased is correctly identified, properly processed, and free of contaminants.</li>
+    </ol>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> The Role of a Licensed Herbalist</span>
+      <p>In Chinese medicine, herbal prescribing is considered an art that requires years of clinical training beyond the theoretical knowledge of herbs and formulas. A licensed TCM practitioner (or a practitioner trained specifically in Chinese herbal medicine, depending on your country) will:</p>
+      <ul>
+        <li>Conduct a full TCM intake including tongue and pulse diagnosis</li>
+        <li>Identify your pattern or patterns with precision</li>
+        <li>Select an appropriate base formula and modify it for your specific case</li>
+        <li>Monitor your response and adjust at each follow-up visit</li>
+        <li>Know your pharmaceutical medications and check for interactions</li>
+        <li>Source herbs from verified, quality-controlled suppliers</li>
+      </ul>
+      <p>Think of learning about formulas (as you are doing in this module) as similar to learning about surgery from an anatomy textbook. The knowledge is genuinely valuable and makes you a much better-informed patient. But it does not qualify you to operate.</p>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 09 Summary</h3>
+      <ul>
+        <li>TCM formulas (fāng jì) combine 4–20 herbs, each playing a defined role: <strong>Chief (Jūn)</strong> addresses the primary pattern; <strong>Deputy (Chén)</strong> amplifies and assists; <strong>Assistant (Zuǒ)</strong> handles secondary issues and counteracts side effects; <strong>Envoy (Shǐ)</strong> directs the formula and harmonizes it</li>
+        <li><strong>Deficiency formulas</strong> tonify what is lacking: Four Gentlemen (Qi), Four Substances (Blood), Six Ingredient Pill (Kidney Yin), Eight Ingredient Pill (Kidney Yang)</li>
+        <li>Six Ingredient Pill uses "three tonics, three drains" — for every herb that builds, a corresponding herb drains the potential excess, enabling long-term use without accumulation</li>
+        <li><strong>Excess formulas</strong> move, clear, and resolve accumulation: Free and Easy Wanderer (Liver Qi stagnation), Two-Cured Decoction (Dampness/Phlegm), Peach Kernel Four Substances (Blood stasis with Blood deficiency)</li>
+        <li>Free and Easy Wanderer simultaneously treats the Liver and the Spleen — the pattern combination seen in nearly everyone under chronic modern stress</li>
+        <li>Herbs are prepared as raw decoctions (most potent, most customizable), patent pills (convenient, less flexible), or granules (modern middle ground)</li>
+        <li>Safety requires: correct pattern identification, awareness of herb-drug interactions (especially warfarin, blood pressure meds, immunosuppressants), pregnancy cautions, and professional prescribing for therapeutic use</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 09 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. What are the four roles in a classical TCM formula and what is each role's function? Give an example herb from Four Gentlemen Decoction for each role.</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          The four roles are: <strong>Jūn (Chief/Emperor)</strong> — addresses the primary pattern; in Four Gentlemen this is <em>Rén Shēn</em> (ginseng), which directly tonifies Spleen and Yuan Qi. <strong>Chén (Deputy/Minister)</strong> — assists and amplifies the Chief; here <em>Bái Zhú</em> (atractylodes) deepens the Spleen-tonifying action and dries Dampness. <strong>Zuǒ (Assistant/Aide)</strong> — addresses secondary issues and counteracts side effects; here <em>Fú Líng</em> (poria) drains Dampness and counterbalances the cloying heaviness of ginseng and atractylodes. <strong>Shǐ (Envoy/Messenger)</strong> — directs the formula and harmonizes all herbs; here <em>Zhì Gān Cǎo</em> (honey-fried licorice) harmonizes all four herbs and protects the Stomach.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. Explain the "three tonics, three drains" structure of Six Ingredient Pill (Liù Wèi Dì Huáng Wán). Why is this structure so important for long-term use?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          The three <strong>tonics</strong> are: Shú Dì Huáng (tonifies Kidney Yin and Essence), Shān Zhū Yú (tonifies Liver and Kidney Yin and astringes Jing), and Shān Yào (tonifies Spleen Qi and Yin). The three <strong>drains</strong> are: Zé Xiè (drains Kidney Fire and Dampness that build up as the Kidney is tonified), Mǔ Dān Pí (clears Liver Heat that arises as the Liver is tonified), and Fú Líng (drains Spleen Dampness created by the Spleen tonic). This structure means that every time something is built up, the formula simultaneously clears the secondary imbalance that tonification would otherwise create. This prevents accumulation of Heat, Dampness, or stagnation — which is why the formula can be safely used for months or years without creating new problems on the other side.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. A 34-year-old woman presents with premenstrual breast tenderness, bloating, irritability before her period, and chronic fatigue with poor digestion. Which classical formula is most appropriate and why?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          <strong>Xiāo Yáo Sǎn (Free and Easy Wanderer)</strong> — possibly in its modified form, Jiā Wèi Xiāo Yáo Sǎn (with Mǔ Dān Pí and Zhī Zǐ if there are Heat signs like a red face, dry mouth, or night sweats). The reasoning: premenstrual breast distension and emotional irritability are classic Liver Qi stagnation signs. Bloating and poor digestion with chronic fatigue indicate Spleen Qi deficiency. The Liver invading the Spleen pattern is exactly what Xiāo Yáo Sǎn is designed for — it simultaneously moves Liver Qi stagnation (Chái Hú, Bò Hé) and nourishes Liver Blood (Bái Sháo, Dāng Guī) while strengthening the Spleen (Bái Zhú, Fú Líng). No other classical formula addresses this specific combination as elegantly.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. What is the structural difference between Eight Ingredient Pill (Jīn Guì Shèn Qì Wán) and Six Ingredient Pill (Liù Wèi Dì Huáng Wán), and what does this difference achieve?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          Eight Ingredient Pill is Six Ingredient Pill with two additions: <strong>Fù Zǐ</strong> (prepared aconite) and <strong>Ròu Guì</strong> (cinnamon bark). Six Ingredient Pill tonifies Kidney Yin and is used for Kidney Yin deficiency (hot symptoms: night sweats, afternoon heat, dry mouth, red tongue). Eight Ingredient Pill uses the same Yin-nourishing base but adds a "spark" of Yang warmth — "kindling Yang from within Yin." The result is a formula for Kidney Yang deficiency (cold symptoms: cold back and knees, cold extremities, impotence, frequent night urination, pale tongue). The classical teaching is that you cannot generate Yang without first having adequate Yin as a foundation — hence keeping the full Six Ingredient base rather than just prescribing warming herbs alone.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-08-lifestyle.html" class="prev"><span class="label">Previous Module</span>08 — Lifestyle &amp; Self-Care</a>
+      <a href="module-10-consultation.html" class="next"><span class="label">Next Module</span>10 — A Real Consultation</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 9 of 11 — Classical Herbal Formulas
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

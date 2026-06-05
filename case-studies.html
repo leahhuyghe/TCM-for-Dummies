@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Studies | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .case-section-label {
+      font-family: 'Figtree', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--jade);
+      margin: 20px 0 6px;
+    }
+    .case-section-label + p,
+    .case-section-label + ul {
+      margin-top: 0;
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+    .exam-item {
+      background: var(--warm-gray);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+    }
+    .exam-item strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 3px;
+    }
+    .diagnosis-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .diagnosis-pill {
+      background: var(--jade-dark);
+      color: white;
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .reasoning-box {
+      background: #F0F7F7;
+      border: 1px solid #B5D5D5;
+      border-left: 4px solid var(--jade);
+      border-radius: 0 6px 6px 0;
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-med);
+    }
+    .reasoning-box strong {
+      color: var(--jade-dark);
+      display: block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .case-intro {
+      background: var(--warm-gray);
+      border-radius: 8px;
+      padding: 20px 26px;
+      margin-bottom: 32px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 15px;
+      color: var(--text-med);
+      border: 1px solid var(--border);
+    }
+    .points-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .points-list li {
+      background: rgba(30,82,82,0.1);
+      color: var(--jade-dark);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+    @media (max-width: 600px) {
+      .exam-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">cases</span></span>
+    <div>
+      <div class="course-title">TCM Beginner Course</div>
+      <div class="page-title">Case Studies — Apply Your Knowledge</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html" class="active"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Case Studies</div>
+
+    <h1>Case Studies</h1>
+    <p class="module-subtitle">Five patient vignettes to practice TCM pattern recognition</p>
+
+    <div class="case-intro">
+      These five patient vignettes present real-world TCM scenarios. Read the presenting symptoms, identify the tongue and pulse signs, then attempt a diagnosis before revealing the answer. Each case is designed to illustrate a distinct pattern from the beginner course. Try to form your own diagnosis before clicking the reveal button — this active recall is the most effective way to consolidate your learning.
+    </div>
+
+    <!-- ===== CASE 1 ===== -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num">1</div>
+        <div class="case-title">Sarah, 34 — The Tired Teacher</div>
+      </div>
+
+      <div class="case-section-label">Presenting Complaint</div>
+      <p>Sarah is a primary school teacher who comes in reporting persistent fatigue for the past eight months. She says she feels tired even after a full night of sleep and finds it hard to motivate herself in the afternoons. Her appetite is poor — she has to force herself to eat — and she notices uncomfortable bloating and a heavy, distended feeling after meals. Her stools are loose, sometimes unformed, and she visits the toilet two to three times a day. She also complains of "muzzy thinking" and finds it hard to concentrate by mid-afternoon. Her complexion is notably pale.</p>
+
+      <div class="case-section-label">Physical Examination</div>
+      <div class="exam-grid">
+        <div class="exam-item">
+          <strong>Tongue Body</strong>
+          Pale, slightly swollen, with mild teethmarks along the edges
+        </div>
+        <div class="exam-item">
+          <strong>Tongue Coat</strong>
+          Thin white coat, slightly moist
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Overall</strong>
+          Weak and soft throughout
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Key Position</strong>
+          Particularly weak at right guan (middle position), which corresponds to the Spleen and Stomach
+        </div>
+      </div>
+
+      <div class="case-section-label">Relevant History</div>
+      <ul>
+        <li><strong>Diet:</strong> Eats on the run, often skipping breakfast; fond of cold drinks and salads; rarely eats warm cooked food</li>
+        <li><strong>Lifestyle:</strong> Highly demanding job with little rest; worries constantly about her students and lesson planning</li>
+        <li><strong>Emotional state:</strong> Mild anxiety and overthinking; tends to ruminate on problems</li>
+        <li><strong>Sleep:</strong> Falls asleep easily but wakes unrefreshed; dreams frequently of work</li>
+      </ul>
+
+      <button class="reveal-btn">Reveal TCM Analysis</button>
+
+      <div class="case-reveal">
+        <div class="diagnosis-box">
+          <strong>Pattern Diagnosis</strong>
+          Spleen Qi Deficiency
+          <div class="diagnosis-row" style="margin-top: 8px;">
+            <span class="diagnosis-pill">Spleen Qi Deficiency</span>
+          </div>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Treatment Principle</strong>
+          Tonify the Spleen, strengthen Qi, and support the Stomach's transforming and transporting function
+        </div>
+        <div class="diagnosis-box">
+          <strong>Acupuncture Points</strong>
+          <ul class="points-list">
+            <li>ST-36 Zusanli</li>
+            <li>SP-3 Taibai</li>
+            <li>SP-6 Sanyinjiao</li>
+            <li>REN-12 Zhongwan</li>
+            <li>BL-20 Pishu</li>
+          </ul>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Formula Suggestion</strong>
+          Si Junzi Tang (Four Gentlemen Decoction) — the foundational Spleen Qi tonic formula, or Xiang Sha Liu Junzi Tang if digestive symptoms (bloating, nausea) are prominent
+        </div>
+        <div class="reasoning-box">
+          <strong>Clinical Reasoning</strong>
+          Every symptom here points directly to the Spleen failing in its core functions. In TCM, the Spleen is responsible for transforming food into Qi and Blood, and for transporting nutrients throughout the body. When Spleen Qi is weak, the digestion loses its "fire" — resulting in poor appetite, bloating, and loose stools. The fatigue is the Spleen's failure to generate adequate Qi; the muzzy thinking reflects insufficient clear Yang Qi reaching the mind. The pale tongue confirms Qi and Blood are not being generated vigorously, and the swollen tongue with teethmarks is the classic Spleen Qi Deficiency sign — the tongue is slightly waterlogged because the Spleen is not managing fluids well. The weak right guan pulse seals the diagnosis. Her dietary habits (cold foods, skipping meals) and constant worry have overworked and depleted her Spleen over time. Worry is the emotion associated with the Spleen in Five Element theory.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CASE 2 ===== -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num">2</div>
+        <div class="case-title">Michael, 47 — The Frustrated Manager</div>
+      </div>
+
+      <div class="case-section-label">Presenting Complaint</div>
+      <p>Michael is a senior manager at a logistics company who presents with increasing irritability over the past year. He describes a tight, uncomfortable sensation along both sides of his ribcage, and he frequently sighs — something his wife has pointed out he does constantly without noticing. His shoulders and neck are chronically tight. He has difficulty falling asleep, lying awake for an hour or more with his mind racing. He notices his stomach bloats unpredictably, and the bloating is distinctly worse when he is under work pressure. He also reports that his periods of indigestion and mood seem to move together — when work stress spikes, so does the digestive discomfort.</p>
+
+      <div class="case-section-label">Physical Examination</div>
+      <div class="exam-grid">
+        <div class="exam-item">
+          <strong>Tongue Body</strong>
+          Slightly red on the edges (sides), otherwise normal body colour
+        </div>
+        <div class="exam-item">
+          <strong>Tongue Coat</strong>
+          Thin coat, normal distribution
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Overall</strong>
+          Wiry throughout, like pressing on a taut guitar string
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Key Position</strong>
+          Wiry and slightly taut at left guan, corresponding to the Liver and Gallbladder
+        </div>
+      </div>
+
+      <div class="case-section-label">Relevant History</div>
+      <ul>
+        <li><strong>Diet:</strong> Irregular meal times due to work; skips lunch frequently; drinks two to three coffees a day and a glass of wine most evenings to "wind down"</li>
+        <li><strong>Lifestyle:</strong> Sedentary desk job; used to exercise but stopped three years ago; works 10–12 hours a day</li>
+        <li><strong>Emotional state:</strong> Frustrated, impatient; feels his career has stalled; holds a lot of unexpressed anger toward his company</li>
+        <li><strong>Sleep:</strong> Takes 60–90 minutes to fall asleep; wakes occasionally between 1–3 am</li>
+      </ul>
+
+      <button class="reveal-btn">Reveal TCM Analysis</button>
+
+      <div class="case-reveal">
+        <div class="diagnosis-box">
+          <strong>Pattern Diagnosis</strong>
+          Liver Qi Stagnation
+          <div class="diagnosis-row" style="margin-top: 8px;">
+            <span class="diagnosis-pill">Liver Qi Stagnation</span>
+          </div>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Treatment Principle</strong>
+          Move and smooth Liver Qi, calm the mind, and where Liver Qi is invading the Stomach (causing digestive symptoms), harmonise the Liver and Stomach
+        </div>
+        <div class="diagnosis-box">
+          <strong>Acupuncture Points</strong>
+          <ul class="points-list">
+            <li>LV-3 Taichong</li>
+            <li>LI-4 Hegu</li>
+            <li>PC-6 Neiguan</li>
+            <li>GB-34 Yanglingquan</li>
+            <li>HT-7 Shenmen</li>
+          </ul>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Formula Suggestion</strong>
+          Xiao Yao San (Free and Easy Wanderer) — the most commonly used formula for Liver Qi Stagnation, especially when digestive symptoms co-exist
+        </div>
+        <div class="reasoning-box">
+          <strong>Clinical Reasoning</strong>
+          The Liver in TCM is responsible for the smooth flow of Qi throughout the body. When the Liver fails at this function — typically due to suppressed or unexpressed emotions, especially frustration and anger — Qi stagnates. The rib-side distension is textbook: the Liver meridian runs up both sides of the ribcage. The frequent sighing is the body's unconscious attempt to release stagnant Qi. The wiry pulse is almost diagnostic on its own — it is the signature pulse of the Liver and of Qi stagnation. The tongue's reddened edges show where the stagnation is developing heat (the sides of the tongue map to the Liver and Gallbladder). His symptoms being worse under stress is the key confirmatory sign: stress causes the Liver Qi to clamp down further. The difficulty falling asleep is Liver Qi failing to settle Shen (Mind) at night; his 1–3 am waking corresponds to the Liver's time on the Organ Clock.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CASE 3 ===== -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num">3</div>
+        <div class="case-title">Lin, 52 — The Night-Sweating Accountant</div>
+      </div>
+
+      <div class="case-section-label">Presenting Complaint</div>
+      <p>Lin is a 52-year-old accountant who has been experiencing significant menopausal symptoms for the past eighteen months. She wakes several times a night drenched in sweat, needing to change her nightwear. During the day she has unpredictable hot flushes, and in the evenings she notices a burning sensation in the palms of her hands and the soles of her feet. Her mouth becomes very dry at night, though she is not particularly thirsty during the day. She has had persistent tinnitus (a high-pitched ringing) for about a year, occasional dizziness when she stands up quickly, and a dull ache in her lower back that has worsened recently. She feels mentally alert but finds her memory is not as sharp as it was.</p>
+
+      <div class="case-section-label">Physical Examination</div>
+      <div class="exam-grid">
+        <div class="exam-item">
+          <strong>Tongue Body</strong>
+          Red, smaller than average, dry-looking
+        </div>
+        <div class="exam-item">
+          <strong>Tongue Coat</strong>
+          Peeled in patches, or very thin and absent; no coat at the root
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Overall</strong>
+          Thready (thin) and rapid
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Key Position</strong>
+          Especially thready and deficient at both chi positions (kidney), rapid throughout
+        </div>
+      </div>
+
+      <div class="case-section-label">Relevant History</div>
+      <ul>
+        <li><strong>Diet:</strong> Eats lightly; has always avoided fatty foods; drinks minimal water; fond of coffee and strong tea</li>
+        <li><strong>Lifestyle:</strong> Works long hours in a high-pressure role; has always been slim and high-energy; poor work-life balance over decades</li>
+        <li><strong>Emotional state:</strong> Generally calm but anxious about her health; some fear around ageing — the Kidney emotion in TCM</li>
+        <li><strong>Sleep:</strong> Wakes two to four times per night with sweating; initially able to return to sleep but now struggling</li>
+      </ul>
+
+      <button class="reveal-btn">Reveal TCM Analysis</button>
+
+      <div class="case-reveal">
+        <div class="diagnosis-box">
+          <strong>Pattern Diagnosis</strong>
+          Kidney Yin Deficiency with Empty Heat (Xu Re)
+          <div class="diagnosis-row" style="margin-top: 8px;">
+            <span class="diagnosis-pill">Kidney Yin Deficiency</span>
+            <span class="diagnosis-pill">Empty Heat (Xu Re)</span>
+          </div>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Treatment Principle</strong>
+          Nourish and tonify Kidney Yin, anchor the Yang, clear Empty Heat, calm the Shen
+        </div>
+        <div class="diagnosis-box">
+          <strong>Acupuncture Points</strong>
+          <ul class="points-list">
+            <li>KD-3 Taixi</li>
+            <li>KD-6 Zhaohai</li>
+            <li>SP-6 Sanyinjiao</li>
+            <li>HT-6 Yinxi</li>
+            <li>REN-4 Guanyuan</li>
+          </ul>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Formula Suggestion</strong>
+          Liu Wei Di Huang Wan (Six-Ingredient Rehmannia Pill) — the foundational Kidney Yin tonic; Zhi Bai Di Huang Wan if the Empty Heat signs (night sweats, hot palms) are prominent
+        </div>
+        <div class="reasoning-box">
+          <strong>Clinical Reasoning</strong>
+          The Kidney is the root of all Yin in the body. When Kidney Yin declines — as commonly occurs in middle age, and especially at menopause — the cooling, moistening aspect of the body becomes insufficient. Without enough Yin to anchor the Yang, a relative heat arises: this is Empty Heat (Xu Re), so called because it is not a real excess of heat but rather a deficiency of the cooling counterbalance. The night sweats, hot palms and soles, and the dry mouth at night are all classic Empty Heat signs. The tinnitus, dizziness, and lower back ache are hallmark signs of Kidney Deficiency — the Kidney governs the ears, the back, and the brain's clarity. The red, peeled tongue with absent root coat is almost diagnostic: the peeling reflects the drying of Yin, and the absent root coat maps specifically to the Kidney. The thready, rapid pulse confirms a Yin-deficient, heat-generating pattern.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CASE 4 ===== -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num">4</div>
+        <div class="case-title">James, 28 — The Heavy Student</div>
+      </div>
+
+      <div class="case-section-label">Presenting Complaint</div>
+      <p>James is a 28-year-old postgraduate student who comes in feeling "heavy and foggy" most of the time. His head feels like it is wrapped in cotton wool — a persistent dull, heavy headache that is worse in the morning. He is mentally sluggish and finds it difficult to concentrate during lectures. He has persistent nausea, particularly in the morning, and a complete lack of appetite at breakfast. His stools are loose and can be sticky — difficult to flush. He feels that his whole body is heavy and lethargic, as though he is carrying extra weight. He has gained 8 kg in the past year despite no significant change in diet.</p>
+
+      <div class="case-section-label">Physical Examination</div>
+      <div class="exam-grid">
+        <div class="exam-item">
+          <strong>Tongue Body</strong>
+          Swollen and puffy, with clear teethmarks along the edges
+        </div>
+        <div class="exam-item">
+          <strong>Tongue Coat</strong>
+          Thick, sticky, white coat — greasy-looking surface
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Overall</strong>
+          Slippery and soft; feels like rolling a ball under the finger
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Key Position</strong>
+          Slippery at right guan (Spleen/Stomach) and generally soft throughout
+        </div>
+      </div>
+
+      <div class="case-section-label">Relevant History</div>
+      <ul>
+        <li><strong>Diet:</strong> Student diet — regular takeaways, greasy food, late-night eating; drinks energy drinks and sweetened coffee throughout the day; rarely eats vegetables</li>
+        <li><strong>Lifestyle:</strong> Sedentary; spends 10+ hours a day sitting at a desk or on a sofa; poor sleep schedule, staying up late</li>
+        <li><strong>Emotional state:</strong> Low-grade low mood; feels unmotivated; tendency to overthink and worry</li>
+        <li><strong>Sleep:</strong> Sleeps 9–10 hours but wakes unrefreshed; drowsy after meals</li>
+      </ul>
+
+      <button class="reveal-btn">Reveal TCM Analysis</button>
+
+      <div class="case-reveal">
+        <div class="diagnosis-box">
+          <strong>Pattern Diagnosis</strong>
+          Dampness Accumulation — Spleen Failing to Transform and Transport
+          <div class="diagnosis-row" style="margin-top: 8px;">
+            <span class="diagnosis-pill">Dampness Accumulation</span>
+            <span class="diagnosis-pill">Spleen Qi Deficiency</span>
+          </div>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Treatment Principle</strong>
+          Strengthen the Spleen to restore its transforming and transporting function; resolve and drain Dampness; dry the Middle Jiao
+        </div>
+        <div class="diagnosis-box">
+          <strong>Acupuncture Points</strong>
+          <ul class="points-list">
+            <li>ST-36 Zusanli</li>
+            <li>SP-9 Yinlingquan</li>
+            <li>SP-6 Sanyinjiao</li>
+            <li>ST-40 Fenglong</li>
+            <li>REN-12 Zhongwan</li>
+          </ul>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Formula Suggestion</strong>
+          Er Chen Tang (Two-Cured Decoction) — the foundational formula for resolving Dampness and Phlegm from the Middle Jiao; Ping Wei San (Calm the Stomach Powder) is another option when the thick coat and heaviness predominate
+        </div>
+        <div class="reasoning-box">
+          <strong>Clinical Reasoning</strong>
+          The Spleen's primary function is to transform food and drink into usable Qi and Blood, and to transport it around the body. When the Spleen is overwhelmed by greasy foods, cold foods, a sedentary lifestyle, and excessive sitting — all of which weaken Spleen function — it fails to process fluids properly. These unprocessed fluids accumulate as Dampness. Dampness is heavy, turbid, and sticky by nature, which explains every one of James's symptoms: the heavy body, the foggy head, the sticky stools, the greasy tongue coat. The slippery pulse is the signature of Dampness: the pulse slips under the finger because fluid excess is present. The swollen tongue with teethmarks shows the Spleen is struggling (same as Spleen Qi Deficiency, but here the thick coat shows the pathological product — Dampness — is prominent). Weight gain without dietary change is a classic presentation of Dampness accumulation in TCM.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CASE 5 ===== -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-num">5</div>
+        <div class="case-title">Amara, 39 — The Migraine Sufferer</div>
+      </div>
+
+      <div class="case-section-label">Presenting Complaint</div>
+      <p>Amara is a 39-year-old solicitor who has suffered from severe migraines since her late twenties, but they have worsened significantly over the past two years. The headaches are located at the temples and along the sides of her head, sometimes extending to behind one eye. They are accompanied by significant visual aura, nausea, and light sensitivity. Between headaches, she experiences redness and dryness of the eyes, a persistent bitter taste in her mouth, and occasional ringing in her ears. She has a short temper — she has noticed she snaps at colleagues — and is frequently constipated, with dry, pellet-like stools. She often feels uncomfortably warm, especially in the evenings.</p>
+
+      <div class="case-section-label">Physical Examination</div>
+      <div class="exam-grid">
+        <div class="exam-item">
+          <strong>Tongue Body</strong>
+          Red overall, distinctly redder on the sides and the tip
+        </div>
+        <div class="exam-item">
+          <strong>Tongue Coat</strong>
+          Yellow coat, slightly dry
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Overall</strong>
+          Wiry and rapid
+        </div>
+        <div class="exam-item">
+          <strong>Pulse — Key Position</strong>
+          Wiry, full, and forceful at left guan (Liver), rapid throughout
+        </div>
+      </div>
+
+      <div class="case-section-label">Relevant History</div>
+      <ul>
+        <li><strong>Diet:</strong> High-stress eating patterns; consumes alcohol two to three times a week; likes spicy food; frequently eats rich, greasy restaurant meals for work lunches</li>
+        <li><strong>Lifestyle:</strong> Extremely stressful job; competitive and driven; rarely takes time off; suppresses anger and frustration at work</li>
+        <li><strong>Emotional state:</strong> Short-fused, frustrated, feeling constrained by work demands and unable to express her opinions freely</li>
+        <li><strong>Sleep:</strong> Light sleeper; vivid, unpleasant dreams; wakes at around 2–3 am and cannot get back to sleep</li>
+      </ul>
+
+      <button class="reveal-btn">Reveal TCM Analysis</button>
+
+      <div class="case-reveal">
+        <div class="diagnosis-box">
+          <strong>Pattern Diagnosis</strong>
+          Liver Fire Blazing Upward (Gan Huo Shang Yan)
+          <div class="diagnosis-row" style="margin-top: 8px;">
+            <span class="diagnosis-pill">Liver Fire Blazing Upward</span>
+          </div>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Treatment Principle</strong>
+          Clear and drain Liver Fire, descend rebellious Qi, cool the Blood, calm the Shen
+        </div>
+        <div class="diagnosis-box">
+          <strong>Acupuncture Points</strong>
+          <ul class="points-list">
+            <li>LV-2 Xingjian</li>
+            <li>LV-3 Taichong</li>
+            <li>GB-20 Fengchi</li>
+            <li>GB-43 Xiaxi</li>
+            <li>HT-7 Shenmen</li>
+          </ul>
+        </div>
+        <div class="diagnosis-box">
+          <strong>Formula Suggestion</strong>
+          Long Dan Xie Gan Tang (Gentian Drain the Liver Decoction) — the principal formula for clearing Liver and Gallbladder Fire and Damp-Heat; modified to include herbs that address the constipation and upward rushing of heat
+        </div>
+        <div class="reasoning-box">
+          <strong>Clinical Reasoning</strong>
+          Liver Fire is essentially what happens when Liver Qi Stagnation (Case 2) goes untreated or is aggravated over time. The stagnant Qi transforms into Fire, which has a characteristic tendency to rise upward along the Liver and Gallbladder meridians — both of which run along the sides of the body and head, directly through the temples, the area where Amara's migraines occur. Fire in the Liver produces the full constellation of signs here: the red tongue (especially red on the sides, which map to the Liver), the yellow coat (heat producing a "burnt" coating), the wiry and rapid pulse (wiry from Liver involvement, rapid from heat), eye redness and dryness (the Liver opens to the eyes), bitter taste (Gallbladder Fire), short temper and constipation (heat drying the intestines). The waking at 2–3 am corresponds to the peak of the Liver's time on the Organ Clock. Treatment here is more vigorous than Liver Qi Stagnation — Fire must be actively cleared, not just moved.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+document.querySelectorAll('.reveal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const reveal = btn.closest('.case-card').querySelector('.case-reveal');
+    reveal.classList.toggle('show');
+    btn.textContent = reveal.classList.contains('show') ? 'Hide Analysis' : 'Reveal TCM Analysis';
+  });
+});
+</script>
+  <script src="course.js"></script>
+</body>
+</html>

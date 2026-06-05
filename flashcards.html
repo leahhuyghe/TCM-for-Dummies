@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .fc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .fc-counter {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-light);
+      background: var(--warm-gray);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 14px;
+      white-space: nowrap;
+    }
+    .fc-instructions {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .flashcard-module-badge {
+      font-family: 'Figtree', sans-serif;
+      font-size: 10px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 8px;
+    }
+    .flashcard.focused .flashcard-front {
+      outline: 2px solid var(--jade);
+      outline-offset: 2px;
+    }
+    .fc-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 15px;
+      color: var(--text-light);
+      background: var(--warm-gray);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">style</span></span>
+    <div>
+      <div class="course-title">TCM Beginner Course</div>
+      <div class="page-title">Flashcards — Term Practice</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html" class="active"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Flashcards</div>
+
+    <h1>Flashcards</h1>
+    <p class="module-subtitle">Practice and memorise core TCM terminology</p>
+
+    <div class="fc-filter-bar" id="filterBar">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="1">Module 1</button>
+      <button data-filter="2">Module 2</button>
+      <button data-filter="3">Module 3</button>
+      <button data-filter="4">Module 4</button>
+      <button data-filter="5">Module 5</button>
+      <button data-filter="6">Module 6</button>
+      <button data-filter="7">Module 7</button>
+      <button data-filter="8">Module 8</button>
+    </div>
+
+    <div class="fc-toolbar">
+      <p class="fc-instructions">Click any card to flip it. Press <kbd style="font-family:'Figtree',sans-serif;background:var(--warm-gray);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:12px;">Space</kbd> to flip the focused card, <kbd style="font-family:'Figtree',sans-serif;background:var(--warm-gray);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:12px;">←</kbd> <kbd style="font-family:'Figtree',sans-serif;background:var(--warm-gray);border:1px solid var(--border);border-radius:3px;padding:1px 5px;font-size:12px;">→</kbd> to navigate.</p>
+      <div class="fc-counter" id="cardCounter">Loading…</div>
+    </div>
+
+    <div class="flashcard-grid" id="cardGrid">
+
+      <!-- MODULE 1 — What is TCM? -->
+
+      <div class="flashcard" data-module="1" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">TCM</div>
+            <div class="flashcard-pinyin">Traditional Chinese Medicine</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A complete medical system developed over 2,500+ years in East Asia, with its own physiology, pathology, diagnosis, and treatment — built on a fundamentally different model of the body than Western medicine.</div>
+            <div class="flashcard-module-badge">Module 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="1" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Huángdì Nèijīng</div>
+            <div class="flashcard-pinyin">黄帝内经</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The Yellow Emperor's Classic of Internal Medicine (~200 BCE). The foundational textbook of TCM, written as a dialogue between the Yellow Emperor and his physician Qibo. Establishes Yin/Yang, Five Elements, Qi, meridians, and diagnosis.</div>
+            <div class="flashcard-module-badge">Module 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="1" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Holism</div>
+            <div class="flashcard-pinyin">Core TCM principle</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">In TCM, the body is treated as an integrated whole: mind and body are inseparable, organs are functionally interconnected, and the person is understood in relationship to their environment and the seasons.</div>
+            <div class="flashcard-module-badge">Module 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="1" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Shén Nóng</div>
+            <div class="flashcard-pinyin">神农 — The Divine Farmer</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Legendary founder of Chinese herbal medicine who systematically tested hundreds of plants for healing properties. His Materia Medica (Shennong Bencao Jing) catalogued 365 medicinal substances.</div>
+            <div class="flashcard-module-badge">Module 1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2 — Foundational Concepts -->
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Qì</div>
+            <div class="flashcard-pinyin">气 — "chee"</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The vital life force or energy that flows through all living things. In the body, Qi animates, warms, transforms food into nutrients, protects against pathogens, and holds organs and Blood in place. There is no exact Western equivalent.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Yīn &amp; Yáng</div>
+            <div class="flashcard-pinyin">阴 &amp; 阳</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Complementary opposites that describe all phenomena in the universe. Yin is cool, dark, still, nourishing, interior, and descending. Yang is warm, light, active, transforming, exterior, and ascending. Health = dynamic balance between them.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Wǔ Xíng</div>
+            <div class="flashcard-pinyin">五行 — Five Elements / Five Phases</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Wood, Fire, Earth, Metal, Water. A system for understanding how phenomena (organs, seasons, emotions, flavours, colours) relate and influence each other through generating and controlling cycles. Not literal elements but dynamic phases.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Jīng</div>
+            <div class="flashcard-pinyin">精 — Essence</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The densest, most refined form of Qi. Stored in the Kidneys. Pre-natal Jing (inherited from parents) determines constitution; Post-natal Jing is replenished by food and rest. Governs growth, reproduction, and ageing.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Shén</div>
+            <div class="flashcard-pinyin">神 — Mind / Spirit</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The mind, consciousness, and spirit. Housed in the Heart. When Shen is settled, the mind is clear, sleep is sound, and emotions are balanced. Shen disturbance manifests as anxiety, insomnia, palpitations, and confused thinking.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Sān Bǎo</div>
+            <div class="flashcard-pinyin">三宝 — Three Treasures</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The three fundamental substances of life: Jing (Essence), Qi (Energy), and Shen (Spirit/Mind). Together they form the basis of human vitality. Protecting the Three Treasures is a central goal of TCM healthcare.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Wèi Qì</div>
+            <div class="flashcard-pinyin">卫气 — Defensive Qi</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The protective Qi that circulates on the body's surface and in the skin. Functions like the immune system: warms the skin, regulates sweat pores, and forms the first line of defence against external pathogens (Wind, Cold, Heat, etc.).</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Yíng Qì</div>
+            <div class="flashcard-pinyin">营气 — Nutritive Qi</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Qi that flows inside the meridians and nourishes the organs and tissues. More Yin in nature than Wei Qi. Derived from the food essence extracted by the Spleen and Stomach. Closely associated with the Blood.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Xuè</div>
+            <div class="flashcard-pinyin">血 — Blood</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">In TCM, Blood is closely related to but not identical with Western blood. It nourishes and moistens every tissue, houses the Shen (in the Heart), and provides the material basis for the mind. Blood deficiency manifests as dizziness, pale complexion, poor memory, and scanty periods.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="2" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Jīn Yè</div>
+            <div class="flashcard-pinyin">津液 — Body Fluids</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">All normal fluids of the body: saliva, tears, sweat, joint fluid, digestive juices, etc. Jin (lighter, more superficial) and Ye (denser, deeper). Produced by the Spleen, distributed by the Lung, regulated by the Kidney. Moisten and nourish the body.</div>
+            <div class="flashcard-module-badge">Module 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 3 — The Body in TCM -->
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Zàng-Fǔ</div>
+            <div class="flashcard-pinyin">脏腑 — Organ System</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The organ system of TCM. Zang (solid/Yin) organs: Heart, Liver, Spleen, Lung, Kidney. Fu (hollow/Yang) organs: Small Intestine, Gallbladder, Stomach, Large Intestine, Bladder. TCM organs are functional systems, not purely anatomical.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Heart (Xīn 心)</div>
+            <div class="flashcard-pinyin">Fire Element · Shen</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The "Emperor" organ. Governs Blood and vessels; houses the Shen (mind and consciousness). When the Heart is strong, the mind is clear, sleep is sound, and spirit is bright. Paired with the Small Intestine.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Liver (Gān 肝)</div>
+            <div class="flashcard-pinyin">Wood Element · Smooth Flow</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Ensures the smooth flow of Qi and emotions throughout the body. Stores Blood. Opens to the eyes. Governs tendons and sinews. The Liver is most affected by stress and suppressed emotions. Paired with the Gallbladder.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Spleen (Pí 脾)</div>
+            <div class="flashcard-pinyin">Earth Element · Digestion</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The central digestive organ in TCM. Transforms food into Qi and Blood and transports them around the body. Governs muscles. Holds Blood in the vessels. Most harmed by cold and raw food, excess worry, and sitting. Paired with the Stomach.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Lung (Fèi 肺)</div>
+            <div class="flashcard-pinyin">Metal Element · Breath &amp; Wei Qi</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Governs Qi and respiration. Distributes Wei Qi (defensive Qi) to the body surface. Controls the skin and body hair. Descends and disperses Qi throughout the body. Most affected by grief and sadness. Paired with the Large Intestine.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Kidney (Shèn 肾)</div>
+            <div class="flashcard-pinyin">Water Element · Root of Life</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Stores Jing (Essence) and is the root of all Yin and Yang in the body. Governs growth, reproduction, and ageing. Opens to the ears. Governs the bones and lower back. Fear is the Kidney emotion. Paired with the Bladder.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Jīng Luò</div>
+            <div class="flashcard-pinyin">经络 — Meridian System</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The network of channels (meridians) through which Qi and Blood flow. 12 primary meridians each correspond to a Zang-Fu organ. 8 extraordinary vessels (including Ren and Du) regulate overall Qi. Acupuncture points lie along these channels.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="3" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Organ Clock</div>
+            <div class="flashcard-pinyin">子午流注 (Zǐwǔ Liúzhù)</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The 24-hour cycle in which Qi peaks in each organ for a 2-hour window. E.g., Liver: 1–3 am; Lung: 3–5 am; Stomach: 7–9 am. Symptoms at consistent times of day indicate the corresponding organ system.</div>
+            <div class="flashcard-module-badge">Module 3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 4 — Why We Get Sick -->
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Liù Yín</div>
+            <div class="flashcard-pinyin">六淫 — Six Pathogenic Factors</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The six external causes of disease: Wind (Feng), Cold (Han), Heat/Fire (Re/Huo), Dampness (Shi), Dryness (Zao), and Summer Heat (Shu). Each has characteristic symptoms and tends to affect specific organs.</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Wind (Fēng 风)</div>
+            <div class="flashcard-pinyin">Six Pathogenic Factors</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The chief external pathogen. Moves quickly, changes rapidly, and often carries other pathogens (Wind-Cold, Wind-Heat, Wind-Damp). Causes sudden onset, moving symptoms, itching, aversion to wind, stiff neck, and nasal symptoms.</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Dampness (Shī 湿)</div>
+            <div class="flashcard-pinyin">Six Pathogenic Factors</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Heavy, turbid, sticky, and slow-moving. Causes heaviness, bloating, muzzy head, nausea, loose stools, and joint swelling. Tends to obstruct Qi flow and impair the Spleen's transforming function. Lingers and is difficult to clear.</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Qī Qíng</div>
+            <div class="flashcard-pinyin">七情 — Seven Emotions</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The internal causes of disease. Joy (Heart), Anger (Liver), Worry/Overthinking (Spleen), Grief/Sadness (Lung), Fear/Fright (Kidney). Excessive or suppressed emotions directly damage their corresponding organ over time.</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Tan (Tán 痰)</div>
+            <div class="flashcard-pinyin">Phlegm / Pathological Dampness</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Pathological Dampness that has condensed and thickened. Can be "visible" (in the lungs, throat) or "invisible" (in the meridians, causing lumps, dizziness, mental cloudiness, or even psychosis). Called "the mother of a hundred diseases."</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="4" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Xū (虚) &amp; Shí (实)</div>
+            <div class="flashcard-pinyin">Deficiency &amp; Excess</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Deficiency (Xu): the body's own resources (Qi, Blood, Yin, Yang, Jing) are insufficient. Excess (Shi): a pathogen (Cold, Dampness, Qi stagnation, Blood stasis) is obstructing normal function. A pattern can be pure Xu, pure Shi, or mixed.</div>
+            <div class="flashcard-module-badge">Module 4</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 5 — TCM Diagnosis -->
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Sì Zhěn</div>
+            <div class="flashcard-pinyin">四诊 — Four Examinations</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The four diagnostic methods: 1) Looking (Wang) — observing complexion, tongue, posture; 2) Listening/Smelling (Wen); 3) Asking (Wen) — the ten questions; 4) Palpation (Qie) — pulse-taking and abdominal palpation.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Bā Gāng</div>
+            <div class="flashcard-pinyin">八纲 — Eight Principles</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The framework for categorising all patterns of disharmony: Interior/Exterior, Cold/Heat, Deficiency/Excess, Yin/Yang. Every TCM diagnosis can be described using these eight principles. They form the skeleton of pattern differentiation.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Zhèng</div>
+            <div class="flashcard-pinyin">证 — Pattern / Syndrome</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The fundamental diagnostic unit in TCM. A pattern (zheng) is the complete picture of a person's disharmony at a specific moment — it includes the pathogenic factor, the organ affected, and the Eight Principle category. TCM treats the pattern, not the disease name.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Pale Tongue</div>
+            <div class="flashcard-pinyin">Tongue diagnosis</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Indicates Qi Deficiency, Blood Deficiency, Yang Deficiency, or Cold. The paler the tongue, the more severe the deficiency. A pale, swollen tongue with teethmarks points to Spleen Qi or Yang Deficiency.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Red Tongue</div>
+            <div class="flashcard-pinyin">Tongue diagnosis</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Indicates Heat — either full (excess) Heat or empty Heat from Yin Deficiency. A bright red, wet tongue with yellow coat = excess Heat. A red, dry, peeled tongue = Yin Deficiency with empty Heat. Red edges = Liver Heat.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Purple Tongue</div>
+            <div class="flashcard-pinyin">Tongue diagnosis</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Indicates Blood stasis. The deeper the purple (sometimes with purple spots or a dark purple body), the more severe the stasis. Also seen in Cold obstructing circulation (bluish-purple with moist coat) or Heat agitating the Blood.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Peeled Tongue Coat</div>
+            <div class="flashcard-pinyin">Tongue diagnosis</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Areas where the tongue coat is absent (peeled away) indicate Stomach Yin or Kidney Yin Deficiency. A fully peeled, shiny, mirror-like tongue = severe Yin Deficiency. Partial peeling in patches = moderate Yin Deficiency with some remaining pathogen.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Swollen Tongue</div>
+            <div class="flashcard-pinyin">Tongue diagnosis</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A puffy, enlarged tongue (especially with teethmarks from pressing against the teeth) indicates Dampness accumulation or Spleen Qi / Yang Deficiency — the Spleen is not managing fluids, so they accumulate in the tongue tissue.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Wiry Pulse (Xián 弦)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Feels like pressing a taut guitar string — straight, long, and tense under the finger. Indicates Liver or Gallbladder disharmony, pain, Qi stagnation, or internal Wind. Also seen in Phlegm or hypertension patterns.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Slippery Pulse (Huá 滑)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Feels smooth, round, and rolling — like a ball of mercury under the finger. Indicates Dampness, Phlegm, or food retention. Also normal in pregnancy. The signature pulse of Dampness and Phlegm patterns.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Thready Pulse (Xì 细)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A thin, fine, thread-like pulse, distinct but barely perceptible. Indicates Blood Deficiency, Yin Deficiency, or severe weakness. Often combined with other qualities: thready-rapid = Yin Deficiency with empty Heat; thready-deep = Blood Deficiency with interior Cold.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Rapid Pulse (Shuò 数)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">More than 5–6 beats per breath (over ~90 bpm). Indicates Heat — either excess Heat (forceful rapid) or Yin Deficiency / empty Heat (rapid but thin or thready). A rapid pulse is almost always a sign of heat in some form.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Deep Pulse (Chén 沉)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Only felt with firm pressure on the bone. Indicates interior conditions (pathogen has gone deep, or constitution is deficient). Deep-strong = interior excess. Deep-weak = interior deficiency. Deep-slow = interior Cold.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Floating Pulse (Fú 浮)</div>
+            <div class="flashcard-pinyin">Pulse qualities</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Felt easily at the surface with light pressure; disappears or weakens with firm pressure. Indicates exterior conditions — the body's Wei Qi is fighting a pathogen on the surface (e.g., Wind-Cold or Wind-Heat invasion). Also seen in constitutionally Yin-deficient patients.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="5" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Zhì Zé</div>
+            <div class="flashcard-pinyin">治则 — Treatment Principle</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The governing strategy for a treatment plan, derived from the pattern diagnosis. Examples: "Tonify Spleen Qi," "Move Liver Qi and harmonise the Stomach," "Nourish Kidney Yin and clear Empty Heat." Points, herbs, and lifestyle advice all flow from the Zhi Ze.</div>
+            <div class="flashcard-module-badge">Module 5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 6 — Acupuncture & Bodywork -->
+
+      <div class="flashcard" data-module="6" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Dé Qì</div>
+            <div class="flashcard-pinyin">得气 — Arrival of Qi</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The therapeutic sensation felt when an acupuncture needle reaches the right depth and stimulates Qi. Described as heaviness, warmth, tingling, aching, or spreading. Classical texts say treatment is only effective when De Qi is achieved.</div>
+            <div class="flashcard-module-badge">Module 6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="6" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Tuīná</div>
+            <div class="flashcard-pinyin">推拿 — Chinese Therapeutic Massage</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A complete system of therapeutic bodywork that uses pressing, rolling, kneading, and manipulating techniques along meridians and acupuncture points. Used to move Qi, resolve stagnation, and treat musculoskeletal and internal conditions.</div>
+            <div class="flashcard-module-badge">Module 6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="6" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Moxibustion (Jiǔ 灸)</div>
+            <div class="flashcard-pinyin">Moxa — Burning Mugwort</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A heat therapy where dried mugwort (Artemesia) is burned near or on acupuncture points. Warms, tonifies Yang and Qi, moves stagnation, and disperses Cold. Used for Deficiency patterns, Cold conditions, and chronic complaints. Contraindicated with excess Heat.</div>
+            <div class="flashcard-module-badge">Module 6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="6" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Cupping (Bá Guàn 拔罐)</div>
+            <div class="flashcard-pinyin">Suction cup therapy</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Glass or silicone cups are suctioned to the skin, creating negative pressure to draw out stagnant Qi and Blood, release muscle tension, and expel external pathogens from the surface. Often leaves circular bruise marks (not painful) that fade in days.</div>
+            <div class="flashcard-module-badge">Module 6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="6" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Extraordinary Vessels</div>
+            <div class="flashcard-pinyin">Qí Jīng Bā Mài 奇经八脉</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Eight special meridians that regulate the 12 primary meridians and serve as reservoirs of Qi and Blood. The most important are Ren Mai (Conception Vessel, on the front midline) and Du Mai (Governing Vessel, on the back midline).</div>
+            <div class="flashcard-module-badge">Module 6</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 7 — Patterns of Disharmony -->
+
+      <div class="flashcard" data-module="7" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Liver Qi Stagnation</div>
+            <div class="flashcard-pinyin">Gān Qì Yù Jié 肝气郁结</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Most common TCM pattern. Liver fails to maintain smooth Qi flow, typically due to emotional stress. Key signs: rib-side distension, irritability, sighing, wiry pulse, red tongue edges, symptoms that fluctuate with emotional state, PMS.</div>
+            <div class="flashcard-module-badge">Module 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="7" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Spleen Qi Deficiency</div>
+            <div class="flashcard-pinyin">Pí Qì Xū 脾气虚</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The Spleen's transforming and transporting function is weak. Key signs: fatigue, poor appetite, bloating after meals, loose stools, pale complexion, muzzy thinking. Tongue: pale, swollen, teethmarks. Pulse: weak at right guan.</div>
+            <div class="flashcard-module-badge">Module 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="7" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Kidney Yin Deficiency</div>
+            <div class="flashcard-pinyin">Shèn Yīn Xū 肾阴虚</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The Kidney's cooling, nourishing Yin is insufficient. Key signs: night sweats, hot palms/soles, dry mouth at night, tinnitus, lower back ache, dizziness. Tongue: red, peeled or thin coat. Pulse: thready, rapid. Often with Empty Heat signs.</div>
+            <div class="flashcard-module-badge">Module 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="7" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Heart Blood Deficiency</div>
+            <div class="flashcard-pinyin">Xīn Xuè Xū 心血虚</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Insufficient Blood to nourish and anchor the Shen (Mind) in the Heart. Key signs: palpitations, insomnia (difficulty staying asleep), poor memory, anxiety, pale face and lips, dizziness. Tongue: pale. Pulse: thready, weak at left cun.</div>
+            <div class="flashcard-module-badge">Module 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="7" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Liver Fire Blazing Upward</div>
+            <div class="flashcard-pinyin">Gān Huǒ Shàng Yán 肝火上炎</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Excess Fire in the Liver surges upward along the meridian. Key signs: temporal headaches, eye redness, tinnitus, bitter taste, short temper, constipation. Tongue: red with redder sides, yellow coat. Pulse: wiry, rapid, forceful. Evolved from untreated Liver Qi Stagnation.</div>
+            <div class="flashcard-module-badge">Module 7</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 8 — Lifestyle & Self-Care -->
+
+      <div class="flashcard" data-module="8" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Yǎng Shēng</div>
+            <div class="flashcard-pinyin">养生 — Nourishing Life</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The TCM art of health preservation. Encompasses diet, sleep, exercise, seasonal adaptation, emotional regulation, and sexual health. The aim is not just to cure disease but to maintain vitality and slow ageing by conserving the Three Treasures (Jing, Qi, Shen).</div>
+            <div class="flashcard-module-badge">Module 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="8" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Qì Gōng</div>
+            <div class="flashcard-pinyin">气功 — Energy Cultivation</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">A system of coordinated movement, breathing, and meditation to cultivate and regulate Qi. Practised daily for health maintenance, used therapeutically to address Qi Deficiency, stagnation, and emotional imbalance. Includes standing postures, flowing movements, and breathing exercises.</div>
+            <div class="flashcard-module-badge">Module 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="8" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Five Element Diet</div>
+            <div class="flashcard-pinyin">Seasonal eating in TCM</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">Each organ and season is associated with a flavour: Sour (Liver/Spring), Bitter (Heart/Summer), Sweet (Spleen/Late Summer), Pungent (Lung/Autumn), Salty (Kidney/Winter). Eating appropriate flavours in moderation supports the corresponding organ; excess harms it.</div>
+            <div class="flashcard-module-badge">Module 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" data-module="8" tabindex="0">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="flashcard-term">Middle Jiao</div>
+            <div class="flashcard-pinyin">Zhōng Jiāo 中焦 — Triple Burner</div>
+          </div>
+          <div class="flashcard-back">
+            <div class="flashcard-def">The middle of the three functional zones of the Triple Burner (San Jiao). Corresponds roughly to the digestive region (Spleen, Stomach, Liver, Gallbladder). Responsible for rotting and ripening food, separating pure from impure. The "maceration and fermentation chamber."</div>
+            <div class="flashcard-module-badge">Module 8</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .flashcard-grid -->
+
+    <p class="flashcard-hint" id="emptyMsg" style="display:none;">No cards match this filter. Try selecting a different module.</p>
+
+  </main>
+
+</div>
+
+<script>
+(function () {
+  const grid     = document.getElementById('cardGrid');
+  const counter  = document.getElementById('cardCounter');
+  const filterBar = document.getElementById('filterBar');
+  const emptyMsg = document.getElementById('emptyMsg');
+
+  let cards        = [];   // visible cards in current filter
+  let focusedIndex = 0;
+
+  function getAllCards () {
+    return Array.from(grid.querySelectorAll('.flashcard'));
+  }
+
+  function updateCounter () {
+    const visible = getAllCards().filter(c => c.style.display !== 'none');
+    cards = visible;
+    counter.textContent = visible.length + ' card' + (visible.length !== 1 ? 's' : '');
+    emptyMsg.style.display = visible.length === 0 ? 'block' : 'none';
+    if (focusedIndex >= cards.length) focusedIndex = 0;
+    if (cards.length > 0) setFocus(focusedIndex);
+  }
+
+  function setFocus (idx) {
+    getAllCards().forEach(c => c.classList.remove('focused'));
+    if (cards[idx]) {
+      cards[idx].classList.add('focused');
+      cards[idx].focus();
+      focusedIndex = idx;
+    }
+  }
+
+  // Filter buttons
+  filterBar.addEventListener('click', function (e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    filterBar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    getAllCards().forEach(card => {
+      if (filter === 'all' || card.dataset.module === filter) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('flipped');
+      }
+    });
+    focusedIndex = 0;
+    updateCounter();
+  });
+
+  // Flip on click
+  grid.addEventListener('click', function (e) {
+    const card = e.target.closest('.flashcard');
+    if (!card || card.style.display === 'none') return;
+    card.classList.toggle('flipped');
+    const idx = cards.indexOf(card);
+    if (idx !== -1) setFocus(idx);
+  });
+
+  // Keyboard controls
+  document.addEventListener('keydown', function (e) {
+    if (!cards.length) return;
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (cards[focusedIndex]) cards[focusedIndex].classList.toggle('flipped');
+    }
+
+    if (e.code === 'ArrowRight' || e.code === 'ArrowDown') {
+      e.preventDefault();
+      // Un-flip current card when navigating away
+      if (cards[focusedIndex]) cards[focusedIndex].classList.remove('flipped');
+      setFocus((focusedIndex + 1) % cards.length);
+    }
+
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      if (cards[focusedIndex]) cards[focusedIndex].classList.remove('flipped');
+      setFocus((focusedIndex - 1 + cards.length) % cards.length);
+    }
+  });
+
+  // Init
+  updateCounter();
+})();
+</script>
+  <script src="course.js"></script>
+</body>
+</html>

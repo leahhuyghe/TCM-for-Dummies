@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 11 — Intermediate Patterns | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .compound-pattern {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 24px 0;
+      overflow: hidden;
+    }
+    .compound-pattern .cp-header {
+      background: var(--jade-dark);
+      color: white;
+      padding: 16px 22px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .compound-pattern .cp-header .cp-cn {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-left: auto;
+    }
+    .compound-pattern .cp-body {
+      padding: 20px 22px;
+      background: white;
+    }
+    .cp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .cp-grid-item {
+      background: #f8f9fa;
+      border-radius: 6px;
+      padding: 12px 15px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+    }
+    .cp-grid-item .cpi-label {
+      font-weight: 700;
+      color: var(--jade-dark);
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cp-formula {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border: 1px solid var(--jade);
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-top: 10px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+    }
+    .cp-formula .cpf-label {
+      font-weight: 700;
+      color: var(--jade-dark);
+      margin-bottom: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    .diff-table th {
+      background: var(--jade-dark);
+      color: white;
+      font-size: 13px;
+    }
+    .diff-table td {
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .diff-table td:first-child {
+      font-weight: bold;
+      background: #f8f9fa;
+    }
+    .severity-low { color: #2e7d32; font-weight: 600; }
+    .severity-med { color: #f57c00; font-weight: 600; }
+    .severity-high { color: #c62828; font-weight: 600; }
+    .constitution-card {
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 14px 0;
+      font-family: 'Figtree', sans-serif;
+    }
+    .constitution-card .const-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .constitution-card .const-cn {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+    .constitution-card ul { margin: 0; padding-left: 20px; }
+    .constitution-card li { font-size: 14px; margin-bottom: 4px; line-height: 1.5; }
+    .reading-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin: 14px 0;
+    }
+    .reading-card .rc-icon {
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+    .reading-card .rc-info .rc-title {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .reading-card .rc-info .rc-sub {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-med);
+      margin-bottom: 6px;
+    }
+    .reading-card .rc-info p {
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">account_tree</span></span>
+    <div>
+      <div class="course-title">Module 11</div>
+      <div class="page-title">Intermediate Patterns</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html" class="active"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;">Module 11 of 11 — Final Module</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 11</div>
+
+    <h1>Intermediate Patterns</h1>
+    <p class="module-subtitle">Compound patterns, differential diagnosis, and the clinical thinking that distinguishes basic from intermediate TCM — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~90 min</p>
+
+    <p>In the earlier modules, patterns were presented largely in isolation: Liver Qi stagnation, Spleen Qi deficiency, Kidney Yin deficiency. This is pedagogically necessary — you need to understand each pattern clearly before you can understand how they combine. But in clinical reality, the patient who presents with a single pure pattern is the exception, not the rule. This module closes the gap between the textbook and the clinic.</p>
+
+    <!-- ==================== 11.1 WHY COMPOUND PATTERNS ==================== -->
+    <h2>11.1 Why Compound Patterns Are the Norm</h2>
+
+    <p>Most patients who visit a TCM practitioner have been experiencing their condition for months or years. In that time, the body does not sit still — it compensates, overworks some systems, depletes others, and generates secondary imbalances that take on a life of their own.</p>
+
+    <p>Consider a simple example: a patient under chronic work stress develops Liver Qi stagnation. The stagnant Liver Qi eventually begins to "invade" the Spleen and Stomach — overcontrolling them in the Five Element control cycle — causing digestive symptoms. Now the patient has both Liver Qi stagnation and Spleen deficiency simultaneously. Treating only one without acknowledging the other will produce partial results at best.</p>
+
+    <p>In clinical TCM practice:</p>
+    <ul>
+      <li>Pure single-pattern presentations are seen mainly in acute conditions or very early-stage illness</li>
+      <li>Most chronic patients present with <strong>2–3 overlapping patterns</strong>, which interact and reinforce each other</li>
+      <li>Identifying which pattern is <em>primary</em> (the root) versus which is <em>secondary</em> (the branch) is the central diagnostic challenge at intermediate level</li>
+    </ul>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> Root and Branch — The Organizing Framework</span>
+      <p>The most important concept in intermediate TCM is the distinction between the root and the branch:</p>
+      <ul>
+        <li><strong>Běn (本)</strong> — "Bun" — The root: the underlying fundamental imbalance, the original cause. In most chronic patients, this is a deficiency pattern — often Qi, Blood, Yin, or Yang deficiency of a core organ.</li>
+        <li><strong>Biāo (标)</strong> — "Byow" — The branch: the superficial manifestations, the symptoms the patient most complains about. These may be excess patterns (stagnation, Heat, Phlegm, Dampness) built on top of the underlying deficiency.</li>
+      </ul>
+      <p>The classic teaching: <em>"In chronic disease, treat the root. In acute disease, treat the branch first."</em> A practitioner who only treats the branch (suppressing symptoms) without addressing the root will see the patient return repeatedly with the same or worsening underlying condition.</p>
+    </div>
+
+    <!-- ==================== 11.2 COMPOUND PATTERNS ==================== -->
+    <h2>11.2 The Most Common Compound Patterns</h2>
+
+    <p>The following are the five most clinically important compound patterns in modern TCM practice. Together they account for an enormous proportion of what practitioners see in everyday clinical work.</p>
+
+    <!-- PATTERN 1 -->
+    <div class="compound-pattern">
+      <div class="cp-header">
+        <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        Liver Qi Stagnation + Spleen Qi Deficiency (Liver-Spleen Disharmony)
+        <span class="cp-cn">肝脾不和 Gān Pí Bù Hé — "Gahn Pee Boo Huh"</span>
+      </div>
+      <div class="cp-body">
+        <p><strong>The most common compound pattern in modern clinical practice</strong> — particularly in urban, high-stress populations. Stress and emotional suppression stagnate Liver Qi; the stagnant Liver "attacks" the Spleen (Wood overcontrolling Earth in the Five Element cycle), impairing digestion. The two patterns become mutually reinforcing: poor digestion weakens the ability to generate Qi, leaving even less capacity to handle stress, which worsens the stagnation.</p>
+        <div class="cp-grid">
+          <div class="cp-grid-item">
+            <div class="cpi-label">Key Symptoms</div>
+            Bloating (especially after meals or under stress), IBS-type bowel alternation (loose stools and constipation), mood swings, irritability, fatigue that worsens under emotional stress, sense of a lump in the throat or chest, irregular or painful periods in women
+          </div>
+          <div class="cp-grid-item">
+            <div class="cpi-label">Tongue &amp; Pulse</div>
+            <strong>Tongue:</strong> Slightly red on the sides (Liver involvement), pale or normal body, thin coat<br><br>
+            <strong>Pulse:</strong> Wiry on the left (Liver position), weak or soft on the right Guan (Spleen position)
+          </div>
+        </div>
+        <div class="cp-formula">
+          <div class="cpf-label">Classical Formula</div>
+          <strong>Xiāo Yáo Sǎn</strong> (逍遥散 — "Shyow Yow San") — "Free and Easy Wanderer." Harmonizes Liver and Spleen by simultaneously moving Liver Qi, tonifying Spleen Qi, and nourishing Liver Blood. One of the most frequently prescribed formulas in all of TCM. Modified versions address additional aspects: <em>Jiā Wèi Xiāo Yáo Sǎn</em> adds Mǔ Dān Pí and Zhī Zǐ to address Heat generated by stagnation.
+        </div>
+        <div class="cn-term box" style="margin-top: 14px;">
+          <span class="box-title">Chinese Term</span>
+          <span class="cn-char">肝脾不和</span>
+          <div class="cn-pinyin">Gān Pí Bù Hé</div>
+          <div class="cn-pronounce">"Gahn Pee Boo Huh"</div>
+          <div class="cn-meaning">Liver-Spleen Disharmony — literally "Liver and Spleen not in harmony." The prototypical modern stress-related digestive-emotional pattern.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN 2 -->
+    <div class="compound-pattern">
+      <div class="cp-header">
+        <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        Kidney Yin Deficiency + Liver Yin Deficiency
+        <span class="cp-cn">肝肾阴虚 Gān Shèn Yīn Xū — "Gahn Shun Yin Shoo"</span>
+      </div>
+      <div class="cp-body">
+        <p>The Liver and Kidney share the same deep Yin root — in classical texts they are said to "share the same source." Liver Yin is sustained by Kidney Yin, just as a river is fed by its underground spring. When Kidney Yin depletes (through ageing, overwork, chronic illness, excessive sexual activity, or prolonged stress), it eventually fails to nourish Liver Yin. Conversely, conditions that exhaust Liver Yin — chronic anger, prolonged Liver Qi stagnation turning to Fire, or Blood loss — ultimately drain the Kidney Yin that supplies it.</p>
+        <div class="cp-grid">
+          <div class="cp-grid-item">
+            <div class="cpi-label">Key Symptoms</div>
+            Dizziness, tinnitus (often high-pitched), night sweats, dry eyes and blurred vision, heel pain (Kidney Yin deficiency hallmark), insomnia with restlessness, five-palm heat (palms, soles, and sternum feel hot, especially at night), scanty or late menstruation in women
+          </div>
+          <div class="cp-grid-item">
+            <div class="cpi-label">Tongue &amp; Pulse</div>
+            <strong>Tongue:</strong> Red body, scanty or peeled coat (indicating significant Yin deficiency), dry<br><br>
+            <strong>Pulse:</strong> Thready (细 Xì) and rapid (数 Shuò), especially in the chi (rear) positions corresponding to the Kidney
+          </div>
+        </div>
+        <div class="cp-formula">
+          <div class="cpf-label">Classical Formula</div>
+          <strong>Qǐ Jú Dì Huáng Wán</strong> (杞菊地黄丸 — "Chee Jyoo Dee Hwang Wan") — a modification of the classical Liù Wèi Dì Huáng Wán, adding wolfberry (Gǒuqǐ) and chrysanthemum (Jú Huā) to specifically nourish Liver Yin and address the eye and vision symptoms. When Heat signs predominate, Zhī Bǎi Dì Huáng Wán (adding Zhī Mǔ and Huáng Bǎi) clears the deficiency Heat more strongly.
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN 3 -->
+    <div class="compound-pattern">
+      <div class="cp-header">
+        <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        Heart-Kidney Disharmony (Heart and Kidney Fail to Communicate)
+        <span class="cp-cn">心肾不交 Xīn Shèn Bù Jiāo — "Shin Shun Boo Jyow"</span>
+      </div>
+      <div class="cp-body">
+        <p>In TCM physiology, Heart (Fire) and Kidney (Water) are in constant mutual regulation. The Kidney's Water ascends to cool and anchor the Heart; the Heart's Fire descends to warm and activate the Kidney. This reciprocal exchange keeps both in balance. When Kidney Yin is depleted (often through chronic stress or overwork), it loses the ability to anchor Heart Fire. The Fire of the Heart flares upward, manifesting as insomnia, anxiety, and palpitations. Meanwhile, the Kidney below becomes more deficient and cold.</p>
+        <div class="cp-grid">
+          <div class="cp-grid-item">
+            <div class="cpi-label">Key Symptoms</div>
+            Insomnia (difficulty falling asleep, often with racing thoughts), palpitations, anxiety and a vague sense of fear, low back ache or weakness (Kidney), hot palms and feet especially at night, dream-disturbed sleep, poor memory and concentration
+          </div>
+          <div class="cp-grid-item">
+            <div class="cpi-label">Tongue &amp; Pulse</div>
+            <strong>Tongue:</strong> Red tip (Heart), red body overall, scanty or absent coat (Yin deficiency), possibly a midline crack reaching the tip<br><br>
+            <strong>Pulse:</strong> Rapid and thready; often feels stronger (relatively) at the left Cun (Heart position) compared to the weak chi positions (Kidney)
+          </div>
+        </div>
+        <div class="cp-formula">
+          <div class="cpf-label">Classical Formulas</div>
+          <strong>Tiān Wáng Bǔ Xīn Dān</strong> (天王补心丹 — "Tyen Wahng Boo Shin Dan") — "Celestial Emperor Heart Tonifying Pill." Nourishes Heart and Kidney Yin, calms the Shen. For insomnia with anxiety and deficiency Heat signs.<br><br>
+          <strong>Huáng Lián Ē Jiāo Tāng</strong> (黄连阿胶汤 — "Hwang Lyen Uh Jyow Tang") — Huáng Lián clears Heart Fire; Ē Jiāo nourishes Yin and Blood. For more severe Heat signs with the insomnia.
+        </div>
+        <div class="cn-term box" style="margin-top: 14px;">
+          <span class="box-title">Chinese Term</span>
+          <span class="cn-char">心肾不交</span>
+          <div class="cn-pinyin">Xīn Shèn Bù Jiāo</div>
+          <div class="cn-pronounce">"Shin Shun Boo Jyow"</div>
+          <div class="cn-meaning">Heart-Kidney Disharmony — literally "Heart and Kidney do not communicate." One of the most classic explanations for chronic insomnia in TCM. The Fire and Water of these two organs lose their mutual regulation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN 4 -->
+    <div class="compound-pattern">
+      <div class="cp-header">
+        <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        Phlegm-Heat Harassing the Heart
+        <span class="cp-cn">痰热扰心 Tán Rè Rǎo Xīn — "Tan Ruh Row Shin"</span>
+      </div>
+      <div class="cp-body">
+        <p>When Dampness and Phlegm accumulate in the body (through poor diet, overworking the Spleen, or Qi stagnation), and Heat is also present — either from Liver stagnation turning to Fire, or from constitutional Heat — the Phlegm and Heat combine. This Phlegm-Heat can harass the Heart and obstruct its Shen (spirit). The result is a distinct pattern of mental agitation that differs from pure Yin deficiency insomnia: it tends to be louder and more turbulent.</p>
+        <div class="cp-grid">
+          <div class="cp-grid-item">
+            <div class="cpi-label">Key Symptoms</div>
+            Insomnia with vivid, disturbing dreams or nightmares (the Phlegm-Heat agitates the Shen during sleep), irritability and emotional agitation, palpitations, bitter taste in the mouth, nausea, a sense of fullness in the chest, possible dizziness, and mental restlessness
+          </div>
+          <div class="cp-grid-item">
+            <div class="cpi-label">Tongue &amp; Pulse</div>
+            <strong>Tongue:</strong> Red body, yellow and greasy coat (the greasy coat is the hallmark of Phlegm or Dampness; yellow indicates Heat)<br><br>
+            <strong>Pulse:</strong> Slippery (indicating Phlegm) and rapid (indicating Heat); possibly wiry
+          </div>
+        </div>
+        <div class="cp-formula">
+          <div class="cpf-label">Classical Formula</div>
+          <strong>Wēn Dǎn Tāng</strong> (温胆汤 — "Wun Dan Tang") — "Warm the Gallbladder Decoction." Despite the name, it actually clears Phlegm-Heat from the Gallbladder and Heart channels and harmonizes the Stomach. Named because Gallbladder deficiency was historically thought to cause timidity and disturbed sleep; the formula restores the Gallbladder's decisiveness. Modifications: adding Huáng Lián (Huáng Lián Wēn Dǎn Tāng) increases the Heat-clearing action for more pronounced Heat signs.
+        </div>
+        <div class="cn-term box" style="margin-top: 14px;">
+          <span class="box-title">Chinese Term</span>
+          <span class="cn-char">痰热扰心</span>
+          <div class="cn-pinyin">Tán Rè Rǎo Xīn</div>
+          <div class="cn-pronounce">"Tan Ruh Row Shin"</div>
+          <div class="cn-meaning">Phlegm-Heat harassing the Heart — "Tan" = Phlegm, "Re" = Heat, "Rao" = to disturb or harass, "Xin" = Heart. The combination of thick, sticky Phlegm and agitating Heat disturbs the Shen, producing turbulent insomnia and mental agitation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN 5 -->
+    <div class="compound-pattern">
+      <div class="cp-header">
+        <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+        Kidney Yang Deficiency + Spleen Yang Deficiency
+        <span class="cp-cn">脾肾阳虚 Pí Shèn Yáng Xū — "Pee Shun Yang Shoo"</span>
+      </div>
+      <div class="cp-body">
+        <p>In TCM physiology, the Spleen is warmed and activated by the Yang of the Kidney — specifically the "Fire of the Gate of Life" (命门火, Mìng Mén Huǒ), which functions as the fundamental warming force for all digestive activity. When Kidney Yang depletes (through ageing, chronic illness, excessive sexual activity, prolonged exposure to cold, or constitutional weakness), it eventually fails to provide enough warmth for the Spleen. The cold Spleen cannot transform and transport food effectively, producing the characteristic signs of digestive failure in a cold pattern.</p>
+        <div class="cp-grid">
+          <div class="cp-grid-item">
+            <div class="cpi-label">Key Symptoms</div>
+            <strong>Dawn diarrhoea</strong> (the cardinal sign — loose watery stools immediately upon waking, around 5–6 AM; this timing corresponds to the Kidney's Qi being lowest before dawn), severe aversion to cold throughout the body, cold limbs especially below the knees, oedema (especially in the lower body), fear of cold wind, profound fatigue, possibly urinary frequency especially at night
+          </div>
+          <div class="cp-grid-item">
+            <div class="cpi-label">Tongue &amp; Pulse</div>
+            <strong>Tongue:</strong> Pale, possibly swollen and flabby, thick white or white wet coat<br><br>
+            <strong>Pulse:</strong> Deep, slow, and forceless — especially in both chi positions (Kidney). In severe cases the pulse may be described as "sunken and minute" (沉微 Chén Wēi)
+          </div>
+        </div>
+        <div class="cp-formula">
+          <div class="cpf-label">Classical Formula</div>
+          <strong>Fù Zǐ Lǐ Zhōng Wán</strong> (附子理中丸 — "Foo Dzuh Lee Jong Wan") — "Aconite Middle-Regulating Pill." Strongly warms Spleen and Kidney Yang. The addition of Fù Zǐ (prepared aconite) to the base Lǐ Zhōng Wán makes it much more powerful for warming Kidney Yang in addition to Spleen Yang. For the dawn diarrhoea specifically, <strong>Sì Shén Wán</strong> (四神丸 — "Suh Shun Wan," "Four Spirits Pill") is the classical formula, combining astringent herbs with Yang-tonifying herbs to both warm the Kidney and hold the bowel.
+        </div>
+        <div class="cn-term box" style="margin-top: 14px;">
+          <span class="box-title">Chinese Term</span>
+          <span class="cn-char">命门火</span>
+          <div class="cn-pinyin">Mìng Mén Huǒ</div>
+          <div class="cn-pronounce">"Ming Mun Hwor"</div>
+          <div class="cn-meaning">"Fire of the Gate of Life" — the warming Yang energy stored in the Kidney, especially associated with the right Kidney and the acupuncture point Du 4 (Mìng Mén, "Gate of Life"). This is the fundamental source of warmth for all physiological processes — when it depletes, the whole body becomes cold and function deteriorates.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 11.3 DIFFERENTIAL DIAGNOSIS ==================== -->
+    <h2>11.3 Differential Diagnosis: Distinguishing Similar Patterns</h2>
+
+    <p>One of the most important intermediate skills is distinguishing between patterns that share many surface-level symptoms. The following tables summarize the key differentiating features for three clinically important groups.</p>
+
+    <h3>Liver Pattern Differentiation</h3>
+    <p>The Liver produces four related but distinct excess patterns, often forming a progression: stagnation → Heat → Yang rising → Wind. Distinguishing them determines the appropriate treatment strategy.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Terms</span>
+      <span class="cn-char">肝气郁结 / 肝火上炎 / 肝阳上亢 / 肝风内动</span>
+      <div class="cn-pinyin">Gān Qì Yù Jié / Gān Huǒ Shàng Yán / Gān Yáng Shàng Kàng / Gān Fēng Nèi Dòng</div>
+      <div class="cn-pronounce">"Gahn Chee Yoo Jyeh" / "Gahn Hwor Shahng Yen" / "Gahn Yang Shahng Kahng" / "Gahn Fung Nay Dong"</div>
+      <div class="cn-meaning">Liver Qi Stagnation / Liver Fire Blazing Upward / Liver Yang Rising / Internal Liver Wind — four distinct Liver excess patterns of increasing severity and urgency.</div>
+    </div>
+
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Liver Qi Stagnation</th>
+        <th>Liver Fire Blazing</th>
+        <th>Liver Yang Rising</th>
+        <th>Internal Liver Wind</th>
+      </tr>
+      <tr>
+        <td>Key symptoms</td>
+        <td>Distension, mood swings, sighing, hypochondriac fullness</td>
+        <td>Red face, intense irritability, headache, epistaxis, haemoptysis</td>
+        <td>Throbbing headache, dizziness, tinnitus, irritability, hypertension</td>
+        <td>Tremor, tics, convulsions, sudden dizziness, possibly stroke symptoms</td>
+      </tr>
+      <tr>
+        <td>Severity</td>
+        <td><span class="severity-low">Mild–Moderate</span></td>
+        <td><span class="severity-med">Moderate–Severe</span></td>
+        <td><span class="severity-med">Moderate–Severe</span></td>
+        <td><span class="severity-high">Severe / Urgent</span></td>
+      </tr>
+      <tr>
+        <td>Tongue body</td>
+        <td>Normal or slightly red sides</td>
+        <td>Red or deep red</td>
+        <td>Red sides, normal-red overall</td>
+        <td>Red or dark red, stiff</td>
+      </tr>
+      <tr>
+        <td>Tongue coat</td>
+        <td>Thin, normal</td>
+        <td>Dry yellow coat</td>
+        <td>Thin yellow or peeled</td>
+        <td>Scanty or absent (Yin depleted)</td>
+      </tr>
+      <tr>
+        <td>Pulse</td>
+        <td>Wiry</td>
+        <td>Wiry, rapid, full</td>
+        <td>Wiry, thready, rapid</td>
+        <td>Wiry, thready, rapid; may be irregular</td>
+      </tr>
+      <tr>
+        <td>Underlying root</td>
+        <td>Qi stagnation (no deficiency required)</td>
+        <td>Excess Heat transforming from stagnation</td>
+        <td>Yin deficiency + excess Yang rising</td>
+        <td>Severe Yin or Blood deficiency failing to anchor Yang</td>
+      </tr>
+      <tr>
+        <td>Treatment focus</td>
+        <td>Move Liver Qi</td>
+        <td>Clear Liver Fire, calm Liver</td>
+        <td>Subdue Yang, nourish Yin</td>
+        <td>Extinguish Wind, nourish Yin/Blood — urgent</td>
+      </tr>
+    </table>
+
+    <h3>Kidney Deficiency Differentiation</h3>
+    <p>The Kidney is the root of all Yin and Yang in the body. Its deficiency patterns appear frequently and must be clearly distinguished, as the treatments are essentially opposite.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Terms</span>
+      <span class="cn-char">肾阴虚 / 肾阳虚 / 肾精不足</span>
+      <div class="cn-pinyin">Shèn Yīn Xū / Shèn Yáng Xū / Shèn Jīng Bù Zú</div>
+      <div class="cn-pronounce">"Shun Yin Shoo" / "Shun Yang Shoo" / "Shun Jing Boo Dzoo"</div>
+      <div class="cn-meaning">Kidney Yin Deficiency / Kidney Yang Deficiency / Kidney Essence (Jing) Insufficiency — three distinct Kidney deficiency patterns. Treating Yang deficiency with Yin-nourishing herbs, or Yin deficiency with Yang-tonifying herbs, will worsen the condition.</div>
+    </div>
+
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Kidney Yin Deficiency</th>
+        <th>Kidney Yang Deficiency</th>
+        <th>Kidney Jing Deficiency</th>
+      </tr>
+      <tr>
+        <td>Temperature preference</td>
+        <td>Feels warm; dislikes heat; better with cool</td>
+        <td>Feels cold; dislikes cold; better with warmth</td>
+        <td>Variable; often normal — not a primary feature</td>
+      </tr>
+      <tr>
+        <td>Key symptoms</td>
+        <td>Night sweats, five-palm heat, tinnitus (high-pitched), heel pain, dry eyes and mouth, red cheekbones in the evening</td>
+        <td>Cold limbs (especially below knees), dawn diarrhoea, frequent pale urination, oedema, low sexual drive, fear of cold</td>
+        <td>Poor memory and concentration, premature ageing (grey hair, bone weakness, teeth loosening), developmental delays in children, infertility, tinnitus (low-pitched)</td>
+      </tr>
+      <tr>
+        <td>Tongue</td>
+        <td>Red, dry, scanty or peeled coat</td>
+        <td>Pale, moist, possibly swollen; thick white coat</td>
+        <td>Pale or slightly red, thin coat; may look "empty" overall</td>
+      </tr>
+      <tr>
+        <td>Pulse</td>
+        <td>Thready, rapid; deep and thready in chi</td>
+        <td>Deep, slow, forceless; sunken in chi</td>
+        <td>Deep, thready — like Yin deficiency but slower; no rapid quality</td>
+      </tr>
+      <tr>
+        <td>Key formula</td>
+        <td>Liù Wèi Dì Huáng Wán</td>
+        <td>Jīn Guì Shèn Qì Wán (Bā Wèi Dì Huáng Wán)</td>
+        <td>Zuǒ Guī Wán / Yòu Guī Wán depending on Yin or Yang predominance</td>
+      </tr>
+    </table>
+
+    <h3>Heat Pattern Differentiation</h3>
+    <p>Not all Heat is the same. The distinction between Full Heat, Empty Heat, and Damp-Heat is critical — they require completely different treatments, and confusing them produces poor results.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Terms</span>
+      <span class="cn-char">实热 / 虚热 / 湿热</span>
+      <div class="cn-pinyin">Shí Rè / Xū Rè / Shī Rè</div>
+      <div class="cn-pronounce">"Shir Ruh" / "Shoo Ruh" / "Shir Ruh"</div>
+      <div class="cn-meaning">Full Heat / Empty Heat / Damp-Heat — three categories of Heat pathology with distinct causes, presentations, and treatment principles. Full Heat comes from an actual excess pathogen; Empty Heat comes from Yin deficiency leaving Yang relatively unchecked; Damp-Heat is a combination pathogen where Dampness and Heat merge.</div>
+    </div>
+
+    <table class="diff-table">
+      <tr>
+        <th>Feature</th>
+        <th>Full Heat (Shí Rè)</th>
+        <th>Empty Heat (Xū Rè)</th>
+        <th>Damp-Heat (Shī Rè)</th>
+      </tr>
+      <tr>
+        <td>Onset and character</td>
+        <td>Usually acute or sub-acute; intense, loud, obvious signs</td>
+        <td>Usually chronic; subtle, flickering quality — worse at night</td>
+        <td>Chronic; heavy, persistent, difficult to resolve — "like oil in flour"</td>
+      </tr>
+      <tr>
+        <td>Heat signs</td>
+        <td>Constant fever or feeling of heat, worse with activity; red face throughout the day</td>
+        <td>Afternoon or evening low-grade heat, flushing; five-palm heat; night sweats but temperature normal in morning</td>
+        <td>Feeling of heaviness with heat; low-grade persistent heat; worse in hot, humid weather</td>
+      </tr>
+      <tr>
+        <td>Thirst</td>
+        <td>Strong thirst for cold drinks</td>
+        <td>Mild thirst or dry mouth without desire to drink much</td>
+        <td>Thirst but desire to drink little, or preference for cool (not cold) liquids</td>
+      </tr>
+      <tr>
+        <td>Tongue</td>
+        <td>Red or deep red; dry yellow coat</td>
+        <td>Red, dry, scanty or peeled coat</td>
+        <td>Red body; yellow, greasy, thick coat</td>
+      </tr>
+      <tr>
+        <td>Pulse</td>
+        <td>Rapid, full, forceful, possibly flooding</td>
+        <td>Rapid, thready, forceless</td>
+        <td>Slippery and rapid; possibly wiry</td>
+      </tr>
+      <tr>
+        <td>Underlying cause</td>
+        <td>Excess pathogen — internal or external Heat</td>
+        <td>Yin deficiency — insufficient cool-moisture to balance Yang</td>
+        <td>Dampness transforming to Heat, or Heat combining with Dampness</td>
+      </tr>
+      <tr>
+        <td>Treatment principle</td>
+        <td>Clear Heat, drain Fire</td>
+        <td>Nourish Yin, clear Empty Heat</td>
+        <td>Clear Heat AND resolve Dampness simultaneously</td>
+      </tr>
+      <tr>
+        <td>Key caution</td>
+        <td>Avoid heavy tonification — will strengthen the pathogen</td>
+        <td>Avoid bitter, cold, Heat-clearing herbs — will further damage Yin</td>
+        <td>Avoid tonification of Yin (increases Dampness); requires both clearing and drying</td>
+      </tr>
+    </table>
+
+    <!-- ==================== 11.4 ROOT AND BRANCH STRATEGY ==================== -->
+    <h2>11.4 The Root and Branch in Treatment Strategy</h2>
+
+    <p>Understanding the root-branch (Běn-Biāo) framework theoretically is one thing; applying it clinically is another. The decision of which to treat first shapes the entire clinical strategy.</p>
+
+    <h3>When to Treat the Branch First</h3>
+    <p>In <strong>acute conditions</strong>, or when the branch is severe enough to pose immediate danger or prevent the root treatment from working, the branch must be addressed first:</p>
+
+    <ul>
+      <li><strong>Acute fever or infection:</strong> Even if the patient has an underlying Yin deficiency, you cannot tonify Yin while a strong external pathogen is present — the tonifying herbs will "trap" the pathogen inside. Clear the pathogen first, then address the root.</li>
+      <li><strong>Severe pain:</strong> Intense pain consumes Qi and Blood and prevents the patient from resting or recovering. Treat the pain first with point selection focused on relief, then address the underlying deficiency or stagnation.</li>
+      <li><strong>Active bleeding:</strong> When a patient presents with heavy menstrual bleeding, nosebleed, or similar, stop the bleeding first before investigating its root cause.</li>
+      <li><strong>Severe insomnia:</strong> If a patient is sleeping only 2–3 hours per night, their body cannot recover enough from any other treatment. Calm the Shen and address sleep first.</li>
+    </ul>
+
+    <h3>When to Treat the Root</h3>
+    <p>In <strong>chronic conditions</strong> where the branch is manageable, treating the root produces deeper and more lasting improvement:</p>
+
+    <ul>
+      <li>A patient with chronic Liver Qi stagnation causing migraines: if you only use points to relieve the migraine each visit, you create dependency. Treat the underlying Liver Qi stagnation and Yin deficiency — the migraines become less frequent, then rare.</li>
+      <li>A patient with recurrent colds (Wei Qi deficiency): treating each cold as it occurs addresses only the branch. Tonifying the Lung and Wei Qi at the root means they stop getting colds.</li>
+      <li>Chronic fatigue from Spleen Qi deficiency: giving Qi-moving herbs for the tiredness without tonifying the Spleen is like bailing water from a leaking boat without plugging the hole.</li>
+    </ul>
+
+    <h3>Treating Both Root and Branch Simultaneously</h3>
+    <p>Often the most sophisticated TCM treatment does both at once. This is the specialty of classical formula design — many famous formulas address the root deficiency while simultaneously clearing the branch pathogen or moving stagnation. Xiāo Yáo Sǎn is the classic example: it tonifies Spleen Qi (root) while simultaneously moving Liver Qi (branch), achieving both in one formula.</p>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The Clinical Rule</span>
+      <ul>
+        <li><strong>急则治标</strong> (Jí Zé Zhì Biāo — "Jee Dzuh Jir Byow") — "In urgency, treat the branch." When the symptom is acute, severe, or potentially dangerous, prioritize it.</li>
+        <li><strong>缓则治本</strong> (Huǎn Zé Zhì Běn — "Hwahn Dzuh Jir Bun") — "In chronic conditions, treat the root." When the situation is stable and chronic, go after the underlying cause.</li>
+        <li><strong>标本兼治</strong> (Biāo Běn Jiān Zhì — "Byow Bun Jyen Jir") — "Treat root and branch together." The ideal when the clinical situation permits both simultaneously.</li>
+      </ul>
+    </div>
+
+    <!-- ==================== 11.5 CONSTITUTIONAL TYPES ==================== -->
+    <h2>11.5 Constitutional Types</h2>
+
+    <p>Patterns describe what is wrong. Constitution describes your natural baseline — the way your body is fundamentally organized before illness arises. Understanding constitutional types is the bridge from basic pattern recognition to truly individualized medicine.</p>
+
+    <p>In TCM, constitutional tendencies correspond to the Five Elements. Most people have a primary constitutional type with secondary characteristics. Your constitution is not a disease — it is simply the landscape of your natural strengths and vulnerabilities.</p>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Constitution vs. Pattern</span>
+      A Wood constitution does not have Liver Qi stagnation — it simply means that under stress, the Liver is the organ most likely to respond first, and Liver-type patterns are most likely to arise. Constitution is your constitutional tendency; pattern is the actual imbalance that is present now. Your constitution determines which patterns you are most susceptible to across a lifetime.
+    </div>
+
+    <div class="constitution-card element-wood">
+      <div class="const-name"><span class="material-symbols-outlined" aria-hidden="true">park</span> Wood Constitution (木型人 Mù Xíng Rén — "Moo Shing Run")</div>
+      <div class="const-cn">Liver and Gallbladder — Spring — Green — Wind</div>
+      <ul>
+        <li><strong>Strengths:</strong> Decisive, visionary, driven, strong leadership capacity, physically flexible and athletic</li>
+        <li><strong>Challenges:</strong> Tendency toward irritability and frustration, difficulty with constraints or injustice, prone to tension headaches, migraines, and muscle tightness (especially neck and shoulders)</li>
+        <li><strong>Under stress develops:</strong> Liver Qi stagnation, Liver Yang rising, digestive problems from Liver invading Spleen</li>
+        <li><strong>Care principle:</strong> Regular vigorous movement to keep Qi flowing; emotional expression; avoid bottling up frustration; protect sleep</li>
+      </ul>
+    </div>
+
+    <div class="constitution-card element-fire">
+      <div class="const-name"><span class="material-symbols-outlined" aria-hidden="true">whatshot</span> Fire Constitution (火型人 Huǒ Xíng Rén — "Hwor Shing Run")</div>
+      <div class="const-cn">Heart and Small Intestine — Summer — Red — Heat</div>
+      <ul>
+        <li><strong>Strengths:</strong> Charismatic, joyful, emotionally expressive, excellent communicators, warm and connecting</li>
+        <li><strong>Challenges:</strong> Prone to anxiety and palpitations, emotionally volatile, scatter energy easily, vulnerable to Heart Fire and Shen disturbance</li>
+        <li><strong>Under stress develops:</strong> Heart Fire, Heart Blood deficiency, Heart-Kidney disharmony (insomnia)</li>
+        <li><strong>Care principle:</strong> Regular rest and stillness to anchor the Shen; avoid overstimulation; midday rest; moderate caffeine</li>
+      </ul>
+    </div>
+
+    <div class="constitution-card element-earth">
+      <div class="const-name"><span class="material-symbols-outlined" aria-hidden="true">landscape</span> Earth Constitution (土型人 Tǔ Xíng Rén — "Too Shing Run")</div>
+      <div class="const-cn">Spleen and Stomach — Late Summer — Yellow — Dampness</div>
+      <ul>
+        <li><strong>Strengths:</strong> Nurturing, reliable, grounded, excellent caregivers, good at building systems and routines</li>
+        <li><strong>Challenges:</strong> Prone to overthinking and worry, tendency to put others' needs before their own, digestive sensitivity, sluggishness</li>
+        <li><strong>Under stress develops:</strong> Spleen Qi deficiency, Dampness accumulation, Phlegm, weight gain from Spleen weakness</li>
+        <li><strong>Care principle:</strong> Regular warm meals and routine; limit overthinking; avoid excessive worry; gentle exercise to move Qi and Dampness</li>
+      </ul>
+    </div>
+
+    <div class="constitution-card element-metal">
+      <div class="const-name"><span class="material-symbols-outlined" aria-hidden="true">air</span> Metal Constitution (金型人 Jīn Xíng Rén — "Jin Shing Run")</div>
+      <div class="const-cn">Lung and Large Intestine — Autumn — White — Dryness</div>
+      <ul>
+        <li><strong>Strengths:</strong> Precise, principled, organized, high standards, excellent discernment and analysis</li>
+        <li><strong>Challenges:</strong> Tendency toward perfectionism and rigidity, difficulty with grief and letting go, physically prone to respiratory conditions, skin sensitivity, and constipation</li>
+        <li><strong>Under stress develops:</strong> Lung Qi deficiency, Wei Qi deficiency (frequent colds), Lung Yin deficiency, grief-related disorders</li>
+        <li><strong>Care principle:</strong> Practice letting go and accepting imperfection; protect the Lung from cold and dryness; attend to grief when it arises</li>
+      </ul>
+    </div>
+
+    <div class="constitution-card element-water">
+      <div class="const-name"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Water Constitution (水型人 Shuǐ Xíng Rén — "Shway Shing Run")</div>
+      <div class="const-cn">Kidney and Bladder — Winter — Black — Cold</div>
+      <ul>
+        <li><strong>Strengths:</strong> Deep, wise, philosophical, enduring, excellent long-term thinking and willpower, often highly intelligent</li>
+        <li><strong>Challenges:</strong> Tendency toward fear and isolation, prone to chronic fatigue and adrenal-type depletion, vulnerable to cold, low back issues, and urinary problems</li>
+        <li><strong>Under stress develops:</strong> Kidney Yin and Yang deficiency, Kidney Jing depletion (especially through overwork), fear-related disorders</li>
+        <li><strong>Care principle:</strong> Prioritize rest and conservation; do not push through exhaustion; protect the lower back and feet from cold; moderate all extremes of effort</li>
+      </ul>
+    </div>
+
+    <!-- ==================== 11.6 NEXT STEPS ==================== -->
+    <h2>11.6 Your Next Steps</h2>
+
+    <p>This module completes the eleven-module course. You now have a working framework that extends from the philosophical foundations of TCM through to the clinical complexity of compound pattern diagnosis. What you have built is a substantial foundation for continuing study.</p>
+
+    <h3>Recommended Reading for Intermediate Study</h3>
+
+    <div class="reading-card">
+      <div class="rc-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+      <div class="rc-info">
+        <div class="rc-title">The Practice of Chinese Medicine</div>
+        <div class="rc-sub">Giovanni Maciocia — Churchill Livingstone</div>
+        <p>The definitive intermediate-to-advanced TCM textbook in the English language. Covers pattern identification and treatment in exhaustive detail for all major conditions. This is the book TCM students in Western universities use as their primary clinical text. Start after completing this course and read it condition by condition.</p>
+      </div>
+    </div>
+
+    <div class="reading-card">
+      <div class="rc-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+      <div class="rc-info">
+        <div class="rc-title">The Foundations of Chinese Medicine</div>
+        <div class="rc-sub">Giovanni Maciocia — Churchill Livingstone (3rd edition)</div>
+        <p>Maciocia's companion volume covering the theoretical foundations in greater depth than this course could. If you found the foundational modules in this course compelling, this is the natural next text. Read it to solidify and deepen everything you have learned here about Yin/Yang, the Five Elements, Qi, Blood, the Organs, and pathology.</p>
+      </div>
+    </div>
+
+    <div class="reading-card">
+      <div class="rc-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+      <div class="rc-info">
+        <div class="rc-title">Tongue Diagnosis in Chinese Medicine</div>
+        <div class="rc-sub">Giovanni Maciocia — Eastland Press</div>
+        <p>A specialized, beautifully illustrated text covering tongue diagnosis in comprehensive clinical detail. Includes hundreds of tongue photographs with corresponding patient presentations. After this course you have the vocabulary to read this text productively — it will develop your diagnostic visual literacy significantly.</p>
+      </div>
+    </div>
+
+    <div class="reading-card">
+      <div class="rc-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+      <div class="rc-info">
+        <div class="rc-title">The Web That Has No Weaver</div>
+        <div class="rc-sub">Ted Kaptchuk — Contemporary Books</div>
+        <p>If you haven't read this yet, it is the single most accessible and elegant introduction to TCM thinking in English. Kaptchuk writes for a general reader and captures the philosophical essence of TCM with remarkable clarity. Revisit it after this course — you will understand it at a completely different level than you would have at the start.</p>
+      </div>
+    </div>
+
+    <div class="reading-card">
+      <div class="rc-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+      <div class="rc-info">
+        <div class="rc-title">Between Heaven and Earth</div>
+        <div class="rc-sub">Harriet Beinfield &amp; Efrem Korngold — Ballantine Books</div>
+        <p>An approachable clinical text that focuses particularly on constitutional types and the Five Element framework in a practical context. Especially valuable for understanding the constitutional material in section 11.5 of this module.</p>
+      </div>
+    </div>
+
+    <h3>What an Intermediate TCM Student Focuses On</h3>
+
+    <p>If this course has sparked genuine interest and you are considering deeper study, here is what the intermediate level looks like:</p>
+
+    <ul>
+      <li><strong>Memorizing the 361 classical acupuncture points</strong> — their locations, classical names, and primary functions. This typically takes 1–2 years of dedicated study.</li>
+      <li><strong>Learning 50–100 classical herbal formulas</strong> — their compositions, indications, and modifications. Start with the formulas named in this course as a scaffolding.</li>
+      <li><strong>Developing tongue and pulse reading skills</strong> — this requires looking at hundreds of tongues and feeling hundreds of pulses, typically in a supervised clinical environment.</li>
+      <li><strong>Deep study of the classical texts</strong> — the Yellow Emperor's Classic (Huáng Dì Nèi Jīng), the Classic of Difficulties (Nán Jīng), and the formulas classics (Shāng Hán Lùn and Jīn Guì Yào Lüè)</li>
+      <li><strong>Clinical internship</strong> — the single most valuable learning experience; observing and assisting a senior practitioner teaches more than any book can</li>
+    </ul>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The Learning Never Ends</span>
+      Senior TCM practitioners with 30 years of clinical experience still describe themselves as students of the medicine. TCM's depth is genuinely inexhaustible — the same classical texts reveal new meanings decade after decade. This is not a reason to feel discouraged; it is a reason to stay curious. The foundation you have built in this course is real and substantial. From here, every book you read, every practitioner you visit, and every patient story you learn from adds another layer to a practice that can last a lifetime.
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 11 Summary</h3>
+      <ul>
+        <li>Pure single-pattern presentations are rare in clinical practice — most patients present with <strong>2–3 compound patterns</strong></li>
+        <li><strong>Běn (本) = root</strong> (the underlying deficiency); <strong>Biāo (标) = branch</strong> (the surface symptoms). In chronic conditions, treat the root; in acute conditions, treat the branch first.</li>
+        <li>The five key compound patterns: Liver-Spleen disharmony (Xiāo Yáo Sǎn); Kidney-Liver Yin deficiency; Heart-Kidney disharmony (心肾不交); Phlegm-Heat harassing the Heart (Wēn Dǎn Tāng); Kidney-Spleen Yang deficiency (Fù Zǐ Lǐ Zhōng Wán / Sì Shén Wán)</li>
+        <li>Liver patterns form a severity progression: Qi stagnation → Liver Fire → Liver Yang rising → Internal Liver Wind. Treatment approach differs at each stage.</li>
+        <li>Kidney deficiency: Yin deficiency (hot signs, red tongue, rapid pulse) vs. Yang deficiency (cold signs, pale tongue, slow pulse) vs. Jing deficiency (ageing, developmental signs, no clear hot/cold). <em>Treating the wrong one will worsen the condition.</em></li>
+        <li>Heat differentiation: Full Heat (excess, strong, constant) vs. Empty Heat (chronic, subtle, worse at night — from Yin deficiency) vs. Damp-Heat (heavy, persistent, greasy coat)</li>
+        <li>The five constitutional types (Wood, Fire, Earth, Metal, Water) represent natural baseline tendencies — not diseases, but maps of susceptibility</li>
+        <li>Recommended next study: Maciocia's "The Practice of Chinese Medicine" for intermediate clinical detail</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 11 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. A patient presents with: bloating worse under emotional stress, alternating loose stools and constipation, low energy, mood swings, irritability, irregular periods, a slightly red-sided tongue with a thin coat, and a wiry left Guan pulse with a weak right Guan. What is the compound pattern and why?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          <strong>Pattern: Liver Qi Stagnation + Spleen Qi Deficiency</strong> (肝脾不和 — Liver-Spleen Disharmony).<br><br>
+          <strong>Reasoning:</strong><br>
+          — The emotional stress worsening symptoms, irritability, and irregular periods all point to Liver Qi stagnation (the Liver governs the smooth flow of Qi and emotions; it becomes stagnant under stress).<br>
+          — The bloating, alternating stools, low energy, and weak right Guan pulse (Spleen/Stomach position) point to Spleen Qi deficiency.<br>
+          — The wiry left Guan pulse confirms Liver involvement; wiry = stagnant Liver Qi.<br>
+          — The slightly red tongue sides show the Liver Qi stagnation beginning to generate Heat.<br>
+          — This is the most common compound pattern in modern clinical practice. The treatment principle is "Dredge and Move Liver Qi, Tonify and Strengthen the Spleen." The formula is Xiāo Yáo Sǎn.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. What is the key distinguishing feature between Kidney Yin deficiency and Kidney Yang deficiency? Name two specific signs for each that differentiate them.</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          <strong>Core distinction: Hot signs vs. Cold signs.</strong><br><br>
+          <strong>Kidney Yin Deficiency (Hot signs):</strong><br>
+          — Night sweats (Yin cannot contain Yang at night — the Fire leaks out)<br>
+          — Five-palm heat (palms, soles, and sternum feel hot, especially at night)<br>
+          — Red, dry, scanty-coated or peeled tongue<br>
+          — Rapid and thready pulse<br><br>
+          <strong>Kidney Yang Deficiency (Cold signs):</strong><br>
+          — Cold limbs, especially below the knees (Kidney Yang is the root of warmth — when it fails, the extremities go cold)<br>
+          — Dawn diarrhoea (loose stools immediately on waking, around 5 AM, when Kidney Qi is at its lowest before sunrise)<br>
+          — Pale, moist tongue with thick white coat<br>
+          — Deep, slow, forceless pulse<br><br>
+          <strong>Clinical importance:</strong> These treatments are essentially opposite. Yin deficiency is treated with moistening, Yin-nourishing herbs (Liù Wèi Dì Huáng Wán). Yang deficiency is treated with warm, Yang-tonifying herbs (Jīn Guì Shèn Qì Wán). Using the wrong one will aggravate the condition.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Explain the difference between "treating the root" and "treating the branch" with a clinical example. When would you prioritise each?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          <strong>Root (本 Běn):</strong> The underlying fundamental imbalance — typically a deficiency of Qi, Blood, Yin, or Yang in a core organ.<br>
+          <strong>Branch (标 Biāo):</strong> The surface manifestations — the symptoms the patient most notices, often excess patterns like stagnation, Heat, or Phlegm built on top of the deficiency.<br><br>
+          <strong>Example — Chronic Migraine:</strong><br>
+          A patient with frequent migraines has an underlying Liver Yin deficiency (root) which causes Liver Yang to rise, producing the headaches (branch). <em>Treating the branch only</em> — using points to relieve each headache as it occurs — produces temporary relief but the patient keeps returning. <em>Treating the root</em> — nourishing Liver Yin over a course of treatment — reduces the frequency and severity of migraines because the underlying cause is being addressed.<br><br>
+          <strong>When to treat branch first:</strong> Acute fever/infection; severe pain; active bleeding; severe insomnia. In these cases the branch is urgent and treating the root first would be clinically ineffective or potentially harmful.<br><br>
+          <strong>When to treat root:</strong> In stable chronic conditions where the branch is manageable. The ideal is often treating both simultaneously (标本兼治 Biāo Běn Jiān Zhì).
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. A patient has a red tongue with a yellow, greasy coat; a slippery and rapid pulse; insomnia with vivid nightmares; irritability; palpitations; and a bitter taste in the mouth. What pattern is this, and how does it differ from Heart-Kidney disharmony?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          <strong>Pattern: Phlegm-Heat Harassing the Heart</strong> (痰热扰心 Tán Rè Rǎo Xīn).<br><br>
+          <strong>Key diagnostic signs confirming Phlegm-Heat:</strong><br>
+          — The <em>yellow greasy coat</em> is the definitive sign — greasy = Phlegm or Dampness; yellow = Heat. This coat is never seen in Heart-Kidney disharmony.<br>
+          — The <em>slippery pulse</em> indicates Phlegm/Dampness. Heart-Kidney disharmony has a thready, rapid pulse (from Yin deficiency) — not slippery.<br>
+          — The <em>bitter taste</em> suggests Phlegm-Heat in the Gallbladder-Stomach axis, consistent with Wēn Dǎn Tāng presentation.<br><br>
+          <strong>How it differs from Heart-Kidney Disharmony:</strong><br>
+          — Heart-Kidney disharmony is driven by Yin deficiency: the tongue is <em>red, dry, with scanty or absent coat</em> (Yin is depleted). There is no greasy coat because there is no Phlegm-Dampness — quite the opposite, Yin is drying.<br>
+          — Heart-Kidney disharmony also has low back ache, heel pain, and other Kidney deficiency signs absent in Phlegm-Heat.<br>
+          — Treatment: Phlegm-Heat → Wēn Dǎn Tāng (transform Phlegm, clear Heat, calm Shen). Heart-Kidney disharmony → Tiān Wáng Bǔ Xīn Dān (nourish Yin, calm Heart). Giving the wrong treatment — especially using Tiān Wáng Bǔ Xīn Dān's enriching, heavy ingredients to a Phlegm-Heat patient — would significantly worsen the condition by increasing the Dampness.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-10-consultation.html" class="prev"><span class="label">Previous Module</span>10 — A Real Consultation</a>
+      <a href="case-studies.html" class="next"><span class="label">Next</span>Case Studies</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 11 of 11 — Course Complete!
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 08 — Lifestyle &amp; Self-Care | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .clock-slot {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+    }
+    .clock-slot .cs-time {
+      font-weight: bold;
+      color: var(--jade-dark);
+      margin-bottom: 2px;
+    }
+    .clock-slot .cs-organ {
+      color: var(--jade);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .clock-slot .cs-tip {
+      color: var(--text-med);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .season-card {
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0;
+    }
+    .food-table th { width: 20%; }
+    .completion-banner {
+      background: linear-gradient(135deg, var(--jade-dark), var(--jade));
+      color: white;
+      border-radius: 10px;
+      padding: 36px 40px;
+      text-align: center;
+      margin: 40px 0;
+    }
+    .completion-banner h2 { color: white; border: none; margin-top: 0; font-size: 28px; }
+    .completion-banner p { color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 16px; }
+    .completion-banner .cert-icon { font-size: 60px; display: block; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">spa</span></span>
+    <div>
+      <div class="course-title">Module 08</div>
+      <div class="page-title">Lifestyle &amp; Self-Care in TCM</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html" class="active"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;" class="progress-label">Module 8 of 8</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 08</div>
+
+    <h1>Lifestyle &amp; Self-Care in TCM</h1>
+    <p class="module-subtitle">The Organ Clock, seasonal living, food therapy, and daily practices you can start today — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~45 minutes</p>
+    <div class="toc"></div>
+
+    <p>TCM's most profound insight may not be about disease at all — it's about how to live well. Long before "preventive medicine" became a modern buzzword, TCM had a sophisticated system for living in harmony with natural rhythms to maintain health and vitality. This module is the most immediately practical: these are things you can apply starting today.</p>
+
+    <!-- ==================== ORGAN CLOCK ==================== -->
+    <h2>8.1 The Organ Clock (子午流注 Zǐwǔ Liú Zhù)</h2>
+
+    <p>Each of the 12 organ-meridian pairs has a 2-hour window of peak activity in a 24-hour cycle. During its peak hours, an organ's Qi is at its strongest — making this the best time to support it and the worst time to stress it. This is the <strong>Organ Clock</strong>.</p>
+
+    <p>The clock is used clinically to interpret <em>when</em> symptoms occur. Waking consistently at 3 AM? That's Lung time — may indicate Lung Qi issues or grief. Always getting an energy crash at 3 PM? That's Bladder time, and also when Yang energy naturally begins to decline — and why afternoon slumps are universal.</p>
+
+    <div class="clock-grid">
+      <div class="clock-slot">
+        <div class="cs-time">3–5 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">air</span> Lung</div>
+        <div class="cs-tip">Deepest sleep; the Lung disperses Qi to the whole body. Waking here: grief, respiratory issues, or Lung deficiency.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">5–7 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Large Intestine</div>
+        <div class="cs-tip">Natural bowel movement time. The Large Intestine completes its work of elimination. Best time to wake and move the bowels.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">7–9 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span> Stomach</div>
+        <div class="cs-tip">Peak digestive fire — the best time for your largest meal. TCM says breakfast should be the biggest meal of the day. Skipping breakfast weakens Stomach Qi over time.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">9–11 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">eco</span> Spleen</div>
+        <div class="cs-tip">Mental clarity and transformation peak. Best time for focused mental work, studying, and creative thinking. The Spleen transforms food from breakfast into usable energy.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">11 AM–1 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">favorite</span> Heart</div>
+        <div class="cs-tip">Heart is at its strongest. A short rest (10–20 min nap) at noon protects the Heart. This is why midday rest is traditional in TCM cultures. Avoid intense stress during this time.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">1–3 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">straighten</span> Small Intestine</div>
+        <div class="cs-tip">The Small Intestine sorts the "pure from the impure" — both in food and mentally. Good time to sort tasks, make decisions, organize. The post-lunch energy slump often hits here.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">3–5 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Bladder</div>
+        <div class="cs-tip">Yang energy begins to descend. Good time for studying and memorization (Bladder meridian runs through the brain area). Stay hydrated — drink more water now.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">5–7 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">terrain</span> Kidney</div>
+        <div class="cs-tip">Kidney Qi rises for its peak. Good time for gentle exercise but not intense training (which depletes Jing). Eat a moderate dinner — the digestive fire is weaker now than at breakfast.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">7–9 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">favorite_border</span> Pericardium</div>
+        <div class="cs-tip">Time for social connection and emotional nourishment — the Pericardium protects the Heart in relationships. Good for gentle enjoyment, conversation, light reading. Avoid stimulating screens.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">9–11 PM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">whatshot</span> San Jiao</div>
+        <div class="cs-tip">The body begins preparing for deep rest. The San Jiao regulates all fluid metabolism and temperature. Begin winding down. Going to bed by 10–11 PM is strongly recommended in TCM.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">11 PM–1 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">eco</span> Gallbladder</div>
+        <div class="cs-tip">Deep Yin time — must be asleep. The Gallbladder regenerates; cellular repair begins. Staying up past 11 PM consistently is one of the biggest Qi-depleting habits in TCM.</div>
+      </div>
+      <div class="clock-slot">
+        <div class="cs-time">1–3 AM</div>
+        <div class="cs-organ"><span class="material-symbols-outlined" aria-hidden="true">park</span> Liver</div>
+        <div class="cs-tip">The Liver stores and cleanses Blood. During deep sleep, Blood returns to the Liver for processing. Waking consistently at 1–3 AM often indicates Liver Qi stagnation or Liver Blood deficiency.</div>
+      </div>
+    </div>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> Practical Takeaways from the Organ Clock</span>
+      <ul>
+        <li><strong>Biggest meal at breakfast</strong> (7–9 AM, Stomach peak) — not dinner</li>
+        <li><strong>Brief rest at noon</strong> (11 AM–1 PM, Heart time) — even 10 minutes helps</li>
+        <li><strong>In bed by 11 PM</strong> — the Gallbladder and Liver need you asleep at their peak hours</li>
+        <li><strong>Note when your symptoms appear</strong> — time of day is a diagnostic clue</li>
+      </ul>
+    </div>
+
+    <!-- ==================== SEASONAL LIVING ==================== -->
+    <h2>8.2 Seasonal Living</h2>
+
+    <p>The Five Elements map directly to the four seasons (with a fifth "late summer" season). TCM holds that each season requires a specific way of living — adjusting diet, sleep, exercise, and emotional focus to align with the season's energy. This alignment prevents seasonal illness and conserves Jing.</p>
+
+    <div class="season-card element-wood">
+      <h3 style="margin-top:0;"><span class="material-symbols-outlined" aria-hidden="true">local_florist</span> Spring — Wood — Liver &amp; Gallbladder</h3>
+      <p><strong>Energy:</strong> Rising, expansive, new growth — like a seedling pushing through soil. Yang Qi begins to rise after winter's contraction.</p>
+      <ul>
+        <li><strong>Sleep:</strong> Go to bed slightly later and rise earlier — align with the lengthening days</li>
+        <li><strong>Movement:</strong> Increase outdoor activity; the body wants to move after winter. Walking, stretching, yoga, Tai Chi — anything that gets Qi flowing</li>
+        <li><strong>Diet:</strong> Lighter foods after winter's heavy diet; add young greens, sprouts, sour foods (small amounts nourish the Liver); reduce heavy, rich foods</li>
+        <li><strong>Emotions:</strong> The season of the Liver — watch for frustration and irritability as Yang rises. Express creativity and make plans (Gallbladder governs decision-making)</li>
+        <li><strong>Caution:</strong> Spring Wind is the primary pathogen — protect the back of the neck from wind</li>
+      </ul>
+    </div>
+
+    <div class="season-card element-fire">
+      <h3 style="margin-top:0;"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> Summer — Fire — Heart &amp; Small Intestine</h3>
+      <p><strong>Energy:</strong> Maximum Yang — abundance, expansion, outward expression, connection.</p>
+      <ul>
+        <li><strong>Sleep:</strong> Rise early; it's acceptable to sleep slightly less in summer (more Yang = less need for Yin rest). A midday nap protects the Heart.</li>
+        <li><strong>Movement:</strong> Sweat appropriately — sweating in summer is natural and healthy. But avoid extreme overheating, especially midday sun.</li>
+        <li><strong>Diet:</strong> Lighter, cooling foods — cucumber, watermelon, mung beans, mint, chrysanthemum tea. Small amounts of bitter foods nourish the Heart. Avoid excessive cold foods/drinks (damages Stomach Yang)</li>
+        <li><strong>Emotions:</strong> Season of joy and connection — prioritize relationships, celebration, and outward expression. Avoid excessive stimulation that scatters the Shen.</li>
+        <li><strong>Caution:</strong> Heat and Summer-Heat are the seasonal pathogens. Stay cool; stay hydrated.</li>
+      </ul>
+    </div>
+
+    <div class="season-card element-earth">
+      <h3 style="margin-top:0;"><span class="material-symbols-outlined" aria-hidden="true">landscape</span> Late Summer — Earth — Spleen &amp; Stomach</h3>
+      <p><strong>Energy:</strong> Harvest, centering, transition between the active Yang seasons and the resting Yin seasons.</p>
+      <ul>
+        <li><strong>Sleep:</strong> Begin regularizing the sleep schedule in preparation for autumn</li>
+        <li><strong>Diet:</strong> The harvest season — warming, nourishing foods. Root vegetables, grains, squash, moderate sweetness. Support the Spleen's transforming function.</li>
+        <li><strong>Caution:</strong> Dampness is the seasonal pathogen of late summer. Avoid excessive sugar, raw food, and cold drinks — all of which create Dampness and burden the Spleen.</li>
+      </ul>
+    </div>
+
+    <div class="season-card element-metal">
+      <h3 style="margin-top:0;"><span class="material-symbols-outlined" aria-hidden="true">air</span> Autumn — Metal — Lung &amp; Large Intestine</h3>
+      <p><strong>Energy:</strong> Contracting, letting go, turning inward. Nature releases what is no longer needed (leaves fall). Yang retreats; Yin grows.</p>
+      <ul>
+        <li><strong>Sleep:</strong> Go to bed earlier; rise slightly later than summer. Rest increases as Yin dominates.</li>
+        <li><strong>Movement:</strong> More moderate, less vigorous than summer. Conserve energy; don't sweat excessively in autumn (this opens the pores and invites Wind-Cold).</li>
+        <li><strong>Diet:</strong> Warming, moistening foods to counteract autumn Dryness: pears, honey, sesame, white foods (rice, cauliflower), small amounts of pungent foods (ginger, onion) to open the Lung</li>
+        <li><strong>Emotions:</strong> The season of letting go — grief and sadness are natural in autumn. Process losses. Don't suppress — but also don't amplify. Practice gratitude for what was harvested.</li>
+        <li><strong>Caution:</strong> Dryness is the pathogen; Lung is vulnerable. Warm the chest and neck; moisten the body.</li>
+      </ul>
+    </div>
+
+    <div class="season-card element-water">
+      <h3 style="margin-top:0;"><span class="material-symbols-outlined" aria-hidden="true">ac_unit</span> Winter — Water — Kidney &amp; Bladder</h3>
+      <p><strong>Energy:</strong> Maximum Yin — rest, storage, going deep. Like a seed lying dormant in the frozen ground, storing potential for spring.</p>
+      <ul>
+        <li><strong>Sleep:</strong> Go to bed early, rise late (especially in northern latitudes). Winter is the season of maximum rest — sleep is deeply restorative for the Kidney Jing.</li>
+        <li><strong>Movement:</strong> Gentle, warming exercise rather than vigorous sweating. Tai Chi, Qi Gong, yoga. Overtraining in winter depletes Kidney Yang.</li>
+        <li><strong>Diet:</strong> Warming, dense foods: bone broth, root vegetables, lamb, black beans, walnuts, sesame, dark leafy greens. Black and dark foods nourish the Kidney. Warm soups and stews. Reduce raw and cold food.</li>
+        <li><strong>Emotions:</strong> Season of fear and introspection — address fears, go inward, conserve energy. This is not the season for major new initiatives — plan them, but begin in spring.</li>
+        <li><strong>Caution:</strong> Cold is the pathogen. Keep warm, especially the lower back and feet (Kidney points). Don't work to exhaustion — winter depletion is carried forward into spring.</li>
+      </ul>
+    </div>
+
+    <!-- ==================== FOOD THERAPY ==================== -->
+    <h2>8.3 Food Therapy (食疗 Shíliáo)</h2>
+
+    <p>In TCM, food is medicine. Every food has properties that affect the body's Qi, Blood, Yin, and Yang. The three most important properties of food in TCM are:</p>
+
+    <h3>1. Thermal Nature</h3>
+    <p>Foods have a warming or cooling effect on the body — this is <em>not</em> the temperature at which they're served, but an intrinsic property:</p>
+
+    <table class="food-table">
+      <tr><th>Nature</th><th>Effect</th><th>Examples</th><th>Best For</th></tr>
+      <tr><td><strong>Hot</strong></td><td>Strongly warms, moves, disperses</td><td>Chili, ginger, cinnamon, alcohol</td><td>Cold patterns, Yang deficiency (use with care)</td></tr>
+      <tr><td><strong>Warm</strong></td><td>Gently warms and tonifies</td><td>Lamb, chicken, oats, dates, leeks, garlic</td><td>Cold patterns, Qi deficiency, general health</td></tr>
+      <tr><td><strong>Neutral</strong></td><td>Balances, safe for most types</td><td>Rice, carrots, eggs, beef, potato, mushrooms</td><td>Anyone; the foundation of a balanced diet</td></tr>
+      <tr><td><strong>Cool</strong></td><td>Gently clears Heat, moistens</td><td>Tofu, cucumber, pear, barley, green tea</td><td>Mild Heat patterns, Yin deficiency</td></tr>
+      <tr><td><strong>Cold</strong></td><td>Strongly clears Heat, reduces</td><td>Watermelon, banana, crab, raw foods</td><td>Excess Heat only; damages Spleen Yang if overused</td></tr>
+    </table>
+
+    <h3>2. The Five Flavors</h3>
+    <p>Each flavor has an affinity for a specific organ and a specific therapeutic action:</p>
+
+    <table class="food-table">
+      <tr><th>Flavor</th><th>Organ</th><th>Action</th><th>Examples</th><th>Pathological excess</th></tr>
+      <tr><td><strong>Sour</strong></td><td>Liver</td><td>Astringes, holds in, nourishes Liver Yin</td><td>Vinegar, lemon, plum, hawthorn</td><td>Excessive sour → contracts muscles, damages Spleen</td></tr>
+      <tr><td><strong>Bitter</strong></td><td>Heart</td><td>Clears Heat, descends Qi, dries Dampness</td><td>Bitter melon, coffee, dark chocolate, green tea</td><td>Excessive bitter → dries up, damages Stomach</td></tr>
+      <tr><td><strong>Sweet</strong></td><td>Spleen</td><td>Tonifies Qi, moderates, relieves pain</td><td>Dates, yam, rice, squash, honey, beef</td><td>Excessive sweet → creates Dampness and Phlegm</td></tr>
+      <tr><td><strong>Pungent/Spicy</strong></td><td>Lung</td><td>Disperses, moves Qi, opens pores</td><td>Ginger, garlic, onion, white pepper, radish</td><td>Excessive pungent → scatters Qi, dries Yin</td></tr>
+      <tr><td><strong>Salty</strong></td><td>Kidney</td><td>Softens hardness, descends, nourishes Kidney</td><td>Sea vegetables, miso, soy sauce, black sesame</td><td>Excessive salt → burdens Kidney, raises blood pressure</td></tr>
+    </table>
+
+    <h3>3. Organ Affinity</h3>
+    <p>Some foods have a specific affinity for certain organs — they enter that organ's channel and have a stronger effect there:</p>
+    <ul>
+      <li><strong>Heart:</strong> Red foods (tomatoes, strawberries), bitter foods, lotus seed, longan</li>
+      <li><strong>Liver:</strong> Green foods, sour foods, liver (organ meat), wolfberries (goji), chrysanthemum</li>
+      <li><strong>Spleen:</strong> Yellow foods, sweet foods, rice, millet, cooked root vegetables, dates, yam</li>
+      <li><strong>Lung:</strong> White foods, pungent foods, pear, white radish, lily bulb, almond, tofu</li>
+      <li><strong>Kidney:</strong> Black foods, salty foods, black sesame, black beans, walnuts, bone broth, seaweed</li>
+    </ul>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The Most Important TCM Dietary Principle</span>
+      <strong>Protect your Spleen Yang.</strong> The Spleen is the digestive center and source of all Post-natal Qi. It is easily damaged by: cold and raw foods (the Spleen needs warmth to function), irregular meals, eating under stress, overeating, and excessive sugar/dairy. Most modern people's digestive complaints, fatigue, and brain fog trace back to a weakened Spleen.<br><br>
+      <strong>Best Spleen practices:</strong> Eat regular warm meals; chew thoroughly; avoid eating while stressed or rushed; prefer cooked to raw; drink warm water instead of cold; don't skip breakfast.
+    </div>
+
+    <h3>Therapeutic Foods — A Quick Reference</h3>
+    <table>
+      <tr><th>Condition</th><th>Supportive Foods</th><th>Avoid</th></tr>
+      <tr><td>Qi deficiency (fatigue)</td><td>Chicken, rice, yam, oats, dates, ginseng tea</td><td>Raw/cold food, skipping meals</td></tr>
+      <tr><td>Blood deficiency</td><td>Dark leafy greens, beef, lamb, liver, goji berries, dates, black sesame</td><td>Restrictive diets, excessive coffee</td></tr>
+      <tr><td>Yin deficiency (dryness, heat)</td><td>Pear, honey, lily bulb, tofu, sesame, duck, egg</td><td>Spicy food, alcohol, coffee, overwork</td></tr>
+      <tr><td>Yang deficiency (cold)</td><td>Ginger, lamb, walnut, garlic, leek, cinnamon</td><td>Cold/raw food, cold drinks, banana</td></tr>
+      <tr><td>Dampness/Phlegm</td><td>Job's tears (barley), mung beans, adzuki beans, turnip, ginger</td><td>Sugar, dairy, alcohol, cold/raw food</td></tr>
+      <tr><td>Liver Qi stagnation</td><td>Hawthorn, rose tea, jasmine tea, citrus peel, turmeric</td><td>Excessive alcohol, irregular meals</td></tr>
+      <tr><td>Blood Stasis</td><td>Turmeric, vinegar, hawthorn, onion, leek, black fungus</td><td>Excessive cold food (cold congeals Blood)</td></tr>
+    </table>
+
+    <!-- ==================== DAILY PRACTICES ==================== -->
+    <h2>8.4 Simple Daily TCM Practices</h2>
+
+    <h3>Dry Brushing the Meridians</h3>
+    <p>Brushing the skin along the meridian pathways (with a dry body brush or your hands) stimulates Qi and Blood flow, supports the Lung's control of skin, and wakes up the Wei Qi each morning. Brush from the extremities toward the heart, following the direction of meridian flow.</p>
+
+    <h3>Acupressure — Press Your Own Points</h3>
+    <p>You don't need needles to stimulate acupuncture points. Use firm thumb pressure in small circles for 1–2 minutes per point:</p>
+    <ul>
+      <li><strong>For stress and irritability:</strong> Press LV3 (top of foot, between big toe and second toe) + LI4 (webbing between thumb and index finger) — the "Four Gates"</li>
+      <li><strong>For nausea, anxiety, palpitations:</strong> Press PC6 (inner wrist, 3 finger-widths up, between the two tendons)</li>
+      <li><strong>For fatigue and digestion:</strong> Press ST36 (4 finger-widths below kneecap, just outside the shin bone)</li>
+      <li><strong>For insomnia:</strong> Press HT7 (inner wrist crease, little finger side) and KI1 (center of the sole)</li>
+      <li><strong>For headache:</strong> Press LI4 and squeeze the scalp between fingers along the Gallbladder meridian</li>
+    </ul>
+
+    <h3>Ginger Tea — The Universal TCM Tonic</h3>
+    <p>Fresh ginger (<span class="tcm">Shēng Jiāng</span>) is one of the most therapeutically important herbs in TCM. A simple morning tea:</p>
+    <ul>
+      <li>3–5 slices of fresh ginger, simmered in 2 cups of water for 10–15 minutes</li>
+      <li>Add a small amount of honey or dates if desired</li>
+      <li>Drink warm in the morning, especially in cold weather</li>
+    </ul>
+    <p>Effects: warms the Stomach and Spleen, disperses Cold, relieves nausea, mildly opens the surface to expel Wind-Cold. Best for Cold patterns — avoid if you run hot.</p>
+
+    <h3>The Evening Wind-Down Ritual</h3>
+    <p>TCM strongly advocates for a regular winding-down routine before sleep, aligned with the Organ Clock:</p>
+    <ul>
+      <li><strong>9 PM:</strong> Reduce screens and stimulation (Pericardium time — settle the Heart/mind)</li>
+      <li><strong>9–10 PM:</strong> Warm foot soak (10–15 min) — draws Yang Qi downward, quiets the mind. Can add ginger or mugwort to the water.</li>
+      <li><strong>10–11 PM:</strong> Lie down; breathe slowly and deeply. Aim to be asleep before 11 PM (Gallbladder time begins).</li>
+    </ul>
+
+    <h3>Qi Gong: The 8 Brocades (Ba Duan Jin)</h3>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">八段錦</span>
+      <div class="cn-pinyin">Bā Duàn Jǐn</div>
+      <div class="cn-pronounce">"Bah Dwahn Jin"</div>
+      <div class="cn-meaning">"Eight Pieces of Brocade" — one of the most widely practiced Qi Gong forms, developed over 1,000 years ago. Eight gentle exercises that stretch, open, and tonify each of the major organ systems. Suitable for all ages and fitness levels. Takes 10–15 minutes to complete the full set.</div>
+    </div>
+
+    <p>The 8 Brocades is the ideal Qi Gong starting practice. Each of the eight movements targets a specific organ or meridian system:</p>
+
+    <ol>
+      <li><strong>Holding the Sky with Both Hands</strong> — Stretches the San Jiao (Triple Burner); regulates all internal organs</li>
+      <li><strong>Drawing the Bow</strong> — Opens the chest; strengthens Lung and Heart</li>
+      <li><strong>Separating Heaven and Earth</strong> — Stretches Spleen and Stomach; aids digestion</li>
+      <li><strong>The Wise Owl Gazes Backwards</strong> — Rotates the spine and neck; benefits the five sense organs and brain; tonifies Qi</li>
+      <li><strong>Sway the Head, Wag the Tail</strong> — Clears Heart Fire; moves Qi in the chest and lumbar area</li>
+      <li><strong>Two Hands Hold the Feet</strong> — Strengthens the Kidney; stretches the Bladder meridian along the whole back</li>
+      <li><strong>Punching with Angry Eyes</strong> — Strengthens the Liver; moves Qi; builds overall physical strength</li>
+      <li><strong>Bouncing on the Heels</strong> — Stimulates all meridians; vibrates the internal organs; calms the Shen</li>
+    </ol>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Getting Started with Qi Gong</span>
+      Search for "8 Brocades Qi Gong" on YouTube — there are many free, high-quality instructional videos. Aim to practice 3–5 times per week, preferably in the morning outdoors. Even 10 minutes of daily Qi Gong has measurable benefits. It is the single most accessible TCM self-care practice.
+    </div>
+
+    <!-- ==================== LIFESTYLE SUMMARY ==================== -->
+    <h2>8.5 The TCM Lifestyle Checklist</h2>
+
+    <p>These are the highest-yield TCM lifestyle recommendations, organized by importance:</p>
+
+    <table>
+      <tr><th>Priority</th><th>Practice</th><th>Why in TCM Terms</th></tr>
+      <tr><td><strong>1</strong></td><td>Sleep before 11 PM consistently</td><td>Gallbladder and Liver do critical Yin work at 11 PM–3 AM; staying awake depletes Jing and Blood</td></tr>
+      <tr><td><strong>2</strong></td><td>Eat a warm breakfast between 7–9 AM</td><td>Stomach Qi peaks at 7–9 AM — this is when digestion is strongest and food converts to Qi most efficiently</td></tr>
+      <tr><td><strong>3</strong></td><td>Move your body daily (even gently)</td><td>Qi stagnates without movement; exercise is the primary cure for Liver Qi stagnation</td></tr>
+      <tr><td><strong>4</strong></td><td>Eat mostly warm, cooked foods</td><td>Protects Spleen Yang; cold/raw food requires extra energy to "warm up" before digestion, burdening the Spleen</td></tr>
+      <tr><td><strong>5</strong></td><td>Manage stress actively (not by suppression)</td><td>Suppressed emotions stagnate Liver Qi; expressing and processing emotions keeps channels open</td></tr>
+      <tr><td><strong>6</strong></td><td>Reduce cold drinks (especially ice water)</td><td>Ice water repeatedly shocks the Stomach and extinguishes digestive fire; weakens Spleen Yang over time</td></tr>
+      <tr><td><strong>7</strong></td><td>Protect from wind and cold</td><td>Wind is the primary carrier of external pathogens; neck and lower back are key entry points</td></tr>
+      <tr><td><strong>8</strong></td><td>Practice Qi Gong or Tai Chi</td><td>Cultivates and circulates Qi; strengthens Wei Qi; harmonizes all organ systems</td></tr>
+    </table>
+
+    <!-- ==================== COMPLETION ==================== -->
+    <div class="completion-banner">
+      <span class="cert-icon"><span class="material-symbols-outlined" aria-hidden="true">self_improvement</span></span>
+      <h2>Course Complete!</h2>
+      <p>You have completed all eight modules of this Introduction to Traditional Chinese Medicine course. You now have a working framework for understanding TCM at a basic fluency level.</p>
+      <p>Your next step: revisit the <a href="glossary.html" style="color: var(--gold-light);">Glossary</a> regularly, re-read the modules that interest you most, and consider seeing a licensed TCM practitioner to experience diagnosis and treatment firsthand.</p>
+      <p style="margin-top: 20px;"><strong style="color: var(--gold-light);">Recommended next reads:</strong><br>
+      "The Web That Has No Weaver" — Ted Kaptchuk<br>
+      "Between Heaven and Earth" — Beinfield &amp; Korngold</p>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 08 Summary</h3>
+      <ul>
+        <li>The <strong>Organ Clock</strong> assigns each organ a 2-hour peak — sleep timing, meal timing, and symptom timing are all informed by it</li>
+        <li>Sleep before 11 PM; eat biggest meal at breakfast (7–9 AM); rest briefly at noon</li>
+        <li><strong>Seasonal living</strong>: Spring = expand and move (Liver); Summer = nourish and connect (Heart); Late Summer = center and harvest (Spleen); Autumn = let go and moisten (Lung); Winter = rest deeply and conserve (Kidney)</li>
+        <li><strong>Food therapy</strong>: foods have Thermal Nature (hot/warm/neutral/cool/cold), Five Flavors, and organ affinity</li>
+        <li>The most important dietary principle: protect the Spleen — warm cooked foods, regular meals, avoid cold/raw excess</li>
+        <li>Daily practices: acupressure on key points, ginger tea, Qi Gong (especially the 8 Brocades), evening wind-down</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 08 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. A person consistently wakes up between 1–3 AM and has difficulty getting back to sleep. According to the Organ Clock, what organ is most likely involved and what patterns might be present?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          <strong>The Liver</strong> peaks at 1–3 AM. Waking at this time often indicates <strong>Liver Qi stagnation</strong> (the Liver's Qi is congested and disturbs sleep) or <strong>Liver Blood deficiency</strong> (not enough Blood to anchor the Shen during sleep). It can also indicate Liver Heat. This is an extremely common complaint — note how many people wake between 2–3 AM, exactly Liver time, especially under chronic stress.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. Why does TCM recommend avoiding cold drinks and raw food for most people, especially in the morning?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          The Spleen (TCM's digestive center) needs warmth to function — it is likened to a "digestive fire." Cold food and drinks require the Spleen to expend extra energy to warm them before they can be transformed. Over time, this <strong>weakens Spleen Yang</strong>, leading to poor digestion, Dampness accumulation, and fatigue. Morning is particularly critical — the Stomach is active at 7–9 AM and needs warm, nourishing input, not cold shocks. This is one reason ice-cold morning smoothies are considered counterproductive in TCM.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Which flavor has an affinity for the Kidney, and what foods express this flavor?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          <strong>Salty</strong> is the flavor of the Kidney (Water element). In small amounts, salty foods nourish the Kidney and descend Qi. Foods: sea vegetables (nori, kelp, wakame), miso, soy sauce, black sesame seeds, bone broth, seafood, and naturally salty foods. Note: excessive salt burdens the Kidney — this is a small, balanced amount, not heavy seasoning.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. A person with a Yang deficiency pattern (always cold, fatigue, loose stools) asks for dietary guidance. What are three specific recommendations?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          Any three of: <strong>eat warming foods</strong> (lamb, chicken, ginger, garlic, leek, cinnamon, walnuts); <strong>avoid cold/raw foods and cold drinks</strong> (especially ice water, raw salads, bananas, cold smoothies); <strong>cook everything</strong> rather than eating raw; <strong>use warming spices</strong> in cooking (ginger, cinnamon, nutmeg); <strong>bone broth</strong> as a regular food; <strong>eat warm soups and stews</strong>; <strong>apply moxa on CV4 or DU4</strong> at home (warm these points); <strong>protect from cold exposure</strong> especially the lower back and feet.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. What is the single most impactful TCM lifestyle change for someone with Liver Qi stagnation (stress, irritability, bloating)?</p>
+        <div id="q5-reveal" class="quiz-reveal">
+          <strong>Regular physical movement</strong> — especially outdoors. The Liver governs smooth Qi flow, and Qi literally cannot flow in a body that doesn't move. Exercise is the most direct way to move Liver Qi and break stagnation. Walking, running, yoga, Tai Chi, dancing — anything that gets the body moving, ideally with some enjoyment. Secondary equally important factor: <strong>express (not suppress) emotions</strong> — journaling, therapy, talking, creative expression. The Liver's Qi stagnates most when emotions are bottled up.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q5-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-07-patterns.html" class="prev"><span class="label">Previous Module</span>07 — Patterns of Disharmony</a>
+      <a href="module-09-herbs.html" class="next"><span class="label">Next Module</span>09 — Classical Formulas</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 8 of 8 — Course Complete!
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

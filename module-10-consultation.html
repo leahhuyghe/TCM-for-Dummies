@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 10 — A Real Consultation | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dialogue-block {
+      background: #f8f9fa;
+      border-left: 4px solid var(--jade);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin: 16px 0;
+      font-family: 'Figtree', sans-serif;
+    }
+    .dialogue-line {
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .dialogue-line:last-child { margin-bottom: 0; }
+    .speaker-prac { color: var(--jade-dark); font-weight: 600; }
+    .speaker-pt { color: var(--text-dark); font-weight: 600; }
+    .symptom-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 20px 0;
+      font-family: 'Figtree', sans-serif;
+    }
+    .symptom-chain .sc-item {
+      background: var(--jade-light, #e8f5e9);
+      border: 1px solid var(--jade);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--jade-dark);
+    }
+    .symptom-chain .sc-arrow {
+      color: var(--jade);
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .credential-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'Figtree', sans-serif;
+    }
+    .credential-card .cc-region {
+      font-size: 12px;
+      color: var(--text-med);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .credential-card .cc-title {
+      font-weight: 700;
+      color: var(--jade-dark);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .credential-card .cc-note {
+      font-size: 13px;
+      color: var(--text-med);
+      line-height: 1.4;
+    }
+    .pulse-position-table td, .pulse-position-table th {
+      text-align: center;
+      font-size: 14px;
+    }
+    .pulse-position-table td:first-child {
+      font-weight: bold;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span></span>
+    <div>
+      <div class="course-title">Module 10</div>
+      <div class="page-title">A Real Consultation</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html" class="active"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;">Module 10 of 11</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 10</div>
+
+    <h1>A Real Consultation</h1>
+    <p class="module-subtitle">Walk through a complete TCM consultation from first appointment to treatment plan — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 min</p>
+
+    <p>Everything in this course has been building toward a single practical question: <em>what actually happens when I see a TCM practitioner?</em> This module walks you through the entire experience, from the moment you book your first appointment to the days after your first acupuncture session. You will see how the abstract concepts — patterns, Qi, the Four Examinations — come alive as a real clinical encounter.</p>
+
+    <!-- ==================== 10.1 BEFORE YOU ARRIVE ==================== -->
+    <h2>10.1 Before You Arrive</h2>
+
+    <p>A first TCM consultation is significantly longer than a Western primary care appointment. Set aside <strong>60 to 90 minutes</strong> — perhaps longer for a thorough senior practitioner. This is not inefficiency; the time is the point. TCM diagnosis requires building a complete picture of you as a whole person, and that takes conversation.</p>
+
+    <h3>The Intake Form</h3>
+    <p>Most TCM clinics send a detailed intake form in advance, or have you complete it in the waiting room. Unlike a Western intake form (which focuses on diagnoses you've received), a TCM intake form asks about <em>experience</em>:</p>
+
+    <ul>
+      <li><strong>Chief complaint</strong> — your primary reason for coming, in your own words</li>
+      <li><strong>History of present illness</strong> — when it started, what makes it better or worse, how it behaves through the day and night</li>
+      <li><strong>Full medical history</strong> — past illnesses, surgeries, hospitalizations, chronic conditions</li>
+      <li><strong>Medications and supplements</strong> — including over-the-counter drugs; some herbs interact with medications</li>
+      <li><strong>Digestive function</strong> — appetite, thirst, what you crave, bowel movements (frequency, consistency, timing, colour)</li>
+      <li><strong>Sleep</strong> — ease of falling asleep, staying asleep, dream content, how you feel on waking</li>
+      <li><strong>Temperature regulation</strong> — do you run warm or cold? Which part of the body? Do you sweat, and when?</li>
+      <li><strong>Emotional and mental health</strong> — stress levels, which emotions dominate, life circumstances</li>
+      <li><strong>For women:</strong> menstrual cycle in detail — timing, flow, colour, clots, pain, PMS symptoms</li>
+      <li><strong>Energy levels</strong> — times of day, relation to meals, seasonal variation</li>
+    </ul>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">主诉</span>
+      <div class="cn-pinyin">Zhǔ Sù</div>
+      <div class="cn-pronounce">"Joo Soo"</div>
+      <div class="cn-meaning">Chief complaint — the primary symptom or concern the patient presents with. In TCM, the chief complaint opens the case but does not define it; it is just one thread in a larger web of signs.</div>
+    </div>
+
+    <h3>What NOT to Do Before Your Appointment</h3>
+
+    <div class="box important">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Preparing for Accurate Diagnosis</span>
+      <p>The practitioner needs to observe your body in its natural state. Interfere with this and you may receive an inaccurate diagnosis:</p>
+      <ul>
+        <li><strong>Do NOT scrape or brush your tongue</strong> — the tongue coat is diagnostic data. Even vigorous brushing the morning of your appointment can alter it.</li>
+        <li><strong>Avoid coffee, wine, or strongly coloured food and drinks</strong> for 1–2 hours before — these discolour the tongue and affect the pulse. A glass of red wine can make a tongue appear much redder than it truly is.</li>
+        <li><strong>Avoid eating a heavy meal</strong> immediately before — this can alter the pulse quality significantly (it tends to become slippery and rapid after a large meal).</li>
+        <li><strong>Avoid intense exercise</strong> in the hour before — this raises the pulse rate and temporarily alters pulse quality.</li>
+        <li><strong>Do not apply makeup to the face or lips</strong> if you can avoid it — the practitioner observes complexion colour, lip colour, and facial sheen as diagnostic signs.</li>
+        <li><strong>Wear loose, comfortable clothing</strong> — the practitioner will need access to your wrists for pulse-taking and your lower legs and arms for point palpation.</li>
+      </ul>
+    </div>
+
+    <!-- ==================== 10.2 THE CONSULTATION ROOM ==================== -->
+    <h2>10.2 The Consultation Room</h2>
+
+    <p>A TCM clinic often feels quite different from a Western medical facility. There is usually no antiseptic smell, no blood pressure cuff on the wall, no prominent medical equipment. Instead, you may find:</p>
+
+    <ul>
+      <li>A soft, warm atmosphere — often with natural light, plants, or neutral tones</li>
+      <li>A treatment table similar to a massage table</li>
+      <li>A small desk or chairs for the consultation portion</li>
+      <li>Possibly the faint smell of moxibustion or herbal formulas</li>
+      <li>A model of the human body showing acupuncture meridians and points</li>
+    </ul>
+
+    <p>Here is something important to understand: <strong>the practitioner's examination begins the moment you walk through the door</strong> — before a single question is asked. An experienced TCM clinician is already noting:</p>
+
+    <ul>
+      <li>How you walk — do you shuffle? Move stiffly? Carry yourself heavily or lightly?</li>
+      <li>The colour of your face as you enter — do you look pale, flushed, grey, or dull?</li>
+      <li>Your affect and energy — are you anxious, depleted, agitated, flat?</li>
+      <li>The quality of your voice when you greet them — thin and weak, or strong and clear?</li>
+      <li>Any obvious physical signs — redness around the eyes, puffiness, pallor of the lips</li>
+    </ul>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> No Lab Results Required</span>
+      A TCM practitioner does not need your blood test results, MRI reports, or pathology findings — though they may be interested in them. The TCM system reads the body directly through the Four Examinations. The body carries its own diagnostic information in plain sight: the tongue tells the story of internal organ function; the pulse tells the story of Qi and Blood. These are not metaphors — with training, they are genuinely informative clinical data.
+    </div>
+
+    <!-- ==================== 10.3 THE FOUR EXAMINATIONS ==================== -->
+    <h2>10.3 The Four Examinations in Practice</h2>
+
+    <p>In Module 05, we explored the Four Examinations as a theoretical framework. Here we walk through them as the patient experiences them during an actual appointment.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">四诊</span>
+      <div class="cn-pinyin">Sì Zhěn</div>
+      <div class="cn-pronounce">"Suh Jen"</div>
+      <div class="cn-meaning">The Four Examinations — the complete diagnostic method of TCM comprising Observation, Listening/Smelling, Asking, and Palpation. A skilled practitioner uses all four and cross-checks their findings.</div>
+    </div>
+
+    <h3>1. Observation (望 Wàng) — "Wah-ng"</h3>
+    <p>Observation is the first and often the most telling examination. The practitioner observes your overall vitality, then moves systematically through specific body signs. As a patient you are simply sitting or standing — you may not even realise the examination has begun.</p>
+
+    <p><strong>What the practitioner observes:</strong></p>
+    <ul>
+      <li><strong>Complexion:</strong> Pale (Blood deficiency, Cold), red (Heat, Yin deficiency), yellow-orange (Dampness, Spleen weakness), bluish-purple (Blood stasis, Cold), grey or dull (Jing depletion)</li>
+      <li><strong>Eyes:</strong> The eyes reflect the Shen. Clear, bright eyes indicate healthy Shen and good Qi. Dull, vacant, or dim eyes suggest Shen disturbance or Qi/Blood deficiency. Red eyes → Liver Fire or Wind-Heat. Yellow sclera → Dampness in the Liver-Gallbladder.</li>
+      <li><strong>Gait and posture:</strong> How you carry your body tells a story about your overall Qi and which organ systems are under stress.</li>
+      <li><strong>The tongue:</strong> This is the most detailed and reliable visual diagnostic sign in TCM.</li>
+    </ul>
+
+    <p><strong>Tongue examination</strong> — the practitioner asks you to extend your tongue fully and hold it still for 10–20 seconds. They observe:</p>
+
+    <table>
+      <tr><th>Aspect</th><th>What the Practitioner Notes</th><th>What It Indicates</th></tr>
+      <tr><td><strong>Body colour</strong></td><td>Pale, normal pink, red, dark red, purple</td><td>State of Blood, Yin, Heat, Cold</td></tr>
+      <tr><td><strong>Body shape</strong></td><td>Thin, swollen, cracked, scalloped edges, stiff</td><td>Blood deficiency, Dampness, Yin deficiency, Spleen weakness</td></tr>
+      <tr><td><strong>Coat colour</strong></td><td>White, yellow, grey, black</td><td>Cold vs. Heat, severity of condition</td></tr>
+      <tr><td><strong>Coat thickness</strong></td><td>Thin, thick, greasy, absent/peeled</td><td>Dampness/Phlegm, Yin deficiency</td></tr>
+      <tr><td><strong>Coat moisture</strong></td><td>Wet, dry, moist</td><td>Fluid metabolism, Yin state</td></tr>
+      <tr><td><strong>Sublingual veins</strong></td><td>Colour and prominence of veins under tongue</td><td>Blood stasis</td></tr>
+    </table>
+
+    <div class="dialogue-block">
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Could you show me your tongue? Just stick it out as far as is comfortable and hold it steady — thank you."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner (to themselves, or noting):</span> "Tongue body slightly pale, edges have mild scalloping, coat is thin and white, slightly moist. The pale body with scalloping suggests Spleen Qi deficiency. The thin white coat is consistent with Cold or mild deficiency — no evidence of Heat. No peeling to suggest Yin deficiency."</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "Is everything okay with it?"</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Yes — your tongue is telling me about your digestive energy and overall Qi. I'll explain what I see once I've finished the examination."</div>
+    </div>
+
+    <h3>2. Listening and Smelling (闻 Wén) — "Wun"</h3>
+    <p>This examination happens continuously throughout the consultation — you may be unaware it is happening at all.</p>
+
+    <p><strong>Listening:</strong></p>
+    <ul>
+      <li><strong>Voice quality:</strong> A strong, clear voice indicates good Lung Qi and healthy Qi overall. A weak, thin, or barely audible voice suggests Qi deficiency, especially Lung or overall deficiency. A deep, resonant voice is associated with healthy Kidney Qi. A harsh or sharp voice may indicate Liver involvement.</li>
+      <li><strong>Breathing sounds:</strong> Any audible breathing at rest is significant. Wheezing or rattling sounds suggest Phlegm obstructing the Lungs. Shallow breathing suggests Lung Qi deficiency. Very deep sighing is associated with Liver Qi stagnation (a body involuntarily trying to move stuck Qi).</li>
+      <li><strong>Coughing:</strong> The character of a cough — dry, loose, barking, with or without phlegm, triggered by what — is highly informative about the Lung pattern involved.</li>
+      <li><strong>Hiccup and belching:</strong> Frequent belching suggests rebellious Stomach Qi (Qi going upward instead of downward). Hiccup may indicate Cold in the Stomach or Stomach Qi deficiency.</li>
+    </ul>
+
+    <p><strong>Smelling:</strong></p>
+    <ul>
+      <li>Strong, offensive body odour tends to indicate Heat patterns (the body is trying to expel Heat)</li>
+      <li>Sour body odour suggests Dampness and Liver involvement</li>
+      <li>Musty or sweet odour can indicate Phlegm-Dampness</li>
+      <li>Little or no body odour sometimes accompanies deficiency patterns</li>
+    </ul>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> A Gentle Art</span>
+      Modern TCM practitioners use the smelling examination subtly and with sensitivity to the patient's comfort. It is rarely commented on directly unless clinically significant. The listening examination, by contrast, is ongoing and natural — simply the practitioner paying attention to how you sound throughout the entire visit.
+    </div>
+
+    <h3>3. Asking (问 Wèn) — "Wun" (falling tone)</h3>
+    <p>This is often the longest part of the consultation — and the part patients find most surprising. A TCM practitioner will ask questions that seem to have nothing to do with your chief complaint. This is intentional. TCM looks for patterns across the whole body, and patterns reveal themselves through the <strong>Ten Questions</strong>.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">十问</span>
+      <div class="cn-pinyin">Shí Wèn</div>
+      <div class="cn-pronounce">"Shir Wun"</div>
+      <div class="cn-meaning">The Ten Questions — a classical framework for the asking examination, codified by physicians of the Ming dynasty. Covers the ten most diagnostically important categories of patient experience.</div>
+    </div>
+
+    <p>Here is how the Ten Questions sound in a real consultation:</p>
+
+    <div class="dialogue-block">
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Tell me what's been bothering you most — in your own words."</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "I've been exhausted for about three months. No matter how much I sleep I wake up tired. My digestion has been off too — bloated after meals, and my stools are looser than usual."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "When you feel cold — do you prefer warmth? Do you crave warming drinks or foods?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "Yes, I always want hot tea. I feel cold quite often, especially my hands."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Any sweating — spontaneous sweating during the day, or waking with night sweats?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "Sometimes I notice I'm sweating a little even when I haven't been active. Not at night though."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Tell me about your appetite and thirst. Do you feel genuinely hungry before meals? How much water do you drink, and do you prefer it warm or cold?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "My appetite is actually quite poor — I don't feel hungry. I don't drink much water but when I do I prefer it warm."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "Any pain in the body — chest, abdomen, head, back, joints?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "A dull ache in my lower back, but I assumed that was just sitting at a desk."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "How is your sleep — do you fall asleep easily? Stay asleep? Do you dream a lot?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "I fall asleep fine but I often wake around 2–3 AM and it takes a while to get back to sleep. My dreams are very vivid."</div>
+      <div class="dialogue-line"><span class="speaker-prac">Practitioner:</span> "And your emotional state — what's the dominant feeling these days? Any anxiety, low mood, irritability?"</div>
+      <div class="dialogue-line"><span class="speaker-pt">Patient:</span> "I've been quite anxious and also a bit flat — like I don't have the energy to feel much."</div>
+    </div>
+
+    <p>The practitioner continues through questions about urination, any head or sensory symptoms, and — for female patients — the menstrual cycle in full detail. By the end, a clinical picture is forming.</p>
+
+    <h3>4. Palpation (切 Qiē) — "Chyeh"</h3>
+    <p>The pulse examination is the crown of TCM diagnosis — and the most demanding clinical skill to master. A practitioner may spend years developing the sensitivity to feel subtle pulse qualities that take only a moment to detect.</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">脉诊</span>
+      <div class="cn-pinyin">Màizh​ěn</div>
+      <div class="cn-pronounce">"My-jen"</div>
+      <div class="cn-meaning">Pulse diagnosis — the examination of the radial pulse at the wrist to assess the quality, strength, rate, and character of Qi and Blood in the organ systems.</div>
+    </div>
+
+    <p><strong>How the pulse examination works:</strong></p>
+    <p>You rest your forearm on a small pillow, palm facing upward. The practitioner places three fingers across your radial artery — the index finger near the wrist crease, the middle and ring fingers just proximal to it. They will press lightly (to feel the superficial level), with medium pressure (the middle level), and then firmly (the deep level). This takes 1–3 minutes on each hand, sometimes longer.</p>
+
+    <p><strong>The three pulse positions on each wrist:</strong></p>
+
+    <table class="pulse-position-table">
+      <tr><th>Position</th><th>Finger</th><th>Left wrist organs</th><th>Right wrist organs</th></tr>
+      <tr><td><strong>Cun</strong> (inch) — closest to wrist</td><td>Index</td><td>Heart</td><td>Lung</td></tr>
+      <tr><td><strong>Guan</strong> (barrier) — middle</td><td>Middle</td><td>Liver &amp; Gallbladder</td><td>Spleen &amp; Stomach</td></tr>
+      <tr><td><strong>Chi</strong> (cubit) — furthest from wrist</td><td>Ring</td><td>Kidney Yin</td><td>Kidney Yang</td></tr>
+    </table>
+
+    <p>This gives the practitioner six positions on each hand, each palpated at three depths — yielding up to 18 distinct readings that together form the overall pulse picture.</p>
+
+    <p><strong>Common pulse qualities and what they mean:</strong></p>
+
+    <table>
+      <tr><th>Pulse Quality</th><th>Chinese</th><th>What It Feels Like</th><th>Indicates</th></tr>
+      <tr><td><strong>Slippery</strong></td><td>滑 Huá</td><td>Smooth, flowing like beads rolling under the fingers — glides easily</td><td>Dampness, Phlegm, pregnancy, or healthy in strong individuals</td></tr>
+      <tr><td><strong>Wiry</strong></td><td>弦 Xián</td><td>Taut, like pressing on a guitar string — resistant and tense under the fingers</td><td>Liver Qi stagnation, pain, Phlegm</td></tr>
+      <tr><td><strong>Thin / Thready</strong></td><td>细 Xì</td><td>Narrow, like a fine thread — present but lacking force</td><td>Blood deficiency, Yin deficiency</td></tr>
+      <tr><td><strong>Deep</strong></td><td>沉 Chén</td><td>Only felt with firm pressure — disappears when pressing lightly</td><td>Interior conditions, deficiency</td></tr>
+      <tr><td><strong>Floating</strong></td><td>浮 Fú</td><td>Prominent at the surface — disappears with firm pressure</td><td>Exterior conditions (early stage illness), Yang excess</td></tr>
+      <tr><td><strong>Rapid</strong></td><td>数 Shuò</td><td>More than 5 beats per breath cycle (roughly &gt;90 bpm)</td><td>Heat (Full or Empty)</td></tr>
+      <tr><td><strong>Slow</strong></td><td>迟 Chí</td><td>Fewer than 4 beats per breath cycle (roughly &lt;60 bpm)</td><td>Cold patterns, Yang deficiency</td></tr>
+      <tr><td><strong>Forceless / Empty</strong></td><td>虚 Xū</td><td>Soft and lacks power under all pressures</td><td>Deficiency — Qi, Blood, or Yang</td></tr>
+      <tr><td><strong>Forceful / Full</strong></td><td>实 Shí</td><td>Strong, powerful, present at all levels</td><td>Excess pattern — excess pathogen or stagnation</td></tr>
+    </table>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> A Practitioner Reads Many Things at Once</span>
+      When a practitioner says "your pulse is wiry on the left Guan position," they mean: at the position corresponding to the Liver on the left wrist, the pulse has a tense, string-like quality — suggesting Liver Qi stagnation. Meanwhile the right Guan (Spleen/Stomach) may be weak and thin — suggesting Spleen deficiency. In one sitting, with both hands, they build a multi-dimensional picture that cross-confirms what the tongue and the questioning have shown.
+    </div>
+
+    <!-- ==================== 10.4 PATTERN SYNTHESIS ==================== -->
+    <h2>10.4 How the Practitioner Thinks: Pattern Synthesis</h2>
+
+    <p>After the Four Examinations, the practitioner sits with a collection of signs and symptoms. The next step — pattern identification — is where the clinical art of TCM lives. This is not a mechanical process; it requires integrating information that may seem contradictory and finding the underlying logic.</p>
+
+    <h3>A Worked Example: Connecting the Dots</h3>
+
+    <p>Take the patient from the dialogue above. The practitioner has collected:</p>
+
+    <ul>
+      <li>Fatigue, low energy regardless of sleep</li>
+      <li>Poor appetite, no sense of hunger</li>
+      <li>Loose stools, bloating after meals</li>
+      <li>Cold hands, preference for warmth and warm drinks</li>
+      <li>Spontaneous sweating during the day</li>
+      <li>Pale tongue body, scalloped edges, thin white coat</li>
+      <li>Pulse: forceless on the right Guan position (Spleen); also thin overall</li>
+    </ul>
+
+    <p>The reasoning chain:</p>
+
+    <div class="symptom-chain">
+      <span class="sc-item">Poor appetite</span>
+      <span class="sc-arrow">+</span>
+      <span class="sc-item">Loose stools</span>
+      <span class="sc-arrow">+</span>
+      <span class="sc-item">Fatigue</span>
+      <span class="sc-arrow">+</span>
+      <span class="sc-item">Pale tongue</span>
+      <span class="sc-arrow">+</span>
+      <span class="sc-item">Scalloped tongue edges</span>
+      <span class="sc-arrow">+</span>
+      <span class="sc-item">Weak right Guan pulse</span>
+      <span class="sc-arrow">→</span>
+      <span class="sc-item" style="background:#c8e6c9; border-color: var(--jade-dark);">Spleen Qi Deficiency</span>
+    </div>
+
+    <p>The cold hands and preference for warmth add a further nuance — there may be a <em>Yang deficiency</em> component, or the Spleen Qi deficiency is severe enough to impair Yang circulation. The spontaneous sweating fits: when Spleen Qi is too weak to hold Qi to the surface, it can leak out as spontaneous sweat.</p>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> The Art of Differential Diagnosis</span>
+      <p>Many patterns share similar symptoms. Fatigue, for example, can arise from Qi deficiency, Blood deficiency, Yin deficiency, Yang deficiency, Qi stagnation, or Dampness obstructing Qi. The practitioner distinguishes them by looking at the <em>accompanying signs</em>:</p>
+      <ul>
+        <li>Fatigue + pale face + pale tongue + thin pulse → <strong>Blood deficiency</strong></li>
+        <li>Fatigue + cold + white coat + forceless pulse → <strong>Yang or Qi deficiency</strong></li>
+        <li>Fatigue + afternoon heat + night sweats + red peeled tongue → <strong>Yin deficiency</strong></li>
+        <li>Fatigue + bloating + loose stools + scalloped tongue → <strong>Spleen Qi deficiency</strong></li>
+        <li>Fatigue + heaviness + greasy tongue coat + slippery pulse → <strong>Dampness obstructing</strong></li>
+      </ul>
+      <p>One or two symptoms tell you little. The full constellation, cross-confirmed across all Four Examinations, tells you the pattern.</p>
+    </div>
+
+    <!-- ==================== 10.5 THE TREATMENT PLAN ==================== -->
+    <h2>10.5 The Treatment Plan</h2>
+
+    <p>Once the pattern is identified, the treatment plan follows logically. For our patient with Spleen Qi Deficiency, the practitioner would formulate a plan along these lines:</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">治则</span>
+      <div class="cn-pinyin">Zhì Zé</div>
+      <div class="cn-pronounce">"Jir Dzuh"</div>
+      <div class="cn-meaning">Treatment principle — the guiding therapeutic strategy, stated in concise TCM language. The treatment principle flows directly from the pattern diagnosis and shapes every clinical decision: which points, which herbs, which dietary changes.</div>
+    </div>
+
+    <p>For Spleen Qi Deficiency, the treatment principle would be: <strong>"Tonify Spleen Qi, raise Spleen Yang, resolve Dampness, nourish the Middle Jiao."</strong></p>
+
+    <h3>Acupuncture Point Selection</h3>
+    <p>The practitioner selects 8–14 points, each chosen for a specific reason aligned with the treatment principle:</p>
+
+    <table>
+      <tr><th>Point</th><th>Location</th><th>Function in This Case</th></tr>
+      <tr><td><strong>SP3</strong> (Tài Bái)</td><td>Inner foot, below 1st metatarsal</td><td>Source point of the Spleen — directly tonifies Spleen Qi</td></tr>
+      <tr><td><strong>ST36</strong> (Zú Sān Lǐ)</td><td>4 cun below kneecap, lateral tibia</td><td>Major tonification point — builds Qi and Blood throughout the body</td></tr>
+      <tr><td><strong>SP6</strong> (Sān Yīn Jiāo)</td><td>3 cun above inner ankle</td><td>Tonifies Spleen, Liver, and Kidney Yin; regulates digestion</td></tr>
+      <tr><td><strong>CV12</strong> (Zhōng Wǎn)</td><td>Midway between navel and sternum</td><td>Front-Mu point of the Stomach; regulates the Middle Jiao</td></tr>
+      <tr><td><strong>BL20</strong> (Pí Shū)</td><td>Back, at T11 level</td><td>Back-Shu point of the Spleen — directly influences Spleen function</td></tr>
+      <tr><td><strong>CV6</strong> (Qì Hǎi)</td><td>1.5 cun below navel</td><td>"Sea of Qi" — tonifies the overall Qi of the body</td></tr>
+    </table>
+
+    <h3>Herbal Formula Selection</h3>
+    <p>For Spleen Qi deficiency, the classical base formula is <strong>Sì Jūnzǐ Tāng</strong> (Four Gentlemen Decoction) — the foundational Qi tonifying formula, or its derivative <strong>Liù Jūnzǐ Tāng</strong> (Six Gentlemen Decoction) if there is also Dampness and Phlegm. The practitioner will modify the base formula with individual herbs to match the specific presentation.</p>
+
+    <h3>Dietary and Lifestyle Advice</h3>
+    <p>This is inseparable from the treatment. For Spleen Qi deficiency the advice will typically include:</p>
+    <ul>
+      <li>Eat warm, cooked foods; avoid raw salads, cold drinks, ice cream, excessive dairy</li>
+      <li>Eat regular meals — especially breakfast (7–9 AM is Stomach time)</li>
+      <li>Chew food thoroughly; eat without distraction</li>
+      <li>Gentle daily movement — the Spleen needs movement to function but not over-exertion</li>
+      <li>Reduce overthinking and worry (the emotion that most depletes the Spleen)</li>
+    </ul>
+
+    <h3>How Many Sessions to Expect</h3>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Realistic Expectations</span>
+      <p>TCM works over a course of treatments, not in a single session. General guidelines:</p>
+      <ul>
+        <li><strong>Acute conditions</strong> (recent cold, acute injury, acute pain): 1–5 sessions may be sufficient</li>
+        <li><strong>Subacute conditions</strong> (conditions present weeks to months): typically 6–12 sessions</li>
+        <li><strong>Chronic conditions</strong> (conditions present months to years): typically 12–24+ sessions over several months, often tapering to maintenance</li>
+        <li>Initial treatment frequency is usually 1–2 sessions per week, reducing to once per month for maintenance once improvement is stable</li>
+        <li>Rule of thumb: one month of treatment for every year you've had the condition (though improvement is often felt much sooner)</li>
+      </ul>
+    </div>
+
+    <!-- ==================== 10.6 THE ACUPUNCTURE SESSION ==================== -->
+    <h2>10.6 The Acupuncture Session</h2>
+
+    <p>Once the consultation is complete, the treatment begins. For most patients, this means an acupuncture session on the same visit.</p>
+
+    <h3>Needle Insertion</h3>
+    <p>Acupuncture needles are approximately the width of a human hair — dramatically thinner than hypodermic needles used for injections. Most patients are surprised by how little they feel. The insertion itself is typically a quick, barely perceptible sensation.</p>
+
+    <p>Once a needle reaches the correct depth, the practitioner may gently rotate or lift it to elicit a specific sensation:</p>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">得气</span>
+      <div class="cn-pinyin">Dé Qì</div>
+      <div class="cn-pronounce">"Duh Chee"</div>
+      <div class="cn-meaning">"Arrival of Qi" — the sensation that arises when the needle connects with the Qi at an acupuncture point. Classically described as a dull ache, heaviness, warmth, tingling, or a spreading sensation. Both the patient and the practitioner feel it — the practitioner feels it as a subtle tug or grip on the needle. De Qi is considered essential for therapeutic effect.</div>
+    </div>
+
+    <p>Patients typically describe De Qi as:</p>
+    <ul>
+      <li>A dull, heavy, spreading ache (most common)</li>
+      <li>A feeling of warmth or buzzing at the site</li>
+      <li>A sensation that travels along the limb — sometimes reaching quite far from the needle</li>
+      <li>Occasionally a mild electric tingle</li>
+    </ul>
+    <p>It is <em>not</em> sharp pain. Sharp pain during needling is a sign that the needle has not landed correctly and the practitioner should adjust it.</p>
+
+    <h3>The Resting Period</h3>
+    <p>After all needles are placed, you rest on the table with the needles in position for 20–35 minutes. The room is typically quiet or has gentle ambient sound. Most patients find this unexpectedly pleasant — many fall asleep. The needles continue to work throughout the resting period.</p>
+
+    <p><strong>What you might experience during rest:</strong></p>
+    <ul>
+      <li>A feeling of general heaviness or sinking — this is Qi relaxing and circulating</li>
+      <li>Warmth spreading from a needle site</li>
+      <li>A sense of deep relaxation unlike normal rest</li>
+      <li>Occasionally, an unexpected emotional release — a few tears, a sense of relief, or sudden lightness</li>
+      <li>Mild twitching of muscles near a needle point</li>
+    </ul>
+
+    <h3>After Needle Removal</h3>
+    <p>Needles are removed quickly and gently. The practitioner may apply light pressure or a cotton ball to any point that bleeds slightly (normal). You then sit up slowly.</p>
+
+    <p><strong>Common post-treatment experiences:</strong></p>
+    <ul>
+      <li>Feeling deeply relaxed, slightly sleepy or dazed — this is a good sign (strong De Qi response)</li>
+      <li>A sense of lightness or expansion in the body</li>
+      <li>Increased energy in the hours or day following</li>
+      <li>Mild bruising at needle sites (uncommon but normal)</li>
+      <li>Slight soreness at a point that received strong stimulation</li>
+    </ul>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Normal Side Effects vs. Concerning Responses</span>
+      <p><strong>Normal:</strong> Sleepiness, brief dizziness on standing, mild bruising, soreness at a needle site lasting 1–2 days, feeling slightly emotional.</p>
+      <p><strong>See your practitioner if:</strong> Persistent sharp pain at a needle site, signs of infection (redness, heat, swelling), significant bruising, or if you feel significantly worse 48+ hours after treatment without any improvement.</p>
+    </div>
+
+    <!-- ==================== 10.7 AFTER TREATMENT ==================== -->
+    <h2>10.7 After Treatment</h2>
+
+    <p>The 24–48 hours after an acupuncture session are an active part of the treatment. Qi continues to shift and reorganize during this window. TCM practitioners refer to this as the <strong>integration period</strong>.</p>
+
+    <h3>How to Support the Integration Period</h3>
+    <ul>
+      <li><strong>Rest more than usual</strong> on the treatment day — don't schedule intense activity immediately after</li>
+      <li><strong>Stay hydrated</strong> with warm water — this supports Qi and Blood circulation</li>
+      <li><strong>Avoid alcohol, intense exercise, and very cold food</strong> for 24 hours post-treatment — these interfere with the treatment's effects</li>
+      <li><strong>Observe how you feel</strong> — take mental notes on sleep, digestion, energy, and symptoms over the next 48 hours</li>
+    </ul>
+
+    <h3>Signs of a Good Response</h3>
+    <ul>
+      <li>Improved sleep the first night — often the most immediate benefit</li>
+      <li>More energy the next day, or 2–3 days later</li>
+      <li>Reduced intensity of the chief complaint, even briefly</li>
+      <li>Feeling more calm or grounded emotionally</li>
+      <li>Some patients feel a temporary worsening for 1–2 days before improvement — this is a known phenomenon called a "healing aggravation" and can be a positive sign</li>
+    </ul>
+
+    <h3>Communicating with Your Practitioner</h3>
+    <p>Your feedback between sessions is clinically valuable. Report specifically:</p>
+    <ul>
+      <li>Any change in the chief complaint — better, worse, different?</li>
+      <li>How long any improvement lasted</li>
+      <li>Changes in sleep, digestion, energy, or emotions</li>
+      <li>Any new symptoms that arose after treatment</li>
+      <li>How the De Qi felt during the session — too intense, too mild, or appropriate?</li>
+    </ul>
+
+    <!-- ==================== 10.8 FINDING A PRACTITIONER ==================== -->
+    <h2>10.8 Finding a Qualified Practitioner</h2>
+
+    <p>Credentials matter. TCM is a regulated healthcare profession in most Western countries, but standards vary and titles can be confusing. Here is what to look for by region:</p>
+
+    <div class="credential-grid">
+      <div class="credential-card">
+        <div class="cc-region">United States</div>
+        <div class="cc-title">L.Ac. / NCCAOM Diplomate</div>
+        <div class="cc-note">Licensed Acupuncturist. Board-certified by the National Certification Commission for Acupuncture and Oriental Medicine (NCCAOM). Requires 3–4 year Master's degree and national board exams. Some states require additional state licensure.</div>
+      </div>
+      <div class="credential-card">
+        <div class="cc-region">Canada</div>
+        <div class="cc-title">R.Ac. / R.TCMP</div>
+        <div class="cc-note">Registered Acupuncturist or Registered Traditional Chinese Medicine Practitioner. Regulated in British Columbia, Ontario, and Alberta. Check provincial regulatory bodies (e.g., CTCMPAO in Ontario).</div>
+      </div>
+      <div class="credential-card">
+        <div class="cc-region">United Kingdom</div>
+        <div class="cc-title">Lic.Ac. / BAcC Member</div>
+        <div class="cc-note">Licentiate in Acupuncture. Look for membership in the British Acupuncture Council (BAcC) — the main professional body with enforceable standards. Requires 3-year full degree-level training.</div>
+      </div>
+      <div class="credential-card">
+        <div class="cc-region">Australia</div>
+        <div class="cc-title">AHPRA Registered</div>
+        <div class="cc-note">Acupuncture and TCM are regulated by AHPRA (Australian Health Practitioner Regulation Agency). Only practitioners on the AHPRA register are legally permitted to practice acupuncture.</div>
+      </div>
+      <div class="credential-card">
+        <div class="cc-region">European Union</div>
+        <div class="cc-title">Country-specific</div>
+        <div class="cc-note">Regulation varies widely across EU member states. Look for practitioners with degree-level TCM training (3–5 years) and membership in a national professional association.</div>
+      </div>
+    </div>
+
+    <h3>Questions to Ask Before Booking</h3>
+    <ul>
+      <li>"What is your training and how many years have you been practicing?"</li>
+      <li>"Are you licensed/registered with the relevant body in this country?"</li>
+      <li>"Do you specialize in any particular conditions?"</li>
+      <li>"Will you use both acupuncture and herbal medicine, or only one?"</li>
+      <li>"Are you willing to coordinate with my GP or other healthcare providers?"</li>
+      <li>"How long will an initial consultation take?"</li>
+    </ul>
+
+    <h3>Red Flags to Watch For</h3>
+
+    <div class="box important">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">warning</span> Warning Signs</span>
+      <ul>
+        <li><strong>Overclaiming:</strong> Any practitioner who tells you TCM can cure cancer, replace insulin for a diabetic, or stop chemotherapy is practicing irresponsibly. TCM is a powerful complementary system — it is not a replacement for evidence-based Western medicine in life-threatening conditions.</li>
+        <li><strong>Refusing to cooperate with Western medicine:</strong> An ethical TCM practitioner welcomes collaboration with your GP, oncologist, or other healthcare providers. Anyone who asks you to abandon Western treatment should be viewed with serious caution.</li>
+        <li><strong>Lack of credentials:</strong> Avoid practitioners who cannot name their formal training institution, their licensing body, or their qualifications.</li>
+        <li><strong>Selling very large packages upfront:</strong> While a course of treatment is necessary, reputable practitioners do not require you to pre-purchase large blocks of sessions before you have seen any results.</li>
+        <li><strong>Prescribing herbal formulas online without examination:</strong> A legitimate TCM herbal prescription requires direct diagnosis. No reputable practitioner will prescribe classical formulas without examining you in person.</li>
+      </ul>
+    </div>
+
+    <div class="box west-compare">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span> West Meets East — TCM Licensing vs. Medical Licensing</span>
+      <table>
+        <tr><th>Aspect</th><th>Western Medicine (GP/MD)</th><th>TCM Practitioner</th></tr>
+        <tr><td>Training duration</td><td>5–7 years (medical school + residency)</td><td>3–5 years (dedicated TCM degree)</td></tr>
+        <tr><td>Scope of practice</td><td>Diagnosis, prescribing, surgery, all specialties</td><td>Acupuncture, herbal medicine, lifestyle advice (within TCM framework)</td></tr>
+        <tr><td>Prescribing rights</td><td>Full pharmaceutical prescribing</td><td>Herbal formulas only (no pharmaceuticals)</td></tr>
+        <tr><td>Evidence base</td><td>Randomized controlled trials, systematic reviews</td><td>Classical texts + growing RCT evidence for specific conditions</td></tr>
+        <tr><td>Best used for</td><td>Acute illness, emergency, surgery, infectious disease, chronic disease management with pharmaceuticals</td><td>Chronic conditions, pain, functional disorders, preventive care, adjunct support during Western treatment</td></tr>
+        <tr><td>Ideal collaboration</td><td colspan="2">Together — the two systems are complementary, not competing. Many hospitals now offer integrative TCM/Western clinics.</td></tr>
+      </table>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 10 Summary</h3>
+      <ul>
+        <li>A first TCM consultation takes <strong>60–90 minutes</strong>; do not scrape your tongue, drink coffee or wine, or wear heavy makeup beforehand</li>
+        <li>The practitioner's <strong>observation begins on entry</strong> — complexion, gait, voice, and energy are all diagnostic signs</li>
+        <li>The <strong>Four Examinations</strong> (Observation, Listening/Smelling, Asking, Palpation) provide a complete picture when cross-confirmed together</li>
+        <li>Tongue diagnosis reads body colour, shape, coat colour, thickness, and moisture; <strong>pulse diagnosis</strong> reads up to 18 positions at three depths</li>
+        <li>Pattern synthesis connects all signs into a diagnosis: e.g. fatigue + loose stools + poor appetite + scalloped pale tongue + weak right Guan pulse → <strong>Spleen Qi Deficiency</strong></li>
+        <li>The treatment principle states the strategy; acupuncture points and herbal formulas are then selected to fulfil it</li>
+        <li>De Qi (得气 — arrival of Qi) is the hallmark therapeutic sensation during acupuncture — dull, heavy, spreading, not sharp</li>
+        <li>Look for <strong>L.Ac./NCCAOM</strong> in the US, <strong>R.Ac.</strong> in Canada, <strong>BAcC</strong> in the UK, <strong>AHPRA</strong> in Australia</li>
+        <li>Red flags: overclaiming, refusing to coordinate with Western medicine, selling large packages upfront, prescribing herbs without examination</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 10 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. Why should you not scrape your tongue or drink coffee before a TCM consultation?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          The <strong>tongue coat is direct diagnostic data</strong>. Scraping it removes the coat, making it impossible for the practitioner to assess its colour, thickness, and distribution — all of which reflect the internal condition of the organs and the presence of Dampness, Heat, Cold, or Phlegm. Coffee and strongly coloured drinks can <strong>discolour the tongue</strong>, making it appear redder, yellower, or darker than it actually is and leading to misdiagnosis. The whole tongue examination depends on seeing the body's authentic state.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. A patient presents with fatigue, pale face, poor appetite, loose stools, and a pale tongue with scalloped edges and a thin white coat. The right Guan pulse is weak and forceless. What is the most likely pattern, and what treatment principle would you state?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          <strong>Pattern:</strong> Spleen Qi Deficiency (with possible Spleen Yang Deficiency component given the cold hands and preference for warmth).<br><br>
+          <strong>Reasoning:</strong> The Spleen governs transformation and transportation of food into Qi and Blood. When it is deficient, food is poorly transformed (loose stools, bloating, poor appetite), Qi is not produced in sufficient quantity (fatigue), and Blood is not nourished (pale face). The tongue shows the Spleen's weakened state through pallor and the classic scalloped edges (the scallops are where the swollen tongue presses against the teeth — indicating Dampness from Spleen weakness). The weak right Guan pulse confirms the Spleen/Stomach position is deficient.<br><br>
+          <strong>Treatment principle:</strong> "Tonify Spleen Qi, strengthen the Middle Jiao, resolve Dampness."
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. What is De Qi, and why does it matter clinically?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          <strong>De Qi</strong> (得气, "arrival of Qi") is the sensation experienced when an acupuncture needle connects with the Qi at a point. The patient typically feels a dull ache, heaviness, warmth, tingling, or spreading sensation — not sharp pain. The practitioner simultaneously feels the needle being "gripped" by the tissue. Classically, De Qi is considered <strong>essential for the therapeutic effect of acupuncture</strong> — without it, the needle is considered to not have engaged the Qi and the treatment may be less effective. Modern research has found that needling that produces De Qi activates different brain regions compared to needling without this response, supporting its clinical significance.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-09-herbs.html" class="prev"><span class="label">Previous Module</span>09 — Classical Formulas</a>
+      <a href="module-11-intermediate-patterns.html" class="next"><span class="label">Next Module</span>11 — Intermediate Patterns</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 10 of 11
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

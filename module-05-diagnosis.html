@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 05 — TCM Diagnosis | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tongue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .tongue-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+    }
+    .tongue-card .t-label {
+      font-weight: bold;
+      color: var(--jade-dark);
+      margin-bottom: 6px;
+    }
+    .tongue-card .t-meaning {
+      color: var(--text-med);
+      line-height: 1.5;
+    }
+    .eight-principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .principle-pair {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .principle-yin {
+      background: #F0F4FA;
+      padding: 14px 16px;
+    }
+    .principle-yang {
+      background: #FDF5EC;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .principle-pair .p-name {
+      font-weight: bold;
+      font-family: 'Figtree', sans-serif;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .principle-pair .p-signs {
+      font-size: 13px;
+      color: var(--text-med);
+      font-family: 'Figtree', sans-serif;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">search</span></span>
+    <div>
+      <div class="course-title">Module 05</div>
+      <div class="page-title">TCM Diagnosis — Reading the Body</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html" class="active"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 62%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;" class="progress-label">Module 5 of 8</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 05</div>
+
+    <h1>TCM Diagnosis</h1>
+    <p class="module-subtitle">The Four Examinations and the Eight Principles — how a TCM practitioner reads your body — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 minutes</p>
+    <div class="toc"></div>
+
+    <p>TCM diagnosis is one of the most distinctive — and fascinating — aspects of the medicine. Unlike a Western physical exam, which seeks to identify a structural or biochemical abnormality, TCM diagnosis seeks to identify the <strong>pattern of disharmony</strong> (zhèng) in the whole person.</p>
+
+    <p>A TCM practitioner gathers information through four systematic methods called the <strong>Four Examinations</strong>, then synthesizes that information using frameworks like the <strong>Eight Principles</strong> to arrive at a pattern diagnosis.</p>
+
+    <!-- ==================== FOUR EXAMINATIONS ==================== -->
+    <h2>5.1 The Four Examinations (Si Zhen)</h2>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">四診</span>
+      <div class="cn-pinyin">Sì Zhěn</div>
+      <div class="cn-pronounce">"Suh Juhn"</div>
+      <div class="cn-meaning">The Four Examinations — the four methods of gathering diagnostic information. They are: 1) Looking (望 Wàng), 2) Listening &amp; Smelling (聞 Wén), 3) Asking (問 Wèn), 4) Palpation/Touching (切 Qiē). Together, they give a complete picture of the patient.</div>
+    </div>
+
+    <!-- ======= EXAMINATION 1: LOOKING ======= -->
+    <h3>Examination 1: Looking (望 Wàng — "Wahng")</h3>
+    <p>The practitioner observes the patient's overall appearance, complexion, tongue, eyes, body, movement, and spirit (<em>Shen</em>).</p>
+
+    <h4>Observing the Shen (Spirit)</h4>
+    <p>The first thing a skilled practitioner notices is whether the patient has good "Shen" — bright eyes, coherent speech, responsive expression. This gives an overall assessment of vitality. "Presence of Shen" = good prognosis; "absence of Shen" = serious condition.</p>
+
+    <h4>The Complexion</h4>
+    <table>
+      <tr><th>Color</th><th>TCM Meaning</th></tr>
+      <tr><td>Pale/White</td><td>Qi deficiency, Blood deficiency, Yang deficiency, or Cold</td></tr>
+      <tr><td>Red/Flushed</td><td>Heat (full face = Excess Heat; only cheeks = Yin deficiency/Empty Heat)</td></tr>
+      <tr><td>Yellow</td><td>Spleen/Stomach dysfunction, Dampness; dull yellow = deficiency, bright yellow = Damp-Heat (jaundice)</td></tr>
+      <tr><td>Blue/Green (around lips)</td><td>Cold, pain, Blood Stasis, or Liver problems</td></tr>
+      <tr><td>Dark/Black</td><td>Kidney deficiency, severe Blood Stasis, or chronic cold</td></tr>
+    </table>
+
+    <h4>Tongue Diagnosis (舌诊 Shé Zhěn)</h4>
+    <p>Tongue diagnosis is one of the most important and reliable diagnostic tools in TCM. The tongue changes slowly, making it a good indicator of chronic constitutional patterns rather than fleeting symptoms. A TCM practitioner examines:</p>
+
+    <ul>
+      <li><strong>Tongue body color</strong> — the color of the tongue itself (not the coating)</li>
+      <li><strong>Tongue body shape and size</strong> — swollen, thin, cracked, teeth marks, etc.</li>
+      <li><strong>Tongue coating</strong> — the fur on top; its color and thickness</li>
+      <li><strong>Tongue moisture</strong> — wet, dry, or sticky</li>
+      <li><strong>Tongue areas</strong> — different zones of the tongue map to different organs</li>
+    </ul>
+
+    <h4>Tongue Body Color</h4>
+    <div class="tongue-grid">
+      <div class="tongue-card">
+        <div class="t-label">Pale Pink (Normal)</div>
+        <div class="t-meaning">Good Qi and Blood, normal Yang and Yin. The baseline to compare everything else to.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Pale (Lighter than normal)</div>
+        <div class="t-meaning">Blood deficiency or Yang deficiency. The tongue is pale because it's not getting enough nourishment.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Red</div>
+        <div class="t-meaning">Heat — either Excess Heat (full, bright red) or Yin deficiency (redder without coating). More red = more Heat.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Dark Red / Crimson</div>
+        <div class="t-meaning">Severe Heat penetrating deep into the Blood level. Serious condition.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Purple / Blue-Purple</div>
+        <div class="t-meaning">Blood Stasis — Blood is not moving freely. Can also indicate extreme Cold (bluish-purple).</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Orange or Reddish-Orange</div>
+        <div class="t-meaning">Yin deficiency with Heat. Common in chronic illness or burnout patterns.</div>
+      </div>
+    </div>
+
+    <h4>Tongue Coating</h4>
+    <div class="tongue-grid">
+      <div class="tongue-card">
+        <div class="t-label">Thin White Coating (Normal)</div>
+        <div class="t-meaning">Normal coating — thin, white, slightly moist. Produced by Stomach Qi.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Thick White Coating</div>
+        <div class="t-meaning">Dampness or Cold with Dampness. The thicker, the more Dampness.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Yellow Coating</div>
+        <div class="t-meaning">Heat — the thicker and darker the yellow, the more Heat or Damp-Heat.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Greasy/Sticky Coating</div>
+        <div class="t-meaning">Dampness or Phlegm, regardless of color. The greasy quality is the key sign.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">No Coating (Peeled)</div>
+        <div class="t-meaning">Yin deficiency or Stomach Yin deficiency. Stomach Qi is too weak to produce coating.</div>
+      </div>
+      <div class="tongue-card">
+        <div class="t-label">Dry Coating</div>
+        <div class="t-meaning">Heat consuming fluids, or Body Fluid deficiency.</div>
+      </div>
+    </div>
+
+    <h4>Tongue Shape and Other Features</h4>
+    <table>
+      <tr><th>Feature</th><th>TCM Meaning</th></tr>
+      <tr><td>Swollen / Enlarged tongue</td><td>Dampness or Phlegm (tongue is "waterlogged")</td></tr>
+      <tr><td>Thin tongue</td><td>Yin or Blood deficiency (tongue is "dry and shrunken")</td></tr>
+      <tr><td>Scalloped edges (teeth marks)</td><td>Spleen Qi deficiency (Spleen too weak to prevent swelling against teeth)</td></tr>
+      <tr><td>Cracks / Fissures</td><td>Yin deficiency (dryness cracks the tongue); deep midline crack = Stomach Yin deficiency</td></tr>
+      <tr><td>Deviated tongue</td><td>Wind invading channels — potential stroke or neurological issue</td></tr>
+      <tr><td>Red tip</td><td>Heart Fire or emotional disturbance (Heart maps to tongue tip)</td></tr>
+      <tr><td>Red edges</td><td>Liver or Gallbladder Heat (sides of tongue map to Liver)</td></tr>
+    </table>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> Tongue Mapping</span>
+      The tongue surface maps to the organs: <strong>Tip = Heart/Lung</strong>, <strong>Sides = Liver/Gallbladder</strong>, <strong>Center = Spleen/Stomach</strong>, <strong>Root = Kidney</strong>. A red tip with normal rest of tongue points to Heart Heat specifically.
+    </div>
+
+    <!-- ======= EXAMINATION 2: LISTENING ======= -->
+    <h3>Examination 2: Listening &amp; Smelling (聞 Wén — "Wun")</h3>
+    <p>The same character (聞) in classical Chinese means both "to listen" and "to smell." The practitioner notes:</p>
+    <ul>
+      <li><strong>Voice quality:</strong> Loud/strong = Excess/Heat; weak/low = Deficiency/Cold; hoarse = Lung Yin deficiency or invasion</li>
+      <li><strong>Breathing:</strong> Rapid = Heat/Excess; slow and weak = Deficiency; wheezing = Phlegm in Lung or Kidney failing to grasp Qi</li>
+      <li><strong>Cough:</strong> Dry = Lung Yin deficiency or Dryness; productive with white phlegm = Cold-Damp; with yellow phlegm = Heat</li>
+      <li><strong>Body odor:</strong> Strong odor = Heat/Excess; no odor = Cold/Deficiency; sweet smell = Dampness or Diabetes in TCM; rotten smell = severe internal disease</li>
+      <li><strong>Breath:</strong> Foul breath = Stomach Heat or food stagnation; sour breath = Liver invading Stomach</li>
+    </ul>
+
+    <!-- ======= EXAMINATION 3: ASKING ======= -->
+    <h3>Examination 3: Asking (問 Wèn — "Wun")</h3>
+    <p>The TCM medical history is systematically structured around "The Ten Questions" (<span class="tcm">Shí Wèn</span>) — a traditional framework for asking about all relevant symptoms. These questions uncover the pattern comprehensively.</p>
+
+    <table>
+      <tr><th>#</th><th>Question Category</th><th>What it reveals</th></tr>
+      <tr><td>1</td><td><strong>Hot/Cold sensations</strong> — Feel hot? Feel cold? Both?</td><td>Yin/Yang balance, nature of pathogen</td></tr>
+      <tr><td>2</td><td><strong>Sweating</strong> — Spontaneous sweating? Night sweats? No sweating?</td><td>Qi deficiency (spontaneous), Yin deficiency (night sweats), exterior pathogen (no sweating)</td></tr>
+      <tr><td>3</td><td><strong>Head and body</strong> — Headache location, type? Body aches?</td><td>Which meridian, which pathogen</td></tr>
+      <tr><td>4</td><td><strong>Urination and stools</strong> — Frequency, color, consistency?</td><td>Yang (hot/yellow/constipated) vs Yin/Cold (pale/frequent/loose) patterns</td></tr>
+      <tr><td>5</td><td><strong>Food and drink</strong> — Appetite, thirst, food preferences?</td><td>Spleen/Stomach health; cold vs. heat pattern</td></tr>
+      <tr><td>6</td><td><strong>Chest and abdomen</strong> — Pain, bloating, fullness?</td><td>Qi stagnation, Liver attacking Stomach, Phlegm</td></tr>
+      <tr><td>7</td><td><strong>Hearing and vision</strong> — Tinnitus? Blurry vision?</td><td>Kidney (hearing), Liver (vision), Phlegm</td></tr>
+      <tr><td>8</td><td><strong>Thirst and mouth</strong> — Thirsty? For hot or cold? Bitter taste?</td><td>Bitter = Liver/Gallbladder Heat; dry = Yin deficiency; no thirst = Cold</td></tr>
+      <tr><td>9</td><td><strong>Sleep</strong> — Easy to fall asleep? Stay asleep? Dreams?</td><td>Heart Blood (insomnia), Phlegm-Heat (vivid dreams), Kidney Yin (waking at night)</td></tr>
+      <tr><td>10</td><td><strong>Gynecology</strong> (for women) — Cycle regularity, color, pain?</td><td>Blood quality, Liver function, Cold in uterus</td></tr>
+    </table>
+
+    <!-- ======= EXAMINATION 4: PALPATION ======= -->
+    <h3>Examination 4: Palpation — Pulse Diagnosis (切 Qiē — "Chyeh")</h3>
+    <p>Pulse diagnosis (<span class="tcm">mài zhěn</span>) is the most complex and refined diagnostic skill in TCM. It takes years of training to master, but understanding the basics is essential.</p>
+
+    <p>The practitioner feels three positions on each wrist — six positions total — each corresponding to an organ pair. Different depths are also examined.</p>
+
+    <h4>The Three Pulse Positions</h4>
+    <table>
+      <tr><th>Position</th><th>Location</th><th>Left Wrist</th><th>Right Wrist</th></tr>
+      <tr><td><strong>Cun 寸</strong> ("Tsun")</td><td>Closest to wrist crease</td><td>Heart / Small Intestine</td><td>Lung / Large Intestine</td></tr>
+      <tr><td><strong>Guan 关</strong> ("Gwahn")</td><td>Middle (at the radial styloid)</td><td>Liver / Gallbladder</td><td>Spleen / Stomach</td></tr>
+      <tr><td><strong>Chi 尺</strong> ("Chr")</td><td>Furthest from wrist</td><td>Kidney Yin</td><td>Kidney Yang</td></tr>
+    </table>
+
+    <h4>The 28 Pulse Qualities</h4>
+    <p>Classical TCM describes 28 pulse qualities. As a beginner, focus on these foundational ones:</p>
+
+    <table>
+      <tr><th>Pulse Quality</th><th>Feel</th><th>Meaning</th></tr>
+      <tr><td><strong>Floating (浮 Fú)</strong></td><td>Felt easily at surface, weakens with pressure</td><td>Exterior condition (pathogen at the surface, early-stage cold)</td></tr>
+      <tr><td><strong>Deep (沉 Chén)</strong></td><td>Only felt with firm pressure</td><td>Interior condition; organ-level disease</td></tr>
+      <tr><td><strong>Slow (迟 Chí)</strong></td><td>Less than 60 beats/min</td><td>Cold pattern (Cold slows things down)</td></tr>
+      <tr><td><strong>Rapid (数 Shuò)</strong></td><td>More than 90 beats/min</td><td>Heat pattern</td></tr>
+      <tr><td><strong>Empty/Deficient (虚 Xū)</strong></td><td>Big but forceless, soft</td><td>Qi and Blood deficiency</td></tr>
+      <tr><td><strong>Full/Excess (实 Shí)</strong></td><td>Large, forceful at all depths</td><td>Excess pattern; pathogen present</td></tr>
+      <tr><td><strong>Slippery (滑 Huá)</strong></td><td>Smooth, rolling like pearls on a plate</td><td>Dampness, Phlegm, or pregnancy</td></tr>
+      <tr><td><strong>Wiry (弦 Xián)</strong></td><td>Taut, like a guitar string</td><td>Liver/Gallbladder disorder, pain, stress</td></tr>
+      <tr><td><strong>Thin/Thready (细 Xì)</strong></td><td>Very fine, like a thread</td><td>Blood or Yin deficiency</td></tr>
+      <tr><td><strong>Choppy (涩 Sè)</strong></td><td>Rough, uneven, hesitant</td><td>Blood deficiency or Blood Stasis</td></tr>
+    </table>
+
+    <div class="box west-compare">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">balance</span> Pulse Diagnosis vs. Western Vital Signs</span>
+      A Western doctor takes a pulse primarily to measure rate and rhythm. TCM pulse diagnosis measures those plus: depth, strength, width, shape, quality, and the specific qualities at each of six positions. It's an entirely different level of information extraction from the same pulse.
+    </div>
+
+    <!-- ==================== EIGHT PRINCIPLES ==================== -->
+    <h2>5.2 The Eight Principles (Ba Gang)</h2>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">八綱</span>
+      <div class="cn-pinyin">Bā Gāng</div>
+      <div class="cn-pronounce">"Bah Gahng"</div>
+      <div class="cn-meaning">The Eight Principles — the primary framework for synthesizing diagnostic information into a pattern. They are four pairs of opposites: Yin/Yang, Interior/Exterior, Cold/Hot, Deficiency/Excess. Every TCM pattern can be described using these eight categories.</div>
+    </div>
+
+    <p>After gathering information through the Four Examinations, the practitioner organizes it using the Eight Principles. Think of them as the primary "axes" along which any condition can be mapped.</p>
+
+    <div class="eight-principles">
+      <div class="principle-pair">
+        <div class="principle-yang">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">light_mode</span> Yang</div>
+          <div class="p-signs">Active, hot, excess, exterior, rapid — umbrella for all Yang-type patterns</div>
+        </div>
+        <div class="principle-yin">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">dark_mode</span> Yin</div>
+          <div class="p-signs">Passive, cold, deficient, interior, slow — umbrella for all Yin-type patterns</div>
+        </div>
+      </div>
+
+      <div class="principle-pair">
+        <div class="principle-yang">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">open_in_full</span> Exterior (表 Biǎo)</div>
+          <div class="p-signs">Pathogen is at the surface. Signs: chills, fever, aversion to wind/cold, floating pulse, surface symptoms (runny nose, sore throat)</div>
+        </div>
+        <div class="principle-yin">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">home</span> Interior (里 Lǐ)</div>
+          <div class="p-signs">Pathogen has entered the organs. Signs: organ-specific symptoms, deep pulse, no aversion to external cold</div>
+        </div>
+      </div>
+
+      <div class="principle-pair">
+        <div class="principle-yang">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span> Heat (热 Rè)</div>
+          <div class="p-signs">Red face, fever, thirst for cold, dark urine, constipation, rapid pulse, red tongue, yellow coating</div>
+        </div>
+        <div class="principle-yin">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">ac_unit</span> Cold (寒 Hán)</div>
+          <div class="p-signs">Pale face, aversion to cold, no thirst or prefers warm drinks, loose stools, slow pulse, pale tongue, white coating</div>
+        </div>
+      </div>
+
+      <div class="principle-pair">
+        <div class="principle-yang">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">fitness_center</span> Excess (实 Shí)</div>
+          <div class="p-signs">Strong constitution, pathogen is present and strong, loud voice, forceful pulse, heavy breathing, acute onset</div>
+        </div>
+        <div class="principle-yin">
+          <div class="p-name"><span class="material-symbols-outlined" aria-hidden="true">battery_0_bar</span> Deficiency (虚 Xū)</div>
+          <div class="p-signs">Weak constitution, insufficient Qi/Blood/Yin/Yang, soft voice, weak pulse, chronic onset, easily fatigued</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Combining the Eight Principles</h3>
+    <p>In practice, these principles always combine. A complete basic pattern description might be:</p>
+    <ul>
+      <li><strong>"Interior, Heat, Excess"</strong> — an acute infection that has gone deep; treat with cooling, clearing methods</li>
+      <li><strong>"Interior, Cold, Deficiency"</strong> — chronic fatigue with cold symptoms from insufficient Yang; treat with warming, tonifying methods</li>
+      <li><strong>"Exterior, Wind-Cold, Excess"</strong> — the common cold in a healthy person; treat by releasing the exterior</li>
+      <li><strong>"Interior, Heat, Deficiency (Empty Heat)"</strong> — Yin deficiency pattern; afternoon fevers, night sweats, burnout</li>
+    </ul>
+
+    <h3>Putting It All Together: Pattern Identification</h3>
+    <p>A complete TCM diagnosis synthesizes all the information into one or more patterns. Here's an example:</p>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> Example Diagnosis Walkthrough</span>
+      <strong>Patient:</strong> 35-year-old woman. Tired all the time, bloating after meals, loose stools, heavy limbs, brain fog, difficulty waking, craves sweets.<br><br>
+      <strong>Tongue:</strong> Pale, swollen with scalloped edges (teeth marks), thick white coating.<br>
+      <strong>Pulse:</strong> Slow, slippery, weak at right Guan (Spleen) position.<br><br>
+      <strong>Eight Principles Analysis:</strong> Interior ✓ | Cold ✓ (pale tongue, craves warmth) | Deficiency ✓ (weak pulse, fatigue) | Dampness ✓ (slippery pulse, heavy limbs, thick coating, bloating)<br><br>
+      <strong>Pattern Diagnosis:</strong> <em>Spleen Qi Deficiency with Dampness</em><br><br>
+      <strong>Treatment principle:</strong> Tonify Spleen Qi, transform Dampness, warm the Middle Burner (digestive center)
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 05 Summary</h3>
+      <ul>
+        <li><strong>Four Examinations:</strong> Looking, Listening/Smelling, Asking, Palpation — gather the complete clinical picture</li>
+        <li><strong>Tongue diagnosis:</strong> Body color (pale/red/purple), coating (white/yellow/greasy/absent), shape (swollen/thin/cracked/scalloped) — all carry diagnostic information</li>
+        <li>Tongue tip = Heart; sides = Liver; center = Spleen/Stomach; root = Kidney</li>
+        <li><strong>Pulse diagnosis:</strong> Three positions on each wrist (Cun, Guan, Chi), each mapping to an organ pair; key qualities: floating/deep, slow/rapid, empty/full, slippery, wiry, thin, choppy</li>
+        <li><strong>Eight Principles:</strong> Yin/Yang, Interior/Exterior, Cold/Hot, Deficiency/Excess — the organizing framework for all TCM patterns</li>
+        <li>Patterns always combine multiple principles (e.g., "Interior-Cold-Deficiency")</li>
+        <li>TCM diagnosis arrives at a <em>pattern</em> — the whole picture — not just a disease name</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 05 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. A patient's tongue is red with no coating (peeled) and has cracks on the surface. What does this indicate?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          <strong>Yin deficiency</strong>. Red tongue = Heat (but here, it's Empty Heat from insufficient Yin). No coating = Stomach Yin deficiency or general Yin deficiency (the Stomach Qi is too weak to produce coating). Cracks = the tongue is dry and depleted, like cracked earth. Together this is a classic Yin deficiency picture, possibly with some Heat.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. A patient has a wiry pulse at the left Guan position. What does this suggest?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          The left Guan position corresponds to the <strong>Liver and Gallbladder</strong>. A wiry pulse (like a taut guitar string) is the classic Liver pulse — it indicates Liver/Gallbladder disorder, often Liver Qi stagnation or Liver Yang rising. This is also associated with stress, pain, and nervous tension.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. Name the Four Examinations in order.</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          <strong>1. Looking (Wàng 望)</strong> — observation of appearance, tongue, complexion, Shen<br>
+          <strong>2. Listening &amp; Smelling (Wén 聞)</strong> — voice, breathing, cough, odors<br>
+          <strong>3. Asking (Wèn 問)</strong> — the Ten Questions about symptoms<br>
+          <strong>4. Palpation (Qiē 切)</strong> — pulse diagnosis, and also palpation of the abdomen, channels, acupoints
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. What does a thick, greasy, yellow tongue coating tell you?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          <strong>Damp-Heat</strong>. Thick = significant accumulation; greasy = Dampness (the key sign); yellow = Heat. Together: Dampness combined with Heat. This is very common in digestive conditions (like IBS with inflammation, or urinary tract infections in TCM terms).
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. Using the Eight Principles, describe the pattern of someone with: afternoon low-grade fever, night sweats, hot palms and soles, dry mouth at night, thin rapid pulse, red tongue with no coating.</p>
+        <div id="q5-reveal" class="quiz-reveal">
+          <strong>Interior, Heat (Empty Heat), Deficiency — specifically Yin Deficiency with Empty Heat.</strong><br>
+          Afternoon fever, night sweats, hot palms and soles = classic Empty Heat signs (Heat arising from insufficient Yin to cool the body). Dry mouth at night = Yin fluids insufficient. Thin rapid pulse = thin indicates deficiency; rapid = Heat. Red tongue with no coating = Yin deficiency picture. This is not Excess Heat (which would have a full tongue, forceful pulse, and strong fever).
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q5-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-04-pathology.html" class="prev"><span class="label">Previous Module</span>04 — Why We Get Sick</a>
+      <a href="module-06-acupuncture.html" class="next"><span class="label">Next Module</span>06 — Acupuncture &amp; Bodywork</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 5 of 8
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

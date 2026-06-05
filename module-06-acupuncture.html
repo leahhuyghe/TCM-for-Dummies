@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 06 — Acupuncture &amp; Bodywork | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .meridian-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      background: white;
+    }
+    .meridian-card .m-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .meridian-card .m-name {
+      font-size: 17px;
+      font-weight: bold;
+      color: var(--jade-dark);
+    }
+    .meridian-card .m-abbrev {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      background: var(--jade);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .meridian-card .m-detail {
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: var(--text-med);
+      line-height: 1.5;
+    }
+    .acupoint-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--jade);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 12px 0;
+    }
+    .acupoint-card .ap-name {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--jade-dark);
+    }
+    .acupoint-card .ap-location {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-med);
+      margin: 4px 0 8px;
+      font-style: italic;
+    }
+    .acupoint-card .ap-function {
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">bolt</span></span>
+    <div>
+      <div class="course-title">Module 06</div>
+      <div class="page-title">Acupuncture &amp; Bodywork</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html" class="active"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Module Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;" class="progress-label">Module 6 of 8</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Module 06</div>
+
+    <h1>Acupuncture &amp; Bodywork</h1>
+    <p class="module-subtitle">The 12 meridians, key acupoints, how acupuncture works, moxibustion, cupping, and Tuina — <span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 minutes</p>
+    <div class="toc"></div>
+
+    <!-- ==================== HOW ACUPUNCTURE WORKS ==================== -->
+    <h2>6.1 How Acupuncture Works</h2>
+
+    <p>Acupuncture involves inserting very fine needles (about the diameter of a human hair) into specific points on the body to influence the flow of Qi and Blood through the meridian system. In TCM terms, acupuncture regulates Qi — moving it where it's stagnant, supplementing it where it's deficient, and clearing it where there's excess or blockage.</p>
+
+    <div class="box west-compare">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">balance</span> What Western Research Shows</span>
+      Modern research has confirmed measurable physiological effects of acupuncture:
+      <ul style="margin-top: 8px;">
+        <li><strong>Nervous system:</strong> Stimulates A-delta and C nerve fibers; triggers release of endorphins, serotonin, and norepinephrine</li>
+        <li><strong>Inflammation:</strong> Reduces pro-inflammatory cytokines; modulates the immune response</li>
+        <li><strong>Pain:</strong> Inhibits pain signals in the spinal cord (gate control theory); raises pain thresholds</li>
+        <li><strong>Connective tissue:</strong> Needles may stimulate the fascial network, which corresponds loosely to meridian pathways</li>
+        <li><strong>Neuroimaging:</strong> fMRI studies show acupuncture at specific points deactivates the limbic system and modulates brain activity in predictable ways</li>
+      </ul>
+      Neither the TCM explanation (Qi regulation) nor the Western explanation (nerve stimulation) is complete on its own. Both offer partial, useful models.
+    </div>
+
+    <h3>What Does Acupuncture Feel Like?</h3>
+    <p>When a needle is properly placed, patients typically feel a sensation called <strong>De Qi</strong> (<span class="tcm">得氣</span> — "Duh Chee" — "obtaining Qi"). This is described as a dull ache, heaviness, warmth, tingling, or a radiating sensation at the needle site. This is considered a good sign — it means the needle has connected with the Qi of the meridian. The feeling is different from the sharp sting of a hypodermic injection.</p>
+
+    <h3>Acupuncture Needling Techniques</h3>
+    <p>The direction, depth, angle, and manipulation of needles are not random — each variation has a specific therapeutic purpose:</p>
+    <ul>
+      <li><strong>Tonifying technique</strong> (補 Bǔ): Gentle, slow insertion; rotated one direction; retained longer. Used for deficiency patterns.</li>
+      <li><strong>Reducing technique</strong> (瀉 Xiè): Quick insertion; strong stimulation; rotated opposite direction. Used for excess patterns.</li>
+      <li><strong>Neutral technique</strong>: Even stimulation; used for mixed patterns.</li>
+    </ul>
+
+    <!-- ==================== THE 12 MERIDIANS ==================== -->
+    <h2>6.2 The 12 Primary Meridians in Detail</h2>
+
+    <p>The 12 primary meridians were introduced in Module 03. Here we go deeper — learning which parts of the body each meridian traverses and what conditions each is commonly used for. This knowledge is what allows a practitioner to choose the right points for any condition.</p>
+
+    <div class="box note">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> How to Read This</span>
+      Points are named by their meridian abbreviation + number (e.g., ST36 = Stomach meridian, point 36). The number indicates where the point falls along the meridian from start to finish.
+    </div>
+
+    <h3>Yang Meridians (run from extremities to head, or head to extremities)</h3>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">air</span> Lung Meridian (手太阴肺经)</div>
+        <div class="m-abbrev">LU · 11 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts in the chest (Lung), emerges below the collarbone, runs down the inner arm to the thumb.<br>
+        <strong>Treats:</strong> Respiratory conditions (cough, asthma, breathlessness), throat, chest tightness, skin disorders, grief-related conditions.<br>
+        <strong>Key point:</strong> LU7 (Lieque) — master point of the Lung, opens the Lung, relieves cough and head/neck issues. On the inner wrist near the base of the thumb.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">straighten</span> Large Intestine Meridian (手阳明大肠经)</div>
+        <div class="m-abbrev">LI · 20 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the index finger, runs up the outer arm, over the shoulder and neck to the opposite side of the nose.<br>
+        <strong>Treats:</strong> Face conditions (toothache, jaw pain, sinus issues), skin diseases, fever, constipation/diarrhea, arm and shoulder pain.<br>
+        <strong>Key point:</strong> LI4 (Hegu — "Huh-goo") — one of the most important points in the whole body. Located in the webbing between thumb and index finger. Moves Qi and relieves pain anywhere in the body; clears Heat; very useful for headache, face pain, and fever. <em>Note: contraindicated in pregnancy.</em>
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">restaurant</span> Stomach Meridian (足阳明胃经)</div>
+        <div class="m-abbrev">ST · 45 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts below the eye, descends the face and neck, traverses the chest and abdomen, runs down the front of the leg to the second toe.<br>
+        <strong>Treats:</strong> Digestive conditions (nausea, bloating, gastric pain, constipation), facial conditions, knee pain, general energy.<br>
+        <strong>Key point:</strong> ST36 (Zusanli — "Dzoo-sahn-lee") — "Leg Three Miles." The most important point for building Qi and Blood, strengthening the digestive system, and boosting overall energy. Located four finger-widths below the kneecap, one finger-width outside the shin bone. One of the most used points in all of TCM.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">eco</span> Spleen Meridian (足太阴脾经)</div>
+        <div class="m-abbrev">SP · 21 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the big toe, runs up the inner leg, through the abdomen and chest.<br>
+        <strong>Treats:</strong> Digestive disorders, gynecological conditions, fatigue, edema/swelling, bleeding disorders, Dampness.<br>
+        <strong>Key point:</strong> SP6 (Sanyinjiao — "Sahn-yin-jyow") — "Three Yin Intersection." Located 3 finger-widths above the inner ankle. Intersects the Spleen, Kidney, and Liver meridians — making it enormously versatile. Treats digestive issues, gynecological conditions, insomnia, Dampness, and Blood disorders. <em>Note: contraindicated in pregnancy.</em>
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">favorite</span> Heart Meridian (手少阴心经)</div>
+        <div class="m-abbrev">HT · 9 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts in the Heart, emerges in the axilla (armpit), runs down the inner arm to the little finger.<br>
+        <strong>Treats:</strong> Heart conditions, anxiety, insomnia, palpitations, mental disturbance, poor memory, excessive sweating.<br>
+        <strong>Key point:</strong> HT7 (Shenmen — "Shun-mun" — "Spirit Gate") — On the inner wrist crease, at the little finger side. Calms the Shen, treats anxiety, insomnia, palpitations, and mental restlessness.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Bladder Meridian (足太阳膀胱经)</div>
+        <div class="m-abbrev">BL · 67 points — the longest meridian</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the inner corner of the eye, goes over the top of the head, down both sides of the spine (two parallel lines), through the buttock and down the back of the leg to the little toe. It has a branch that runs along the spine carrying the "Back Shu" (organ transport) points.<br>
+        <strong>Treats:</strong> Back pain (its specialty), urinary issues, headaches at the back/top of head, eye problems, organ conditions via the Back Shu points.<br>
+        <strong>Key point:</strong> BL40 (Weizhong — "Way-joong") — Center of the back of the knee. The command point for the back — excellent for acute low back pain.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">water_drop</span> Kidney Meridian (足少阴肾经)</div>
+        <div class="m-abbrev">KI · 27 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the sole of the foot, runs up the inner leg, through the lower abdomen to the chest.<br>
+        <strong>Treats:</strong> Kidney deficiency patterns (fatigue, low back weakness, tinnitus, urinary issues), reproductive disorders, bone weakness, adrenal exhaustion, fear-based conditions.<br>
+        <strong>Key point:</strong> KI1 (Yongquan — "Yoong-chwahn" — "Gushing Spring") — Center of the sole of the foot. The lowest point in the body; grounds Yang, calms the mind, treats hypertension, insomnia, and extreme anxiety. KI3 (inner ankle) — tonifies Kidney Yin and Yang.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">park</span> Liver Meridian (足厥阴肝经)</div>
+        <div class="m-abbrev">LV · 14 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the big toe (inner side), runs up the inner leg, through the genitals and lower abdomen, connects to the Liver and Gallbladder, continues to the eyes and top of the head.<br>
+        <strong>Treats:</strong> Liver Qi stagnation (depression, PMS, rib-side pain), eye conditions, genital conditions, hernia, vertex headaches, hypertension.<br>
+        <strong>Key point:</strong> LV3 (Taichong — "Tie-choong" — "Great Surge") — In the webbing between the big toe and second toe, on the top of the foot. The most important point for moving Liver Qi and subduing Liver Yang. With LI4, they form the "Four Gates" — a combination for moving Qi throughout the entire body.
+      </div>
+    </div>
+
+    <div class="meridian-card">
+      <div class="m-header">
+        <div class="m-name"><span class="material-symbols-outlined" aria-hidden="true">psychology</span> Gallbladder Meridian (足少阳胆经)</div>
+        <div class="m-abbrev">GB · 44 points</div>
+      </div>
+      <div class="m-detail">
+        <strong>Path:</strong> Starts at the outer corner of the eye, zigzags across the side of the head, runs down the side of the body and leg to the fourth toe.<br>
+        <strong>Treats:</strong> Side-of-body conditions (lateral headaches, migraines, ear problems, rib-side pain, lateral knee pain), decision-making difficulties (Gallbladder governs courage and decision-making in TCM).<br>
+        <strong>Key point:</strong> GB34 (Yanglingquan — "Yang-ling-chwahn") — Outer knee area. Influential point for all tendons and ligaments in the body. Spreads Liver Qi, treats lateral knee pain, Gallbladder issues.
+      </div>
+    </div>
+
+    <!-- ==================== KEY ACUPOINTS ==================== -->
+    <h2>6.3 The "Command Points" — Must-Know Acupoints</h2>
+
+    <p>Classical TCM has a set of especially important points called the <strong>Command Points</strong> — one for each major area of the body. These are among the first points every acupuncturist learns.</p>
+
+    <div class="acupoint-card">
+      <div class="ap-name">LU7 (Lieque 列缺) — Command point of the Head &amp; Neck</div>
+      <div class="ap-location">Location: Just above the wrist crease on the inner arm, in the small groove just above the styloid process of the radius.</div>
+      <div class="ap-function">Opens and descends Lung Qi; relieves headache and stiff neck; treats cough, asthma, and sinusitis; connects to Ren Mai. Excellent for occipital headaches and neck stiffness.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">ST36 (Zusanli 足三里) — Command point of the Abdomen &amp; Digestive System</div>
+      <div class="ap-location">Location: 4 finger-widths below the kneecap, 1 finger-width lateral to the crest of the tibia (shin bone).</div>
+      <div class="ap-function">Tonifies Qi and Blood, strengthens Spleen and Stomach, resolves Dampness, improves immunity, boosts energy. One of the most studied acupuncture points in modern research — shown to enhance immunity and have anti-inflammatory effects. Traditional saying: needle ST36 daily for longevity.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">SP6 (Sanyinjiao 三阴交) — Meeting of 3 Yin Meridians</div>
+      <div class="ap-location">Location: 3 finger-widths above the tip of the inner ankle bone (medial malleolus), at the back edge of the tibia.</div>
+      <div class="ap-function">Nourishes Yin and Blood, harmonizes Liver/Spleen/Kidney, resolves Dampness. Used for gynecological disorders (irregular periods, PMS, infertility), insomnia, digestive problems, edema. One of the most versatile points in TCM. Contraindicated in pregnancy.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">LI4 (Hegu 合谷) — Command point of the Face</div>
+      <div class="ap-location">Location: Webbing between thumb and index finger. Press the crease of the opposite thumb against this webbing — where the tip of the thumb lands is approximately LI4.</div>
+      <div class="ap-function">Moves Qi and Blood everywhere; relieves pain (especially head, face, and upper body); clears Heat; excellent for headache, toothache, facial paralysis, fever. Known as "the aspirin point." Contraindicated in pregnancy.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">LV3 (Taichong 太冲) — Command point of the Lower Abdomen</div>
+      <div class="ap-location">Location: On the top of the foot, in the depression between the tendons of the big toe and second toe, 2 finger-widths back from the web margin.</div>
+      <div class="ap-function">Moves Liver Qi and smooths Liver function; calms the Shen; subdues Liver Yang (treats migraines, hypertension); benefits eyes; regulates menstruation. Combined with LI4 = the "Four Gates" — opens the flow of Qi throughout the entire body.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">PC6 (Neiguan 内关) — Command point of the Chest &amp; Upper Abdomen</div>
+      <div class="ap-location">Location: 3 finger-widths above the inner wrist crease, between the two tendons.</div>
+      <div class="ap-function">Calms the Heart and Shen; relieves nausea and vomiting (this is the acupressure band "Sea-Band" point — well-studied for nausea); opens the chest; treats palpitations, anxiety, insomnia, motion sickness, and emotional distress. One of the most well-researched acupuncture points.</div>
+    </div>
+
+    <div class="acupoint-card">
+      <div class="ap-name">DU20 (Baihui 百会) — Command point of the Mind</div>
+      <div class="ap-location">Location: Top of the head, midpoint between the ears, on the midline.</div>
+      <div class="ap-function">Raises Qi (counteracts prolapse and organ sinking); calms the mind; treats headache, dizziness, and vertex pain; lifts depression (raises Yang Qi); improves memory and concentration. Connects to all Yang meridians. Important in Qi Gong practices.</div>
+    </div>
+
+    <!-- ==================== MOXIBUSTION ==================== -->
+    <h2>6.4 Moxibustion (艾灸 Àijiǔ)</h2>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">艾灸</span>
+      <div class="cn-pinyin">Àijiǔ</div>
+      <div class="cn-pronounce">"Eye-jyow"</div>
+      <div class="cn-meaning">Moxibustion — the therapeutic burning of dried Mugwort (Artemisia vulgaris/Artemisia argyi — called "moxa") near or on acupuncture points to warm and stimulate them. Moxa has specific warming, moving, and tonifying properties that needles alone cannot replicate.</div>
+    </div>
+
+    <p>Moxa has a distinct smell (like incense or strong herbs) and produces warmth that penetrates deeply into tissues. It is used primarily for:</p>
+    <ul>
+      <li><strong>Cold and Yang deficiency patterns</strong> — warming the Kidney Yang, warming Cold in the channels</li>
+      <li><strong>Deficiency patterns</strong> — tonifying Qi and Blood when the body is depleted</li>
+      <li><strong>Turning breech babies</strong> — moxa on BL67 (little toe) is a well-studied technique, shown in some trials to be effective</li>
+      <li><strong>Digestive weakness</strong> — moxa on ST36 warms the digestive center</li>
+    </ul>
+
+    <h4>Forms of Moxibustion</h4>
+    <ul>
+      <li><strong>Moxa stick:</strong> A cigar-shaped roll of compressed moxa held 2–3 cm from the skin and moved in circles. Most common, safe for self-use.</li>
+      <li><strong>Moxa on needle:</strong> A small piece of moxa placed on the handle of an inserted needle, giving simultaneous needle and heat stimulation.</li>
+      <li><strong>Direct moxa:</strong> Small moxa cones placed directly on the skin (traditional, rarely used now due to scarring risk).</li>
+      <li><strong>Moxa box:</strong> A wooden or metal box placed on the body (often the abdomen or back) containing burning moxa — diffuses gentle warmth over a large area.</li>
+    </ul>
+
+    <!-- ==================== CUPPING ==================== -->
+    <h2>6.5 Cupping (拔罐 Bá Guàn)</h2>
+
+    <div class="cn-term box">
+      <span class="box-title">Chinese Term</span>
+      <span class="cn-char">拔罐</span>
+      <div class="cn-pinyin">Bá Guàn</div>
+      <div class="cn-pronounce">"Bah Gwahn"</div>
+      <div class="cn-meaning">Cupping — placing glass, bamboo, or silicone cups on the skin using suction (created by heat or a pump) to draw up the skin and superficial muscle layer. This moves Qi and Blood, loosens tight muscles, and draws pathogens out through the skin surface.</div>
+    </div>
+
+    <p>The circular bruise-like marks left by cupping (famous from Olympic athletes) are <strong>not bruises from trauma</strong> — they are caused by Blood and metabolic waste being pulled to the surface from deeper tissues. The color indicates the degree of stagnation:</p>
+
+    <ul>
+      <li><strong>Pink/light red</strong> — normal, mild stagnation</li>
+      <li><strong>Dark red/purple</strong> — significant Blood Stasis in that area</li>
+      <li><strong>No mark</strong> — very little stagnation in that area</li>
+    </ul>
+
+    <h4>Types of Cupping</h4>
+    <ul>
+      <li><strong>Static cupping:</strong> Cups placed in one position for 5–15 minutes. Best for localized pain or stagnation.</li>
+      <li><strong>Sliding cupping:</strong> Cups are moved along oiled skin (usually the back). Feels like a deep massage along the Bladder meridian. Excellent for whole-back tension and general Qi stagnation.</li>
+      <li><strong>Flash cupping:</strong> Cups applied and immediately removed, repeated rapidly. Stimulates circulation without leaving marks.</li>
+    </ul>
+
+    <p><strong>Common uses:</strong> Upper back and shoulder tension, colds and flu (especially early stage), respiratory conditions, pain conditions.</p>
+
+    <!-- ==================== TUINA ==================== -->
+    <h2>6.6 Tuina Massage (推拿 Tuīná)</h2>
+
+    <p>Tuina ("push-grasp") is Chinese therapeutic massage. Unlike Western Swedish massage, which works primarily on muscles and connective tissue for relaxation, Tuina is directed at the meridian system and acupoints for specific therapeutic effects.</p>
+
+    <h4>Key Tuina Techniques</h4>
+    <ul>
+      <li><strong>Tui (推 — push):</strong> Linear pushing strokes along meridians</li>
+      <li><strong>Na (拿 — grasp):</strong> Grasping and kneading of muscles, especially the shoulders and neck</li>
+      <li><strong>Gun (滚 — roll):</strong> Rolling the back of the hand/knuckles along the muscle belly — common on large back muscles</li>
+      <li><strong>An (按 — press):</strong> Sustained pressure on specific acupoints</li>
+      <li><strong>Rou (揉 — knead):</strong> Circular kneading motion on points or areas</li>
+      <li><strong>Dou (抖 — shake/vibrate):</strong> Shaking the limb to loosen joints</li>
+    </ul>
+
+    <p>Tuina is often combined with acupuncture or used as a standalone treatment. It's particularly effective for musculoskeletal conditions, pediatric disorders (children's Tuina uses gentler, different techniques), and digestive problems.</p>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <h3>Module 06 Summary</h3>
+      <ul>
+        <li>Acupuncture inserts fine needles at acupoints along meridians to regulate Qi flow; De Qi sensation = the needle has connected with the meridian's Qi</li>
+        <li>Western research confirms acupuncture acts on the nervous system, reduces inflammation, and modulates brain activity</li>
+        <li>Tonifying technique = gentle, slow; Reducing technique = vigorous, dispersing</li>
+        <li><strong>Key points to know:</strong> LI4 (face/pain/fever), ST36 (digestion/energy), SP6 (Yin-Blood-gynecology), LV3 (Liver Qi/stress), PC6 (nausea/Heart/anxiety), HT7 (Shen/sleep), DU20 (mind/Yang raising)</li>
+        <li><strong>Moxibustion</strong> = warming moxa herb near/on points; best for Cold, Yang deficiency, and deficiency patterns</li>
+        <li><strong>Cupping</strong> = suction cups on skin move Blood, release tension, and draw pathogens to the surface; marks indicate degree of stagnation</li>
+        <li><strong>Tuina</strong> = Chinese therapeutic massage directed at meridians and acupoints, not just muscle relaxation</li>
+      </ul>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-section">
+      <h2>Module 06 Quiz</h2>
+
+      <div class="quiz-question">
+        <p>1. What is "De Qi" and why is it important?</p>
+        <div id="q1-reveal" class="quiz-reveal">
+          <strong>De Qi</strong> ("Duh Chee" — 得氣 — "obtaining Qi") is the sensation felt when an acupuncture needle has correctly engaged with the meridian's Qi. It is described as a dull ache, heaviness, warmth, tingling, or radiating feeling at the needle site. It's important because it indicates the needle is properly positioned and the treatment is working — without De Qi, the point may not be stimulated effectively.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q1-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. A patient has chronic fatigue, poor digestion, and loose stools. Which single acupoint would you prioritize and why?</p>
+        <div id="q2-reveal" class="quiz-reveal">
+          <strong>ST36 (Zusanli)</strong> — "Leg Three Miles." This is the primary point for tonifying Qi and Blood and strengthening the Spleen and Stomach (the source of post-natal Qi). It directly addresses all three complaints: fatigue (insufficient Qi), poor digestion (weak Spleen), and loose stools (Spleen failing to transform). Traditional medicine even recommends moxa on ST36 daily for general health maintenance and longevity.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q2-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. What are the "Four Gates" and what are they used for?</p>
+        <div id="q3-reveal" class="quiz-reveal">
+          The <strong>Four Gates</strong> is the combination of <strong>LI4</strong> (both hands) + <strong>LV3</strong> (both feet) — four points total. LI4 is the Source point of the Large Intestine (connected to Lung, Metal element); LV3 is the Source point of the Liver (Wood element). Together, this combination powerfully moves Qi throughout the entire body — breaking through stagnation everywhere. It is commonly used for stress, pain, and generalized Qi stagnation.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q3-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>4. When would you use moxibustion rather than (or in addition to) acupuncture needles?</p>
+        <div id="q4-reveal" class="quiz-reveal">
+          Moxibustion is preferred when the pattern involves <strong>Cold, Yang deficiency, or severe deficiency</strong>. The warmth of moxa penetrates deeply and can tonify and warm in a way that needles alone cannot. Specific situations: Kidney Yang deficiency (cold body, fatigue), warming the uterus for gynecological Cold patterns, Cold Bi syndrome (arthritis worse in cold), breech baby presentation (moxa on BL67), chronic deficiency states where the patient needs warming and tonifying. Moxa is avoided in Heat patterns.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q4-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+
+      <div class="quiz-question">
+        <p>5. Someone notices that after cupping on their upper back, one area left a very dark purple mark while the rest left only light pink marks. What does this indicate?</p>
+        <div id="q5-reveal" class="quiz-reveal">
+          The dark purple mark indicates significant <strong>Blood Stasis</strong> (stagnant, stuck Blood) in that specific area. The suction has drawn metabolic waste and poorly-circulating blood to the surface — the darker the color, the more stagnation was present. Light pink = minimal stagnation; dark purple = significant stagnation in that local area. This is not a bruise from trauma — the marks appear because the suction pulls Blood upward through capillaries. They typically resolve in a few days to a week.
+        </div>
+        <button class="reveal-btn" onclick="document.getElementById('q5-reveal').classList.toggle('show')">Reveal Answer</button>
+      </div>
+    </div>
+
+    <div class="mod-nav">
+      <a href="module-05-diagnosis.html" class="prev"><span class="label">Previous Module</span>05 — TCM Diagnosis</a>
+      <a href="module-07-patterns.html" class="next"><span class="label">Next Module</span>07 — Patterns of Disharmony</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Module 6 of 8
+  </footer>
+</div>
+  <script src="course.js"></script>
+</body>
+</html>

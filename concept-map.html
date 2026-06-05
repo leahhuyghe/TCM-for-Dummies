@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept Map | TCM Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ---- Concept Map Layout ---- */
+    .cm-wrapper {
+      margin: 32px 0 48px;
+    }
+    .cm-intro {
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      color: var(--text-med);
+      margin-bottom: 28px;
+      background: var(--warm-gray);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+
+    /* Hub/spoke layout using flex rings */
+    .cm-ring-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Central hub */
+    .cm-hub {
+      background: var(--jade-dark);
+      color: white;
+      border-radius: 50%;
+      width: 110px;
+      height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(30,74,74,0.35);
+      position: relative;
+      z-index: 2;
+      text-decoration: none;
+    }
+    .cm-hub:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 28px rgba(30,74,74,0.45);
+    }
+    .cm-hub .hub-sub {
+      font-family: 'Figtree', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.7;
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Connector line from hub down */
+    .cm-connector-v {
+      width: 2px;
+      height: 28px;
+      background: var(--border);
+      margin: 0 auto;
+    }
+
+    /* Ring rows */
+    .cm-ring {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      position: relative;
+    }
+    .cm-ring::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 2px;
+      height: 14px;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+
+    /* Individual node pills */
+    .cm-node-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      line-height: 1.3;
+      transition: transform 0.18s, box-shadow 0.18s;
+      min-width: 100px;
+      cursor: pointer;
+    }
+    .cm-node-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    }
+    .cm-node-pill .pill-sub {
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.75;
+      margin-top: 2px;
+    }
+
+    /* Ring label */
+    .cm-ring-label {
+      font-family: 'Figtree', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      text-align: center;
+      margin: 10px 0 12px;
+    }
+
+    /* Spacer between rings */
+    .cm-ring-spacer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0;
+    }
+    .cm-ring-spacer-line {
+      width: 2px;
+      height: 20px;
+      background: var(--border);
+    }
+
+    /* Color themes for rings */
+    /* Ring 1 — Foundations: jade tones */
+    .pill-foundation {
+      background: var(--jade-dark);
+      color: white;
+      border: 1px solid var(--jade);
+    }
+
+    /* Ring 2 — Body Systems: teal/green */
+    .pill-body {
+      background: #265A5A;
+      color: white;
+      border: 1px solid #3D8080;
+    }
+
+    /* Ring 3 — Disease: warm amber/red */
+    .pill-disease {
+      background: #6B3A1F;
+      color: white;
+      border: 1px solid #9A5A30;
+    }
+
+    /* Ring 4 — Treatment: five element colours */
+    .pill-treatment-wood  { background: #3A6828; color: white; border: 1px solid #5A9A3A; }
+    .pill-treatment-fire  { background: #7A2828; color: white; border: 1px solid #B04040; }
+    .pill-treatment-earth { background: #7A5518; color: white; border: 1px solid #B07820; }
+    .pill-treatment-metal { background: #4A4A4A; color: white; border: 1px solid #787878; }
+    .pill-treatment-water { background: #1E3E6A; color: white; border: 1px solid #2E5A9A; }
+
+    /* Five element specific pills */
+    .pill-wood   { background: #3A6828; color: white; border: 1px solid #5A9A3A; }
+    .pill-fire   { background: #7A2828; color: white; border: 1px solid #B04040; }
+    .pill-earth  { background: #7A5518; color: white; border: 1px solid #B07820; }
+    .pill-metal  { background: #4A4A4A; color: white; border: 1px solid #787878; }
+    .pill-water  { background: #1E3E6A; color: white; border: 1px solid #2E5A9A; }
+
+    /* Legend */
+    .cm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 32px;
+      padding: 16px 20px;
+      background: var(--warm-gray);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .legend-title {
+      width: 100%;
+      font-family: 'Figtree', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      color: var(--text-med);
+    }
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ---- Learning Path ---- */
+    .path-section {
+      margin: 40px 0;
+    }
+    .path-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0;
+    }
+    .path-step {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .path-mod {
+      background: var(--jade-dark);
+      color: white;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .path-mod:hover {
+      background: var(--jade);
+      transform: translateY(-2px);
+    }
+    .path-mod.extended {
+      background: #3A6828;
+    }
+    .path-mod.extended:hover {
+      background: #5A9A3A;
+    }
+    .path-arrow {
+      color: var(--text-light);
+      font-family: 'Figtree', sans-serif;
+      font-size: 16px;
+    }
+    .path-label {
+      font-family: 'Figtree', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    .deep-dive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .deep-dive-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .deep-dive-card h4 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--jade);
+      margin: 0 0 8px;
+      padding: 0;
+      border: none;
+    }
+    .deep-dive-card ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .deep-dive-card li {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      color: var(--text-med);
+      margin-bottom: 5px;
+    }
+    .deep-dive-card a {
+      color: var(--jade);
+      text-decoration: none;
+    }
+    .deep-dive-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Five element diagram row */
+    .five-elem-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 600px) {
+      .cm-node-pill { min-width: 80px; font-size: 11px; padding: 7px 10px; }
+      .cm-hub { width: 90px; height: 90px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">hub</span></span>
+    <div>
+      <div class="course-title">TCM Beginner Course</div>
+      <div class="page-title">Concept Map — How It All Connects</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html" class="active"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="breadcrumb"><a href="index.html">Course Home</a> › Concept Map</div>
+
+    <h1>Concept Map</h1>
+    <p class="module-subtitle">How every idea in TCM connects to everything else</p>
+
+    <div class="cm-intro">
+      Traditional Chinese Medicine is not a collection of isolated concepts — it is an integrated system where every idea flows from and supports every other. This map shows the four concentric layers of TCM knowledge: the foundational principles at the centre, then the body systems, then the understanding of disease, and finally the treatments that flow from that understanding. Click any concept to go to its module.
+    </div>
+
+    <div class="cm-wrapper">
+      <div class="cm-ring-layout">
+
+        <!-- HUB -->
+        <a class="cm-hub" href="module-01-introduction.html">
+          TCM
+          <span class="hub-sub">Traditional Chinese Medicine</span>
+        </a>
+
+        <div class="cm-connector-v"></div>
+
+        <!-- RING 1 — Foundations -->
+        <div class="cm-ring-label">Ring 1 — Foundational Concepts</div>
+        <div class="cm-ring">
+          <a href="module-02-foundations.html" class="cm-node-pill pill-foundation">
+            Qì 气
+            <span class="pill-sub">Vital Energy</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-foundation">
+            Yīn &amp; Yáng
+            <span class="pill-sub">Dynamic Opposites</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-foundation">
+            Wǔ Xíng 五行
+            <span class="pill-sub">Five Elements</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-foundation">
+            Jīng 精
+            <span class="pill-sub">Essence</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-foundation">
+            Shén 神
+            <span class="pill-sub">Mind / Spirit</span>
+          </a>
+        </div>
+
+        <!-- Five Elements sub-row -->
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+        <div class="cm-ring-label">Five Element Correspondences</div>
+        <div class="five-elem-row">
+          <a href="module-02-foundations.html" class="cm-node-pill pill-wood">
+            Wood 木
+            <span class="pill-sub">Liver · Spring · Anger</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-fire">
+            Fire 火
+            <span class="pill-sub">Heart · Summer · Joy</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-earth">
+            Earth 土
+            <span class="pill-sub">Spleen · Late Summer · Worry</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-metal">
+            Metal 金
+            <span class="pill-sub">Lung · Autumn · Grief</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-water">
+            Water 水
+            <span class="pill-sub">Kidney · Winter · Fear</span>
+          </a>
+        </div>
+
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+
+        <!-- RING 2 — Body Systems -->
+        <div class="cm-ring-label">Ring 2 — Body Systems</div>
+        <div class="cm-ring">
+          <a href="module-03-body.html" class="cm-node-pill pill-body">
+            Zàng-Fǔ 脏腑
+            <span class="pill-sub">Organ System</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-body">
+            Jīng Luò 经络
+            <span class="pill-sub">Meridians</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-body">
+            Sān Bǎo 三宝
+            <span class="pill-sub">Three Treasures</span>
+          </a>
+          <a href="module-02-foundations.html" class="cm-node-pill pill-body">
+            Xuè &amp; Jīn Yè
+            <span class="pill-sub">Blood &amp; Body Fluids</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-body">
+            Organ Clock
+            <span class="pill-sub">24-Hour Qi Flow</span>
+          </a>
+        </div>
+
+        <!-- Organs sub-row -->
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+        <div class="cm-ring-label">Five Zang Organs</div>
+        <div class="five-elem-row">
+          <a href="module-03-body.html" class="cm-node-pill pill-wood">
+            Liver 肝
+            <span class="pill-sub">Smooth Qi flow</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-fire">
+            Heart 心
+            <span class="pill-sub">Houses Shen</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-earth">
+            Spleen 脾
+            <span class="pill-sub">Transforms &amp; transports</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-metal">
+            Lung 肺
+            <span class="pill-sub">Governs Qi &amp; Wei</span>
+          </a>
+          <a href="module-03-body.html" class="cm-node-pill pill-water">
+            Kidney 肾
+            <span class="pill-sub">Stores Jing</span>
+          </a>
+        </div>
+
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+
+        <!-- RING 3 — Disease -->
+        <div class="cm-ring-label">Ring 3 — Why We Get Sick</div>
+        <div class="cm-ring">
+          <a href="module-04-pathology.html" class="cm-node-pill pill-disease">
+            Liù Yín 六淫
+            <span class="pill-sub">Six External Pathogens</span>
+          </a>
+          <a href="module-04-pathology.html" class="cm-node-pill pill-disease">
+            Qī Qíng 七情
+            <span class="pill-sub">Seven Emotions</span>
+          </a>
+          <a href="module-04-pathology.html" class="cm-node-pill pill-disease">
+            Lifestyle Factors
+            <span class="pill-sub">Diet, overwork, rest</span>
+          </a>
+          <a href="module-05-diagnosis.html" class="cm-node-pill pill-disease">
+            Bā Gāng 八纲
+            <span class="pill-sub">Eight Principles</span>
+          </a>
+          <a href="module-07-patterns.html" class="cm-node-pill pill-disease">
+            Zhèng 证
+            <span class="pill-sub">Pattern Diagnosis</span>
+          </a>
+        </div>
+
+        <!-- Pathogens sub-row -->
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+        <div class="cm-ring-label">Six Pathogenic Factors</div>
+        <div class="five-elem-row">
+          <span class="cm-node-pill" style="background:#5A3080;color:white;border:1px solid #7A50A8;cursor:default;">
+            Wind 风
+          </span>
+          <span class="cm-node-pill" style="background:#1E3E6A;color:white;border:1px solid #2E5A9A;cursor:default;">
+            Cold 寒
+          </span>
+          <span class="cm-node-pill" style="background:#7A2828;color:white;border:1px solid #B04040;cursor:default;">
+            Heat 热
+          </span>
+          <span class="cm-node-pill" style="background:#3A6828;color:white;border:1px solid #5A9A3A;cursor:default;">
+            Dampness 湿
+          </span>
+          <span class="cm-node-pill" style="background:#7A5518;color:white;border:1px solid #B07820;cursor:default;">
+            Dryness 燥
+          </span>
+          <span class="cm-node-pill" style="background:#7A2828;color:white;border:1px solid #C06030;cursor:default;">
+            Fire 火
+          </span>
+        </div>
+
+        <!-- Diagnosis methods -->
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+        <div class="cm-ring-label">Diagnostic Methods (Sì Zhěn)</div>
+        <div class="cm-ring">
+          <a href="module-05-diagnosis.html" class="cm-node-pill" style="background:#4A3A2A;color:white;border:1px solid #7A6050;">
+            Looking (Wàng 望)
+            <span class="pill-sub">Tongue, complexion</span>
+          </a>
+          <a href="module-05-diagnosis.html" class="cm-node-pill" style="background:#4A3A2A;color:white;border:1px solid #7A6050;">
+            Listening/Smelling (Wén 闻)
+            <span class="pill-sub">Voice, breath odour</span>
+          </a>
+          <a href="module-05-diagnosis.html" class="cm-node-pill" style="background:#4A3A2A;color:white;border:1px solid #7A6050;">
+            Asking (Wèn 问)
+            <span class="pill-sub">Ten questions</span>
+          </a>
+          <a href="module-05-diagnosis.html" class="cm-node-pill" style="background:#4A3A2A;color:white;border:1px solid #7A6050;">
+            Palpation (Qiē 切)
+            <span class="pill-sub">Pulse, abdomen</span>
+          </a>
+        </div>
+
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+
+        <!-- RING 4 — Treatment -->
+        <div class="cm-ring-label">Ring 4 — Treatment Modalities</div>
+        <div class="cm-ring">
+          <a href="module-06-acupuncture.html" class="cm-node-pill pill-treatment-wood">
+            Acupuncture
+            <span class="pill-sub">Needles + De Qi</span>
+          </a>
+          <a href="module-09-herbs.html" class="cm-node-pill pill-treatment-fire">
+            Herbal Formulas
+            <span class="pill-sub">Classical decoctions</span>
+          </a>
+          <a href="module-06-acupuncture.html" class="cm-node-pill pill-treatment-earth">
+            Tuīná 推拿
+            <span class="pill-sub">Therapeutic massage</span>
+          </a>
+          <a href="module-08-lifestyle.html" class="cm-node-pill pill-treatment-metal">
+            Lifestyle Medicine
+            <span class="pill-sub">Yǎng Shēng</span>
+          </a>
+          <a href="module-06-acupuncture.html" class="cm-node-pill pill-treatment-water">
+            Moxibustion
+            <span class="pill-sub">Moxa heat therapy</span>
+          </a>
+        </div>
+
+        <!-- Treatment sub-row -->
+        <div class="cm-ring-spacer">
+          <div class="cm-ring-spacer-line"></div>
+        </div>
+        <div class="cm-ring-label">Lifestyle Practices</div>
+        <div class="five-elem-row">
+          <a href="module-08-lifestyle.html" class="cm-node-pill" style="background:#265A5A;color:white;border:1px solid #3D8080;">
+            Qì Gōng 气功
+            <span class="pill-sub">Energy cultivation</span>
+          </a>
+          <a href="module-08-lifestyle.html" class="cm-node-pill" style="background:#265A5A;color:white;border:1px solid #3D8080;">
+            Tài Jí 太极
+            <span class="pill-sub">Moving meditation</span>
+          </a>
+          <a href="module-08-lifestyle.html" class="cm-node-pill" style="background:#265A5A;color:white;border:1px solid #3D8080;">
+            Seasonal Diet
+            <span class="pill-sub">Five element eating</span>
+          </a>
+          <a href="module-08-lifestyle.html" class="cm-node-pill" style="background:#265A5A;color:white;border:1px solid #3D8080;">
+            Emotional Balance
+            <span class="pill-sub">Shen cultivation</span>
+          </a>
+        </div>
+
+      </div><!-- end .cm-ring-layout -->
+    </div><!-- end .cm-wrapper -->
+
+    <!-- Legend -->
+    <div class="cm-legend">
+      <div class="legend-title">Colour Legend</div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--jade-dark);"></div>
+        Foundational principles (Qi, Yin/Yang, Five Elements, Jing, Shen)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#265A5A;"></div>
+        Body systems (organs, meridians, Blood, Fluids)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#6B3A1F;"></div>
+        Disease &amp; diagnosis (pathogens, patterns, Eight Principles)
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#3A6828;"></div>
+        Treatment — Wood/Acupuncture
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#7A2828;"></div>
+        Treatment — Fire/Herbs
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#7A5518;"></div>
+        Treatment — Earth/Tuina
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#4A4A4A;"></div>
+        Treatment — Metal/Lifestyle
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:#1E3E6A;"></div>
+        Treatment — Water/Moxibustion
+      </div>
+    </div>
+
+    <!-- Learning Path Section -->
+    <h2>Learning Path</h2>
+    <p>The concept map shows the logical connections, but the course modules are sequenced so that each one builds on what came before. Here is the recommended order of study.</p>
+
+    <div class="path-section">
+      <div class="path-label">Beginner Path — Core Modules</div>
+      <p style="font-family:'Figtree',sans-serif;font-size:13px;color:var(--text-med);margin-bottom:10px;">Complete these eight modules first. They cover every concept needed to understand a TCM consultation, recognise common patterns, and make sense of treatment principles.</p>
+      <div class="path-row">
+        <div class="path-step">
+          <a href="module-01-introduction.html" class="path-mod">01 — What is TCM?</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-02-foundations.html" class="path-mod">02 — Foundations</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-03-body.html" class="path-mod">03 — The Body</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-04-pathology.html" class="path-mod">04 — Why We Get Sick</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-05-diagnosis.html" class="path-mod">05 — Diagnosis</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-06-acupuncture.html" class="path-mod">06 — Acupuncture</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-07-patterns.html" class="path-mod">07 — Patterns</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <a href="module-08-lifestyle.html" class="path-mod">08 — Lifestyle</a>
+      </div>
+
+      <div class="path-label" style="margin-top:24px;">Extended Path — Intermediate &amp; Applied Modules</div>
+      <p style="font-family:'Figtree',sans-serif;font-size:13px;color:var(--text-med);margin-bottom:10px;">Once you have completed the beginner path, continue with these modules to develop practical knowledge of herbal formulas, what happens in a real consultation, and more complex patterns.</p>
+      <div class="path-row">
+        <div class="path-step">
+          <a href="module-09-herbs.html" class="path-mod extended">09 — Classical Formulas</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="module-10-consultation.html" class="path-mod extended">10 — A Real Consultation</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <a href="module-11-intermediate-patterns.html" class="path-mod extended">11 — Intermediate Patterns</a>
+      </div>
+
+      <div class="path-label" style="margin-top:24px;">Practice Resources — Apply What You Know</div>
+      <p style="font-family:'Figtree',sans-serif;font-size:13px;color:var(--text-med);margin-bottom:10px;">After completing the modules, these tools will help consolidate your learning through active recall and applied clinical thinking.</p>
+      <div class="path-row">
+        <div class="path-step">
+          <a href="flashcards.html" class="path-mod" style="background:#5A3A80;">Flashcards</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <div class="path-step">
+          <a href="case-studies.html" class="path-mod" style="background:#5A3A80;">Case Studies</a>
+          <span class="path-arrow">→</span>
+        </div>
+        <a href="glossary.html" class="path-mod" style="background:#5A3A80;">Glossary</a>
+      </div>
+    </div>
+
+    <!-- Deep Dive Resources -->
+    <h2>Deep Dive — Further Study</h2>
+    <p>This course gives you a strong foundation, but TCM is a lifetime of learning. If you want to go further, these resources are the best next steps for English-language students.</p>
+
+    <div class="deep-dive-grid">
+
+      <div class="deep-dive-card">
+        <h4>Essential Books</h4>
+        <ul>
+          <li><em>The Web That Has No Weaver</em> — Ted Kaptchuk. The best introductory text for Western readers.</li>
+          <li><em>Between Heaven and Earth</em> — Beinfield &amp; Korngold. Excellent on Five Element archetypes.</li>
+          <li><em>Foundations of Chinese Medicine</em> — Giovanni Maciocia. The standard clinical textbook.</li>
+          <li><em>The Spark in the Machine</em> — Dr Daniel Keown. Bridges TCM and Western anatomy.</li>
+        </ul>
+      </div>
+
+      <div class="deep-dive-card">
+        <h4>Tongue &amp; Pulse Mastery</h4>
+        <ul>
+          <li><em>Tongue Diagnosis in Chinese Medicine</em> — Giovanni Maciocia. Photo atlas of tongue presentations.</li>
+          <li><em>The Art and Practice of Diagnosis in Chinese Medicine</em> — Hammer &amp; Rosen. In-depth pulse guide.</li>
+          <li>Find a local TCM practitioner and ask to observe a consultation — real-world tongue and pulse reading is the fastest way to learn.</li>
+        </ul>
+      </div>
+
+      <div class="deep-dive-card">
+        <h4>Herbal Medicine</h4>
+        <ul>
+          <li><em>Chinese Herbal Medicine: Materia Medica</em> — Bensky, Clavey &amp; Stöger. The definitive English reference for individual herbs.</li>
+          <li><em>Chinese Herbal Medicine: Formulas and Strategies</em> — Bensky &amp; Barolet. Classical formulas with commentary.</li>
+          <li><em>Healing with Whole Foods</em> — Paul Pitchford. Accessible food-as-medicine from a TCM perspective.</li>
+        </ul>
+      </div>
+
+      <div class="deep-dive-card">
+        <h4>Finding a Practitioner</h4>
+        <ul>
+          <li><strong>UK:</strong> British Acupuncture Council (BAcC) register — qualified TCM acupuncturists.</li>
+          <li><strong>US:</strong> National Certification Commission for Acupuncture and Oriental Medicine (NCCAOM) practitioner directory.</li>
+          <li><strong>Australia:</strong> Australian Acupuncture &amp; Chinese Medicine Association (AACMA).</li>
+          <li>Look for practitioners with a full TCM training (3–4 year degree), not just weekend certification.</li>
+        </ul>
+      </div>
+
+      <div class="deep-dive-card">
+        <h4>Qigong &amp; Movement</h4>
+        <ul>
+          <li>The Lee Style Qigong and Tai Chi tradition — accessible for complete beginners.</li>
+          <li>Eight Brocades (Bā Duàn Jǐn) — a classic 8-movement Qigong sequence, widely taught online.</li>
+          <li>Five Animal Frolics (Wǔ Qín Xì) — movements based on the five TCM animals and organs.</li>
+          <li>Any regular moving meditation practice will deepen your felt understanding of Qi.</li>
+        </ul>
+      </div>
+
+      <div class="deep-dive-card">
+        <h4>Classic Texts (Translations)</h4>
+        <ul>
+          <li><em>The Huangdi Neijing Suwen</em> — translated by Paul Unschuld. Scholarly, annotated.</li>
+          <li><em>Shang Han Lun</em> (Zhang Zhongjing) — the classical guide to treating febrile and cold-damage disorders.</li>
+          <li><em>Wen Bing Xue</em> — the Warm Disease school texts, which expanded TCM for infectious conditions.</li>
+          <li>Start with Kaptchuk's book; approach the classics after you have the basics solidly in place.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+// Highlight the active node pill when hovered (visual feedback for linked nodes)
+document.querySelectorAll('.cm-node-pill[href]').forEach(function(node) {
+  node.addEventListener('mouseenter', function() {
+    this.style.outline = '2px solid rgba(255,255,255,0.5)';
+    this.style.outlineOffset = '2px';
+  });
+  node.addEventListener('mouseleave', function() {
+    this.style.outline = '';
+    this.style.outlineOffset = '';
+  });
+});
+</script>
+  <script src="course.js"></script>
+</body>
+</html>

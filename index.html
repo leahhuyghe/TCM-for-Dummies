@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introduction to Traditional Chinese Medicine</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, var(--jade-dark) 0%, var(--jade) 100%);
+      color: white;
+      padding: 52px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before { display: none; }
+    .hero h1 { color: white; font-size: 38px; margin-bottom: 10px; }
+    .hero p { color: rgba(255,255,255,0.82); font-size: 17px; max-width: 560px; margin-bottom: 0; }
+    .hero .tagline {
+      font-family: 'Figtree', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .stat { font-family: 'Figtree', sans-serif; }
+    .stat .num { font-size: 26px; color: var(--gold-light); font-weight: bold; }
+    .stat .label { font-size: 12px; opacity: 0.65; }
+    .how-to {
+      background: var(--warm-gray);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin: 32px 0;
+    }
+    .how-to h2 { margin-top: 0; font-size: 20px; }
+    .how-to ol { font-family: 'Figtree', sans-serif; font-size: 15px; color: var(--text-med); }
+    .how-to ol li { margin-bottom: 8px; }
+    .section-title {
+      font-family: 'Figtree', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .index-main { padding: 40px 52px; max-width: 900px; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="site-header">
+    <span class="header-icon"><span class="material-symbols-outlined" aria-hidden="true">balance</span></span>
+    <div>
+      <div class="course-title">Traditional Chinese Medicine</div>
+      <div class="page-title">Beginner to Basic Fluency</div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Course Modules</h3>
+    <nav>
+      <a href="index.html" class="active"><span class="material-symbols-outlined" aria-hidden="true">home</span> Course Home</a>
+      <hr class="sidebar-divider">
+      <a href="module-01-introduction.html"><span class="mod-num">01</span> What is TCM?</a>
+      <a href="module-02-foundations.html"><span class="mod-num">02</span> Foundational Concepts</a>
+      <a href="module-03-body.html"><span class="mod-num">03</span> The Body in TCM</a>
+      <a href="module-04-pathology.html"><span class="mod-num">04</span> Why We Get Sick</a>
+      <a href="module-05-diagnosis.html"><span class="mod-num">05</span> TCM Diagnosis</a>
+      <a href="module-06-acupuncture.html"><span class="mod-num">06</span> Acupuncture &amp; Bodywork</a>
+      <a href="module-07-patterns.html"><span class="mod-num">07</span> Patterns of Disharmony</a>
+      <a href="module-08-lifestyle.html"><span class="mod-num">08</span> Lifestyle &amp; Self-Care</a>
+      <a href="module-09-herbs.html"><span class="mod-num">09</span> Classical Formulas</a>
+      <a href="module-10-consultation.html"><span class="mod-num">10</span> A Real Consultation</a>
+      <a href="module-11-intermediate-patterns.html"><span class="mod-num">11</span> Intermediate Patterns</a>
+      <hr class="sidebar-divider">
+      <a href="case-studies.html"><span class="material-symbols-outlined" aria-hidden="true">cases</span> Case Studies</a>
+      <a href="flashcards.html"><span class="material-symbols-outlined" aria-hidden="true">style</span> Flashcards</a>
+      <a href="concept-map.html"><span class="material-symbols-outlined" aria-hidden="true">hub</span> Concept Map</a>
+      <hr class="sidebar-divider">
+      <a href="glossary.html"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span> Glossary</a>
+    </nav>
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Overall Progress</div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+      <div style="font-family: 'Figtree', sans-serif; font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px;" class="progress-label">Just getting started</div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="index-main">
+
+    <div class="hero">
+      <div class="tagline">A Complete Beginner's Course</div>
+      <h1>Traditional Chinese Medicine</h1>
+      <p>From zero knowledge to basic fluency — a structured, self-paced guide to one of the world's oldest healing systems.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">11</div><div class="label">Modules</div></div>
+        <div class="stat"><div class="num">~30h</div><div class="label">Total Study</div></div>
+        <div class="stat"><div class="num">8–10</div><div class="label">Week Journey</div></div>
+        <div class="stat"><div class="num">200+</div><div class="label">Key Terms</div></div>
+      </div>
+    </div>
+
+    <div class="how-to">
+      <h2>How to Use This Course</h2>
+      <ol>
+        <li><strong>Follow the modules in order.</strong> Each one builds on the last. Don't skip ahead — TCM concepts are deeply interconnected.</li>
+        <li><strong>Don't memorize, understand.</strong> When you see a Chinese term, focus on <em>what it means</em> before trying to remember the word.</li>
+        <li><strong>Use the glossary.</strong> Anytime a term feels fuzzy, open it. The glossary has every key term from all modules.</li>
+        <li><strong>Take the quizzes.</strong> They're low-stakes, but doing them reveals gaps before they compound.</li>
+        <li><strong>Pace yourself.</strong> At 2–4 hours per week: aim for one module per week, with review time built in.</li>
+      </ol>
+    </div>
+
+    <div class="box key-concept">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">bolt</span> What You Will Be Able to Do</span>
+      After completing this course, you'll be able to:
+      <ul style="margin-top: 10px;">
+        <li>Explain the core philosophy of TCM (Yin/Yang, Qi, Five Elements)</li>
+        <li>Understand how TCM views the body, organs, and meridians</li>
+        <li>Read basic tongue and pulse descriptions in clinical notes</li>
+        <li>Identify common TCM patterns of imbalance in yourself and others</li>
+        <li>Understand what an acupuncturist is doing and why</li>
+        <li>Apply simple TCM lifestyle principles to your daily life</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Beginner Modules (1–8)</div>
+
+    <div class="module-grid">
+
+      <a href="module-01-introduction.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">public</span></div>
+        <div class="card-num">Module 01</div>
+        <div class="card-title">What is TCM?</div>
+        <div class="card-desc">History, philosophy, and how TCM differs from Western medicine. Your orientation to a completely different way of seeing the body.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~45 min &nbsp;|&nbsp; Start here</div>
+      </a>
+
+      <a href="module-02-foundations.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">balance</span></div>
+        <div class="card-num">Module 02</div>
+        <div class="card-title">Foundational Concepts</div>
+        <div class="card-desc">Qi, Yin &amp; Yang, the Five Elements, and the Three Treasures. The conceptual vocabulary for everything else.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 min</div>
+      </a>
+
+      <a href="module-03-body.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">cardiology</span></div>
+        <div class="card-num">Module 03</div>
+        <div class="card-title">The Body in TCM</div>
+        <div class="card-desc">TCM organ systems (very different from Western anatomy), meridians, Blood, and Body Fluids.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 min</div>
+      </a>
+
+      <a href="module-04-pathology.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">cyclone</span></div>
+        <div class="card-num">Module 04</div>
+        <div class="card-title">Why We Get Sick</div>
+        <div class="card-desc">The Six Pathogenic Factors (Wind, Cold, Heat…), the Seven Emotions, and other causes of imbalance in TCM.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~45 min</div>
+      </a>
+
+      <a href="module-05-diagnosis.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">search</span></div>
+        <div class="card-num">Module 05</div>
+        <div class="card-title">TCM Diagnosis</div>
+        <div class="card-desc">The Four Examinations (tongue, pulse, observation, inquiry) and the Eight Principles — how a TCM practitioner reads your body.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 min &nbsp;|&nbsp; Core module</div>
+      </a>
+
+      <a href="module-06-acupuncture.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">bolt</span></div>
+        <div class="card-num">Module 06</div>
+        <div class="card-title">Acupuncture &amp; Bodywork</div>
+        <div class="card-desc">The 12 meridians, key acupoints, how acupuncture works, plus moxibustion, cupping, and Tuina massage.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 min &nbsp;|&nbsp; Core module</div>
+      </a>
+
+      <a href="module-07-patterns.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">analytics</span></div>
+        <div class="card-num">Module 07</div>
+        <div class="card-title">Patterns of Disharmony</div>
+        <div class="card-desc">Common patterns — Qi deficiency, Blood deficiency, Yin deficiency, Qi stagnation, Dampness — and how to recognize them.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 min</div>
+      </a>
+
+      <a href="module-08-lifestyle.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">spa</span></div>
+        <div class="card-num">Module 08</div>
+        <div class="card-title">Lifestyle &amp; Self-Care</div>
+        <div class="card-desc">The organ clock, seasonal living, food therapy, and simple daily practices you can start today.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~45 min</div>
+      </a>
+
+    </div>
+
+    <div class="section-title">Extended Modules (9–11)</div>
+
+    <div class="module-grid">
+
+      <a href="module-09-herbs.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">local_pharmacy</span></div>
+        <div class="card-num">Module 09</div>
+        <div class="card-title">Classical Formulas</div>
+        <div class="card-desc">How TCM combines herbs into formulas — and the key prescriptions behind the most common patterns.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~75 min</div>
+      </a>
+
+      <a href="module-10-consultation.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span></div>
+        <div class="card-num">Module 10</div>
+        <div class="card-title">A Real Consultation</div>
+        <div class="card-desc">Walk through a complete TCM consultation — from intake to diagnosis to treatment plan and what to expect on the table.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~60 min</div>
+      </a>
+
+      <a href="module-11-intermediate-patterns.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">account_tree</span></div>
+        <div class="card-num">Module 11</div>
+        <div class="card-title">Intermediate Patterns</div>
+        <div class="card-desc">Compound patterns, differential diagnosis, and the clinical thinking that distinguishes basic from intermediate TCM.</div>
+        <div class="card-time"><span class="material-symbols-outlined" aria-hidden="true">schedule</span> ~90 min</div>
+      </a>
+
+    </div>
+
+    <div class="section-title">Tools &amp; Reference</div>
+
+    <div class="module-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+
+      <a href="case-studies.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">cases</span></div>
+        <div class="card-title">Case Studies</div>
+        <div class="card-desc">Five patient vignettes to test your pattern recognition before the answer is revealed.</div>
+      </a>
+
+      <a href="flashcards.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">style</span></div>
+        <div class="card-title">Flashcards</div>
+        <div class="card-desc">40+ flip cards covering every key term — filter by module and quiz yourself.</div>
+      </a>
+
+      <a href="concept-map.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">hub</span></div>
+        <div class="card-title">Concept Map</div>
+        <div class="card-desc">A visual diagram showing how all TCM concepts connect — great for orientation and review.</div>
+      </a>
+
+      <a href="glossary.html" class="module-card">
+        <div class="card-icon"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></div>
+        <div class="card-title">Glossary</div>
+        <div class="card-desc">Every key term with pinyin pronunciation and definition.</div>
+      </a>
+    </div>
+
+    <div class="box note" style="margin-top: 40px;">
+      <span class="box-title"><span class="material-symbols-outlined" aria-hidden="true">library_books</span> Recommended Books</span>
+      These are the best beginner books on TCM — this course draws heavily from them:
+      <ul style="margin-top: 10px; font-family: 'Figtree', sans-serif; font-size: 15px;">
+        <li><strong>"The Web That Has No Weaver"</strong> by Ted Kaptchuk — The best English introduction to TCM. Readable, thorough, and written for Westerners.</li>
+        <li><strong>"Between Heaven and Earth"</strong> by Harriet Beinfield &amp; Efrem Korngold — Excellent on Five Elements and body types.</li>
+        <li><strong>"The Foundations of Chinese Medicine"</strong> by Giovanni Maciocia — The standard academic textbook; detailed but dense. Good for reference later.</li>
+        <li><strong>"Nourishing Destiny"</strong> by Lonny Jarrett — Excellent on the spiritual and philosophical dimensions.</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    Traditional Chinese Medicine — Beginner's Course &nbsp;|&nbsp; Start with <a href="module-01-introduction.html" style="color: var(--jade);">Module 01 →</a>
+  </footer>
+
+</div>
+  <script src="course.js"></script>
+</body>
+</html>
